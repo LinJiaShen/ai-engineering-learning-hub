@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>AI Engineering Learning Hub</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">ENGINEERING / DAILY REVIEW</span>
+      <h1>AI Learning Hub</h1><p>每天十分鐘，累積獨立解題能力。</p></header>
+    <p id="status" role="status">載入題庫中…</p>
+    <section id="home" hidden>
+      <div class="stats">
+        <div><small>題庫</small><strong id="total">0</strong></div>
+        <div><small>正確率</small><strong id="accuracy">—</strong></div>
+        <div><small>待補強</small><strong id="wrong">0</strong></div>
+      </div>
+      <article><span class="eyebrow">DAILY SESSION</span><h2>今日複習</h2>
+        <p>優先到期題目，穿插新題與已學知識。</p>
+        <button id="daily" class="primary">開始 10 題</button>
+        <button id="mistakes">錯題練習</button>
+      </article>
+      <article><h2>課程題庫</h2>
+        <label for="lesson">選擇章節</label><select id="lesson"><option value="all">全部已授課內容</option></select>
+        <button id="practice">章節練習（最多 10 題）</button>
+        <button id="all">完整題庫練習</button>
+      </article>
+      <article><h2>本機學習紀錄</h2><p id="history"></p>
+        <div id="topics"></div>
+        <button id="export">匯出備份 JSON</button>
+        <label class="file-label" for="import">匯入備份（取代目前紀錄）</label>
+        <input id="import" type="file" accept="application/json,.json">
+        <small>紀錄僅儲存在此瀏覽器，不會傳送到 GitHub。清除網站資料前請先備份。</small>
+      </article>
+    </section>
+    <section id="quiz" hidden>
+      <div class="toolbar"><button id="exit">返回首頁</button><span id="progress"></span></div>
+      <progress id="progressbar" max="1" value="0"></progress>
+      <article>
+        <span id="topic" class="eyebrow"></span><h2 id="question"></h2>
+        <pre id="code" hidden><code></code></pre>
+        <form id="answerForm"><div id="choices"></div>
+          <button id="submit" class="primary" type="submit">確認答案</button></form>
+        <div id="feedback" role="status" hidden></div>
+        <button id="next" class="primary" hidden>下一題</button>
+      </article>
+    </section>
+    <section id="result" hidden><article><h2>本次練習完成</h2><p id="score" class="score"></p><p id="resultNote"></p><button id="back" class="primary">返回首頁</button><button id="retry">練習本次錯題</button></article></section>
+    <footer>v0.1 · 無 AI API · 本機儲存 · C++17</footer>
+  </main>
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>

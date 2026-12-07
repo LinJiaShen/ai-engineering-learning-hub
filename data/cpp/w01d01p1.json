@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "id": "cpp-w01d01p1-001",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "資料型別",
+      "type": "single_choice",
+      "question": "常見 x86-64 Linux LP64 環境中，sizeof(float) 是多少 bytes？",
+      "answer": "4",
+      "explanation": "IEEE 754 binary32 為 32 bits，即 4 bytes。",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-002",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "資料型別",
+      "type": "fill_blank",
+      "question": "常見 LP64 Linux 環境中，sizeof(double) 是多少 bytes？",
+      "answer": "8",
+      "explanation": "double 通常為 IEEE 754 binary64，8 bytes。"
+    },
+    {
+      "id": "cpp-w01d01p1-003",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "指標",
+      "type": "code_output",
+      "question": "在 LP64 Linux 環境中，sizeof(ptr) 的數值是多少？",
+      "answer": "8",
+      "explanation": "指標本身儲存位址，不等於指向物件的大小。",
+      "code": "float weight = 0.5f;\nfloat* ptr = &weight;\nstd::cout << sizeof(ptr);"
+    },
+    {
+      "id": "cpp-w01d01p1-004",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "指標",
+      "type": "code_output",
+      "question": "在 LP64 Linux 環境中，輸出為何？",
+      "answer": "4",
+      "explanation": "sizeof(*ptr) 取 float 型別大小，不執行解參考。",
+      "code": "float weight = 0.5f;\nfloat* ptr = &weight;\nstd::cout << sizeof(*ptr);"
+    },
+    {
+      "id": "cpp-w01d01p1-005",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "陣列",
+      "type": "code_output",
+      "question": "假設 sizeof(int) = 4，輸出為何？",
+      "answer": "40",
+      "explanation": "陣列包含 10 個 int，因此 10 × 4 = 40 bytes。",
+      "code": "int values[10]{};\nstd::cout << sizeof(values);"
+    },
+    {
+      "id": "cpp-w01d01p1-006",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "工程型別",
+      "type": "single_choice",
+      "question": "哪個型別最適合精確儲存約 1.8 × 10¹⁸ 的 Unix epoch 奈秒整數時間戳記？",
+      "answer": "std::int64_t",
+      "explanation": "int64_t 可精確儲存該整數；float 和 double 在此量級無法區分所有相鄰奈秒。",
+      "options": [
+        "float",
+        "double",
+        "std::int32_t",
+        "std::int64_t"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-007",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "浮點精確度",
+      "type": "true_false",
+      "question": "float 能表示約 10¹⁸ 的數值，所以能精確儲存此量級的每一個整數。",
+      "answer": "false",
+      "explanation": "可表示的數值範圍與有效位數是不同概念。"
+    },
+    {
+      "id": "cpp-w01d01p1-008",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "資料型別",
+      "type": "single_choice",
+      "question": "8-bit 灰階像素範圍為 0～255，最合適的固定寬度型別是？",
+      "answer": "std::uint8_t",
+      "explanation": "8-bit 無號整數完整對應 0～255。",
+      "options": [
+        "std::int8_t",
+        "std::uint8_t",
+        "std::int16_t",
+        "float"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-009",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "浮點精確度",
+      "type": "single_choice",
+      "question": "兩個相近的 int64_t 奈秒時間戳記要轉為秒差，且相減結果可由 int64_t 表示，應優先怎麼做？",
+      "answer": "先整數相減，再將時間差轉為 double",
+      "explanation": "先相減可保留原始奈秒差，避免過早轉為浮點數。",
+      "options": [
+        "先轉為 float 再相減",
+        "先轉為 double 再相減",
+        "先整數相減，再將時間差轉為 double",
+        "先各自除以整數 1000000000 再相減"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-010",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "topic": "資料型別",
+      "type": "fill_blank",
+      "question": "8-bit 無號整數的最大值是多少？",
+      "answer": "255",
+      "explanation": "2⁸ − 1 = 255。"
+    },
+    {
+      "id": "cpp-w01d01p1-011",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二進位",
+      "type": "fill_blank",
+      "question": "將 00010110 解讀為 8-bit 無號整數。",
+      "answer": "22",
+      "explanation": "16 + 4 + 2 = 22。"
+    },
+    {
+      "id": "cpp-w01d01p1-012",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二進位",
+      "type": "fill_blank",
+      "question": "將 10000001 解讀為 8-bit 無號整數。",
+      "answer": "129",
+      "explanation": "128 + 1 = 129。"
+    },
+    {
+      "id": "cpp-w01d01p1-013",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二進位",
+      "type": "fill_blank",
+      "question": "將 11100000 解讀為 8-bit 無號整數。",
+      "answer": "224",
+      "explanation": "128 + 64 + 32 = 224。"
+    },
+    {
+      "id": "cpp-w01d01p1-014",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二補數",
+      "type": "fill_blank",
+      "question": "將 11110000 解讀為 8-bit 二補數有號整數。",
+      "answer": "-16",
+      "explanation": "240 − 256 = −16。"
+    },
+    {
+      "id": "cpp-w01d01p1-015",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二補數",
+      "type": "fill_blank",
+      "question": "將 10000110 解讀為 8-bit 二補數有號整數。",
+      "answer": "-122",
+      "explanation": "134 − 256 = −122。"
+    },
+    {
+      "id": "cpp-w01d01p1-016",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二補數",
+      "type": "fill_blank",
+      "question": "8-bit 二補數最高位元的權重是多少？",
+      "answer": "-128",
+      "explanation": "最高位元權重為 −2⁷。"
+    },
+    {
+      "id": "cpp-w01d01p1-017",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二補數",
+      "type": "fill_blank",
+      "question": "將十進位 -25 轉為 8-bit 二補數（填寫 8 個位元）。",
+      "answer": "11100111",
+      "explanation": "+25 = 00011001，反轉為 11100110，加 1 得 11100111。"
+    },
+    {
+      "id": "cpp-w01d01p1-018",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二補數",
+      "type": "fill_blank",
+      "question": "將十進位 -18 轉為 8-bit 二補數（填寫 8 個位元）。",
+      "answer": "11101110",
+      "explanation": "+18 = 00010010，反轉再加 1。"
+    },
+    {
+      "id": "cpp-w01d01p1-019",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "question": "為何 8-bit 二補數範圍為 -128～127？",
+      "answer": "負數有 128 個，非負數有 128 個且包含零",
+      "explanation": "256 種位元組合唯一表示 −128～127，沒有負零。",
+      "options": [
+        "最高位元只表示正負，其餘位元表示絕對值",
+        "負數有 128 個，非負數有 128 個且包含零",
+        "正數比負數多一個",
+        "二補數有兩種零"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-020",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "二補數",
+      "type": "code_completion",
+      "question": "完成二補數解碼，填入缺少的整數常值。",
+      "answer": "256",
+      "explanation": "最高位元為 1 時，無號數值減去 256。",
+      "code": "int DecodeSignedByte(std::uint8_t bits) {\n  return bits >= 128 ? bits - ____ : bits;\n}"
+    },
+    {
+      "id": "cpp-w01d01p1-021",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "函式回傳",
+      "type": "true_false",
+      "question": "C++17 中，一般回傳 int 的函式執行到結尾而沒有 return，具有未定義行為。",
+      "answer": "true",
+      "explanation": "非 main 的普通非 void 函式流出結尾且未回傳數值，屬於 UB。"
+    },
+    {
+      "id": "cpp-w01d01p1-022",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "topic": "影像處理",
+      "type": "single_choice",
+      "question": "像素 255 的位元 11111111 被當作 8-bit 二補數解讀，其數值為何？",
+      "answer": "-1",
+      "explanation": "255 − 256 = −1。",
+      "options": [
+        "255",
+        "-127",
+        "-128",
+        "-1"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-023",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "question": "下列敘述的初始化種類？",
+      "answer": "Copy Initialization",
+      "explanation": "有等號不代表賦值，此處建立物件並初始化。",
+      "options": [
+        "Assignment",
+        "Default Initialization",
+        "Copy Initialization",
+        "Direct-list Initialization"
+      ],
+      "code": "int count = 5;"
+    },
+    {
+      "id": "cpp-w01d01p1-024",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "question": "下列敘述的初始化種類？",
+      "answer": "Direct-list Initialization",
+      "explanation": "以大括號直接初始化新物件。",
+      "options": [
+        "Copy Initialization",
+        "Direct-list Initialization",
+        "Assignment",
+        "Default Initialization"
+      ],
+      "code": "int index{5};"
+    },
+    {
+      "id": "cpp-w01d01p1-025",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "question": "第二行屬於哪種行為？",
+      "answer": "Assignment",
+      "explanation": "index 已存在，第二行修改物件數值。",
+      "options": [
+        "Copy Initialization",
+        "Assignment",
+        "Direct-list Initialization",
+        "Definition"
+      ],
+      "code": "int index{5};\nindex = 10;"
+    },
+    {
+      "id": "cpp-w01d01p1-026",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "topic": "初始化",
+      "type": "true_false",
+      "question": "C++17 中，在函式內單純宣告 int count; 就會造成未定義行為。",
+      "answer": "false",
+      "explanation": "宣告本身合法；在賦予確定數值前讀取其不確定數值才有問題。"
+    },
+    {
+      "id": "cpp-w01d01p1-027",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "question": "以下函式是否存在未定義行為？",
+      "answer": "沒有，count 在讀取前已賦值",
+      "explanation": "未初始化的區域 int 在讀取前賦值是合法的。",
+      "options": [
+        "有，宣告時即發生 UB",
+        "有，賦值時發生 UB",
+        "沒有，count 在讀取前已賦值",
+        "沒有，區域 int 一律預設為零"
+      ],
+      "code": "int GetCount() {\n  int count;\n  count = 20;\n  return count;\n}"
+    },
+    {
+      "id": "cpp-w01d01p1-028",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "topic": "初始化",
+      "type": "code_output",
+      "question": "以下程式片段輸出為何？",
+      "answer": "0",
+      "explanation": "空大括號初始化 int 為 0。",
+      "code": "int frame_count{};\nstd::cout << frame_count;"
+    },
+    {
+      "id": "cpp-w01d01p1-029",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "question": "標準 C++17 如何處理下列敘述？",
+      "answer": "不符合標準，屬於禁止的窄化轉換",
+      "explanation": "List initialization 不允許浮點轉整數的窄化。",
+      "options": [
+        "合法，數值為 10",
+        "合法，數值為 11",
+        "不符合標準，屬於禁止的窄化轉換",
+        "執行時才會出現 UB"
+      ],
+      "code": "int value{10.5};"
+    },
+    {
+      "id": "cpp-w01d01p1-030",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "topic": "初始化",
+      "type": "code_output",
+      "question": "以下程式片段輸出為何？",
+      "answer": "3",
+      "explanation": "合法的浮點轉整數將小數部分朝零捨去。",
+      "code": "int value = 3.9;\nstd::cout << value;"
+    },
+    {
+      "id": "cpp-w01d01p1-031",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "無號回繞",
+      "type": "fill_blank",
+      "question": "32-bit unsigned int 的 0U - 1 結果？",
+      "answer": "4294967295",
+      "explanation": "無號算術採模 2³²，−1 對應 4294967295。"
+    },
+    {
+      "id": "cpp-w01d01p1-032",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "無號回繞",
+      "type": "fill_blank",
+      "question": "32-bit unsigned int 的 3U - 5 結果？",
+      "answer": "4294967294",
+      "explanation": "−2 mod 2³² = 4294967294。"
+    },
+    {
+      "id": "cpp-w01d01p1-033",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "無號回繞",
+      "type": "fill_blank",
+      "question": "32-bit unsigned int 的 4294967295U + 3 結果？",
+      "answer": "2",
+      "explanation": "4294967298 mod 4294967296 = 2。"
+    },
+    {
+      "id": "cpp-w01d01p1-034",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "有號溢位",
+      "type": "true_false",
+      "question": "C++17 保證 32-bit int 的 INT_MAX + 1 回繞為 INT_MIN。",
+      "answer": "false",
+      "explanation": "有號算術溢位為未定義行為，不可依賴硬體的二補數回繞。"
+    },
+    {
+      "id": "cpp-w01d01p1-035",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "有號溢位",
+      "type": "single_choice",
+      "question": "若 int 為 32 bits，以下運算的 C++17 語言行為為何？",
+      "answer": "Undefined Behavior",
+      "explanation": "數學結果低於 int 最小值，有號算術溢位。",
+      "options": [
+        "回傳 2147483647",
+        "回傳 0",
+        "Undefined Behavior",
+        "由標準保證擲出例外"
+      ],
+      "code": "int value = -2147483647 - 1;\nvalue = value - 1;"
+    },
+    {
+      "id": "cpp-w01d01p1-036",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "整數提升",
+      "type": "single_choice",
+      "question": "32-bit int 環境中，以下 a + b 的運算型別為何？",
+      "answer": "int",
+      "explanation": "uint8_t 的全部數值皆可由 int 表示，因此先提升為 int。",
+      "options": [
+        "std::uint8_t",
+        "int",
+        "unsigned int",
+        "double"
+      ],
+      "code": "std::uint8_t a = 180, b = 90;\nauto result = a + b;"
+    },
+    {
+      "id": "cpp-w01d01p1-037",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "整數提升",
+      "type": "code_output",
+      "question": "32-bit int 環境中，以下輸出為何？",
+      "answer": "300",
+      "explanation": "先將兩個 uint8_t 提升為 int，再進行加法。",
+      "code": "std::uint8_t a = 200, b = 100;\nint result = a + b;\nstd::cout << result;"
+    },
+    {
+      "id": "cpp-w01d01p1-038",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "無號轉換",
+      "type": "code_output",
+      "question": "32-bit int 環境中，輸出為何？",
+      "answer": "44",
+      "explanation": "加法結果為 int 的 300，轉為 uint8_t 後為 300 mod 256。",
+      "code": "std::uint8_t a = 200, b = 100;\nstd::uint8_t result = a + b;\nstd::cout << static_cast<int>(result);"
+    },
+    {
+      "id": "cpp-w01d01p1-039",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "無號轉換",
+      "type": "code_output",
+      "question": "32-bit int 環境中，輸出為何？",
+      "answer": "206",
+      "explanation": "−50 轉為 uint8_t 是模 256 轉換，不是飽和為 0。",
+      "code": "std::uint8_t a = 50, b = 100;\nstd::uint8_t result = a - b;\nstd::cout << static_cast<int>(result);"
+    },
+    {
+      "id": "cpp-w01d01p1-040",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "浮點下溢",
+      "type": "single_choice",
+      "question": "IEEE 754 float32、round-to-nearest 且支援次正常數時，10⁻⁵⁰ 儲存結果為何？",
+      "answer": "0",
+      "explanation": "此值低於最小正次正常數的一半，捨入為零。",
+      "options": [
+        "10⁻⁵⁰",
+        "10⁻³⁸",
+        "最小正次正常數",
+        "0"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-041",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "浮點下溢",
+      "type": "single_choice",
+      "question": "IEEE 754 float32 最小正次正常數約為何？",
+      "answer": "1.4 × 10⁻⁴⁵",
+      "explanation": "最小正次正常數是 2⁻¹⁴⁹。",
+      "options": [
+        "1.2 × 10⁻³⁸",
+        "1.4 × 10⁻⁴⁵",
+        "1.0 × 10⁻⁴⁸",
+        "2.2 × 10⁻³⁰⁸"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-042",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "飽和運算",
+      "type": "single_choice",
+      "question": "8-bit 灰階像素 200 增加亮度 100，採飽和運算時輸出為何？",
+      "answer": "255",
+      "explanation": "數學結果 300 超過上限，飽和為 255。",
+      "options": [
+        "44",
+        "255",
+        "300",
+        "0"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-043",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "飽和運算",
+      "type": "code_completion",
+      "question": "亮度調整需要先以 int 計算。填入 + 或 -。",
+      "answer": "+",
+      "explanation": "offset 已包含正負號，因此應使用 pixel + offset。",
+      "code": "const int result = pixel ____ offset;"
+    },
+    {
+      "id": "cpp-w01d01p1-044",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "飽和運算",
+      "type": "single_choice",
+      "question": "以下亮度調整程式哪個敘述是主要邏輯錯誤？",
+      "answer": "下限判斷使用減法，而非同一個 result",
+      "explanation": "應先算 pixel + offset，再針對同一個 int 結果檢查上下限。",
+      "options": [
+        "offset 使用 int",
+        "上限設定為 255",
+        "下限判斷使用減法，而非同一個 result",
+        "回傳型別為 uint8_t"
+      ],
+      "code": "if (pixel + offset > 255) return 255;\nif (pixel - offset < 0) return 0;\nreturn pixel + offset;"
+    },
+    {
+      "id": "cpp-w01d01p1-045",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "飽和運算",
+      "type": "single_choice",
+      "question": "亮度調整中，為什麼中間結果應使用 int 而非 uint8_t？",
+      "answer": "保留負值與大於 255 的結果，才能先檢查上下限",
+      "explanation": "過早轉為 uint8_t 會失去原始數值，無法可靠地進行飽和判斷。",
+      "options": [
+        "uint8_t 無法參與加法",
+        "int 永遠比 uint8_t 快",
+        "保留負值與大於 255 的結果，才能先檢查上下限",
+        "uint8_t 會自動將負數變成 0"
+      ]
+    },
+    {
+      "id": "cpp-w01d01p1-046",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "topic": "飽和運算",
+      "type": "multiple_choice",
+      "question": "若要正確實作 8-bit 像素飽和亮度調整，應具備哪些步驟？",
+      "answer": [
+        "以 int 計算 pixel + offset",
+        "先檢查結果是否小於 0 或大於 255",
+        "範圍安全後才轉回 uint8_t"
+      ],
+      "explanation": "先保留完整結果，再限制上下界，最後轉換。",
+      "options": [
+        "以 int 計算 pixel + offset",
+        "先檢查結果是否小於 0 或大於 255",
+        "先轉成 uint8_t 再檢查範圍",
+        "範圍安全後才轉回 uint8_t"
+      ]
+    }
+  ]
+}
