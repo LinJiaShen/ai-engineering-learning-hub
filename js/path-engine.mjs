@@ -17,31 +17,31 @@ export function pathQuestions(bank, units, random = Math.random,
   const limit = units.length === 1 ? 5 : 10;
   const eligible = units.flatMap(unit => unitQuestions(bank, unit));
   const priority = new Set(retryIds);
+  const lastSeen = q => Math.max(seen[q.id] ?? 0, reviews[q.id]?.lastAt ?? 0);
   const wrong = shuffle(eligible.filter(q => priority.has(q.id) ||
       reviews[q.id]?.lastCorrect === false), random);
   wrong.sort((a, b) => Number(priority.has(b.id)) - Number(priority.has(a.id)) ||
-      (reviews[a.id]?.lastAt ?? 0) - (reviews[b.id]?.lastAt ?? 0));
-  const result = wrong.slice(0, limit);
+      lastSeen(a) - lastSeen(b));
+  const result = wrong.slice(0, Math.floor(limit * 0.4));
   const selected = new Set(result.map(q => q.id));
-  const pools = units.map(unit => shuffle(unitQuestions(bank, unit)
-      .filter(q => !selected.has(q.id)), random)
-      .sort((a, b) => Number(Boolean(seen[a.id] || reviews[a.id])) -
-          Number(Boolean(seen[b.id] || reviews[b.id])) ||
-          (seen[a.id] ?? reviews[a.id]?.lastAt ?? 0) -
-          (seen[b.id] ?? reviews[b.id]?.lastAt ?? 0)));
-  // Ensure unseen questions are preferred globally while rotating units.
-  const older = [];
-  for (const pool of pools) {
-    const index = pool.findIndex(q => seen[q.id] || reviews[q.id]);
-    if (index >= 0) pool.splice(index).forEach(q => older.push(q));
-  }
-  while (result.length < limit && pools.some(pool => pool.length)) {
-    for (const pool of pools) {
-      if (pool.length && result.length < limit) result.push(pool.shift());
+  const unitFor = q => units.findIndex(unit => unitQuestions([q], unit).length);
+  const counts = units.map((_, i) => result.filter(q => unitFor(q) === i).length);
+  const fresh = shuffle(eligible.filter(q => !selected.has(q.id) &&
+      !seen[q.id] && !reviews[q.id] && !priority.has(q.id)), random);
+  const remaining = shuffle(eligible.filter(q => !selected.has(q.id)), random)
+      .sort((a,b) => lastSeen(a) - lastSeen(b));
+  function fill(pool) {
+    while (result.length < limit && pool.length) {
+      pool.sort((a,b) => counts[unitFor(a)] - counts[unitFor(b)]);
+      const q = pool.shift();
+      if (selected.has(q.id)) continue;
+      selected.add(q.id);
+      result.push(q);
+      ++counts[unitFor(q)];
     }
   }
-  result.push(...older.sort((a, b) => (seen[a.id] ?? reviews[a.id]?.lastAt ?? 0) -
-      (seen[b.id] ?? reviews[b.id]?.lastAt ?? 0)).slice(0, limit - result.length));
+  fill(fresh);
+  fill(remaining);
   return shuffle(result, random);
 }
 
@@ -51,7 +51,9 @@ export function alternative(bank, question, used, unit, random = Math.random,
       q.id !== question.id && !used.has(q.id));
   const ranked = shuffle(pool, random).sort((a, b) =>
       Number(b.topic === question.topic) - Number(a.topic === question.topic) ||
-      Number(Boolean(seen[a.id] || reviews[a.id])) - Number(Boolean(seen[b.id] || reviews[b.id])));
+      Number(Boolean(seen[a.id] || reviews[a.id])) - Number(Boolean(seen[b.id] || reviews[b.id])) ||
+      Math.max(seen[a.id] ?? 0, reviews[a.id]?.lastAt ?? 0) -
+      Math.max(seen[b.id] ?? 0, reviews[b.id]?.lastAt ?? 0));
   return ranked[0] ?? null;
 }
 

@@ -2463,6 +2463,3758 @@
         "-1 <= i 且 i < N"
       ],
       "explanation": "零起始索引的上界不包含 N。"
+    },
+    {
+      "id": "cpp-recall-1-1-001",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "資料型別",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "哪個敘述正確？",
+      "answer": "sizeof 回傳型別或物件占用的位元組數",
+      "options": [
+        "sizeof 回傳型別或物件占用的位元組數",
+        "sizeof 回傳位元數",
+        "sizeof 回傳有效位數",
+        "sizeof 回傳目前數值"
+      ],
+      "explanation": "sizeof 的單位為 byte。"
+    },
+    {
+      "id": "cpp-recall-1-1-002",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "資料型別",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "sizeof(char) 在 C++ 標準中為何？",
+      "answer": "1",
+      "options": [
+        "1",
+        "4",
+        "8",
+        "依字元內容而異"
+      ],
+      "explanation": "一個 char 的大小依定義為 1 byte。"
+    },
+    {
+      "id": "cpp-recall-1-1-003",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "資料型別",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "C++ 的 byte 是否由標準保證恰好 8 bits？",
+      "answer": "否，至少 8 bits",
+      "options": [
+        "否，至少 8 bits",
+        "是，永遠 8 bits",
+        "是，永遠 16 bits",
+        "由字串長度決定"
+      ],
+      "explanation": "CHAR_BIT 至少為 8；常見平台為 8。"
+    },
+    {
+      "id": "cpp-recall-1-1-004",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "指標",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "LP64 Linux 中，改變指標指向的位置會改變 sizeof(ptr) 嗎？",
+      "answer": "不會",
+      "options": [
+        "不會",
+        "會，依地址大小而變",
+        "會，依目標數值而變",
+        "只有非空指標才有大小"
+      ],
+      "explanation": "指標型別固定，sizeof 不取決於目前儲存的位址。"
+    },
+    {
+      "id": "cpp-recall-1-1-005",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "指標",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "sizeof(*p) 的 p 為空指標時，普通非 VLA C++17 運算式會實際解參考嗎？",
+      "answer": "不會",
+      "options": [
+        "不會",
+        "會，必定崩潰",
+        "會，回傳 0",
+        "會，自動配置記憶體"
+      ],
+      "explanation": "sizeof 的運算元通常不求值。"
+    },
+    {
+      "id": "cpp-recall-1-1-006",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "工程型別",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "若需儲存可能為負的像素差值，哪個型別較合適？",
+      "answer": "int",
+      "options": [
+        "int",
+        "uint8_t",
+        "bool",
+        "unsigned char"
+      ],
+      "explanation": "差值可能為負，int 可保存。"
+    },
+    {
+      "id": "cpp-recall-1-1-007",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "工程型別",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "儲存是否已完成初始化的旗標，最自然的型別？",
+      "answer": "bool",
+      "options": [
+        "bool",
+        "double",
+        "int64_t",
+        "char*"
+      ],
+      "explanation": "布林值直接表達真假。"
+    },
+    {
+      "id": "cpp-recall-1-1-008",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "浮點精確度",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "對常見 binary32 與 binary64 而言，哪個通常有較多有效位數？",
+      "answer": "double",
+      "options": [
+        "double",
+        "float",
+        "兩者必定相同",
+        "取決於變數名稱"
+      ],
+      "explanation": "binary64 有較多有效二進位位元。"
+    },
+    {
+      "id": "cpp-recall-1-1-009",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "浮點精確度",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "儲存 1.8×10¹⁸ 附近的數值，double 能否保證辨識相鄰整數？",
+      "answer": "不能",
+      "options": [
+        "不能",
+        "能，因為範圍足夠",
+        "能，因為 8 bytes",
+        "只有負數不能"
+      ],
+      "explanation": "浮點有效位數有限。"
+    },
+    {
+      "id": "cpp-recall-1-1-010",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "若 int 為 4 bytes，int a[3] 的 sizeof？",
+      "answer": "12",
+      "options": [
+        "12",
+        "3",
+        "4",
+        "8"
+      ],
+      "explanation": "陣列共有三個 int。"
+    },
+    {
+      "id": "cpp-recall-1-1-011",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "資料型別",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "相同大小的 int 和 float 是否代表相同數值範圍？",
+      "answer": "否",
+      "options": [
+        "否",
+        "是",
+        "只有正數相同",
+        "只有零不相同"
+      ],
+      "explanation": "位元編碼規則不同。"
+    },
+    {
+      "id": "cpp-recall-1-1-012",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "工程型別",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "std::uint32_t 名稱中的 32 指的是？",
+      "answer": "位元寬度",
+      "options": [
+        "位元寬度",
+        "位元組數",
+        "十進位有效位數",
+        "最大整數值"
+      ],
+      "explanation": "固定寬度整數名稱使用 bits。"
+    },
+    {
+      "id": "cpp-recall-1-2-013",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二進位",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "二進位 00001000 的無號值？",
+      "answer": "8",
+      "options": [
+        "8",
+        "4",
+        "16",
+        "10"
+      ],
+      "explanation": "只有權重 8 的位元為一。"
+    },
+    {
+      "id": "cpp-recall-1-2-014",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二進位",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "二進位 00000011 的無號值？",
+      "answer": "3",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "11"
+      ],
+      "explanation": "2+1=3。"
+    },
+    {
+      "id": "cpp-recall-1-2-015",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二進位",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "二進位左移一位且無位元遺失，無號數值通常如何變化？",
+      "answer": "乘以 2",
+      "options": [
+        "乘以 2",
+        "加 1",
+        "除以 2",
+        "乘以 10"
+      ],
+      "explanation": "每個位元權重加倍。"
+    },
+    {
+      "id": "cpp-recall-1-2-016",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "8-bit 二補數的 11111110 代表？",
+      "answer": "-2",
+      "options": [
+        "-2",
+        "-1",
+        "-126",
+        "254"
+      ],
+      "explanation": "254-256=-2。"
+    },
+    {
+      "id": "cpp-recall-1-2-017",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "8-bit 二補數的 10000010 代表？",
+      "answer": "-126",
+      "options": [
+        "-126",
+        "-2",
+        "130",
+        "-128"
+      ],
+      "explanation": "130-256=-126。"
+    },
+    {
+      "id": "cpp-recall-1-2-018",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "8-bit 二補數的 01111110 代表？",
+      "answer": "126",
+      "options": [
+        "126",
+        "-126",
+        "127",
+        "254"
+      ],
+      "explanation": "最高位為零，64+32+16+8+4+2=126。"
+    },
+    {
+      "id": "cpp-recall-1-2-019",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "8-bit 二補數中，哪個數值不存在？",
+      "answer": "128",
+      "options": [
+        "128",
+        "127",
+        "-128",
+        "0"
+      ],
+      "explanation": "最大正數為 127。"
+    },
+    {
+      "id": "cpp-recall-1-2-020",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "8-bit 二補數中，-128 的相反數能以同一型別表示嗎？",
+      "answer": "不能",
+      "options": [
+        "不能",
+        "可以，128",
+        "可以，-128",
+        "可以，0"
+      ],
+      "explanation": "正數範圍止於 127。此處指數學值表示範圍。"
+    },
+    {
+      "id": "cpp-recall-1-2-021",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "固定 8-bit 位元模型中，00000001 + 11111111 的低 8 位？",
+      "answer": "00000000",
+      "options": [
+        "00000000",
+        "11111111",
+        "10000000",
+        "00000001"
+      ],
+      "explanation": "低 8 位的和為零。"
+    },
+    {
+      "id": "cpp-recall-1-2-022",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "將 +1 轉為 8-bit 二補數的 -1，反轉後再加一得到？",
+      "answer": "11111111",
+      "options": [
+        "11111111",
+        "11111110",
+        "10000001",
+        "00000001"
+      ],
+      "explanation": "反轉為 11111110，再加一。"
+    },
+    {
+      "id": "cpp-recall-1-2-023",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "8-bit 二補數的 -2 位元表示？",
+      "answer": "11111110",
+      "options": [
+        "11111110",
+        "10000010",
+        "11111101",
+        "00000010"
+      ],
+      "explanation": "+2 反轉再加一。"
+    },
+    {
+      "id": "cpp-recall-1-2-024",
+      "lesson_id": "W01D01P1",
+      "section": "1.2",
+      "unit_id": "1-2",
+      "topic": "二補數",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "二補數最高位為 1 是否表示其餘位元全為絕對值？",
+      "answer": "不是",
+      "options": [
+        "不是",
+        "是",
+        "只有 -1 是",
+        "只有 -128 是"
+      ],
+      "explanation": "最高位有負權重。"
+    },
+    {
+      "id": "cpp-recall-1-3-025",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "int n(7); 是哪一種初始化？",
+      "answer": "Direct Initialization",
+      "options": [
+        "Direct Initialization",
+        "Assignment",
+        "Copy Initialization",
+        "Default Initialization"
+      ],
+      "explanation": "圓括號直接初始化。"
+    },
+    {
+      "id": "cpp-recall-1-3-026",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "int n = {7}; 是哪一種初始化？",
+      "answer": "Copy-list Initialization",
+      "options": [
+        "Copy-list Initialization",
+        "Assignment",
+        "Direct Initialization",
+        "Default Initialization"
+      ],
+      "explanation": "等號搭配大括號為 copy-list initialization。"
+    },
+    {
+      "id": "cpp-recall-1-3-027",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "int n{}; 屬於哪一種情況？",
+      "answer": "以空串列初始化新物件",
+      "options": [
+        "以空串列初始化新物件",
+        "對既有物件賦值",
+        "宣告但未定義",
+        "讀取未初始化值"
+      ],
+      "explanation": "空串列初始化 int 為零。"
+    },
+    {
+      "id": "cpp-recall-1-3-028",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "以下第二行的性質？",
+      "answer": "Assignment",
+      "options": [
+        "Assignment",
+        "Initialization",
+        "Declaration",
+        "Definition"
+      ],
+      "explanation": "n 已存在。",
+      "code": "int n = 3;\nn = 8;"
+    },
+    {
+      "id": "cpp-recall-1-3-029",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "以下第二行的性質？",
+      "answer": "Copy Initialization",
+      "options": [
+        "Copy Initialization",
+        "Assignment",
+        "Default Initialization",
+        "Direct-list Initialization"
+      ],
+      "explanation": "m 是新建立的物件。",
+      "code": "int n = 3;\nint m = n;"
+    },
+    {
+      "id": "cpp-recall-1-3-030",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "C++17 中，區域 int n; 後先執行 n = 2; 再讀取，是否合法？",
+      "answer": "合法",
+      "options": [
+        "合法",
+        "宣告即 UB",
+        "賦值即 UB",
+        "永遠不合法"
+      ],
+      "explanation": "先賦值後讀取。"
+    },
+    {
+      "id": "cpp-recall-1-3-031",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "C++17 中，區域 int n; 後直接 return n; 有何問題？",
+      "answer": "讀取不確定值",
+      "options": [
+        "讀取不確定值",
+        "只是宣告錯誤",
+        "自動回傳 0",
+        "保證回傳上次數值"
+      ],
+      "explanation": "未初始化普通 int 的讀取為 UB。"
+    },
+    {
+      "id": "cpp-recall-1-3-032",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "哪個寫法可讓區域 int 初始為零？",
+      "answer": "int n{};",
+      "options": [
+        "int n{};",
+        "int n;",
+        "int* n;",
+        "int n(5);"
+      ],
+      "explanation": "空大括號使 int 初始化為零。"
+    },
+    {
+      "id": "cpp-recall-1-3-033",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "下列哪個是在建立物件時指定初值？",
+      "answer": "int n = 9;",
+      "options": [
+        "int n = 9;",
+        "n = 9;",
+        "++n;",
+        "n += 9;"
+      ],
+      "explanation": "新物件的初值屬初始化。"
+    },
+    {
+      "id": "cpp-recall-1-3-034",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "C++17 中，int n{1.5}; 的結果？",
+      "answer": "不符合標準",
+      "options": [
+        "不符合標準",
+        "n 為 1",
+        "n 為 2",
+        "執行時必定 UB"
+      ],
+      "explanation": "串列初始化禁止浮點到整數。"
+    },
+    {
+      "id": "cpp-recall-1-3-035",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "int n = -2.8; 的值？",
+      "answer": "-2",
+      "options": [
+        "-2",
+        "-3",
+        "2",
+        "-2.8"
+      ],
+      "explanation": "朝零截斷。"
+    },
+    {
+      "id": "cpp-recall-1-3-036",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "int n(2.9); 的值？",
+      "answer": "2",
+      "options": [
+        "2",
+        "3",
+        "2.9",
+        "編譯錯誤"
+      ],
+      "explanation": "圓括號初始化允許這項可表示的轉換。"
+    },
+    {
+      "id": "cpp-recall-1-3-037",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "下列何者為宣告、定義且預設初始化？",
+      "answer": "int local;",
+      "options": [
+        "int local;",
+        "local = 1;",
+        "++local;",
+        "extern int global;"
+      ],
+      "explanation": "普通區域 int 宣告同時定義物件。"
+    },
+    {
+      "id": "cpp-recall-1-3-038",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "函式內 static int n; 若無其他初始化，初始值為何？",
+      "answer": "0",
+      "options": [
+        "0",
+        "不確定",
+        "1",
+        "取決於上次呼叫"
+      ],
+      "explanation": "靜態儲存期物件會先零初始化。"
+    },
+    {
+      "id": "cpp-recall-1-3-039",
+      "lesson_id": "W01D01P1",
+      "section": "1.3",
+      "unit_id": "1-3",
+      "topic": "初始化",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "int n = 0; 和 int n{}; 對 int 的初始值是否相同？",
+      "answer": "是，都是 0",
+      "options": [
+        "是，都是 0",
+        "否，後者不確定",
+        "否，前者為 1",
+        "依編譯器隨機"
+      ],
+      "explanation": "兩種語法都可得到零。"
+    },
+    {
+      "id": "cpp-recall-1-4-040",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "unit_id": "1-4",
+      "topic": "無號回繞",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "無號運算回繞是否屬於有號溢位 UB？",
+      "answer": "否，無號有定義的模數運算",
+      "options": [
+        "否，無號有定義的模數運算",
+        "是",
+        "只有加法是",
+        "只有減法是"
+      ],
+      "explanation": "無號算術具有模數語意。"
+    },
+    {
+      "id": "cpp-recall-1-4-041",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "unit_id": "1-4",
+      "topic": "有號溢位",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "使用 int64_t 是否能保證任何整數加法都安全？",
+      "answer": "不能，仍有範圍上限",
+      "options": [
+        "不能，仍有範圍上限",
+        "能",
+        "只有負數安全",
+        "只有乘法安全"
+      ],
+      "explanation": "較寬型別仍可能溢位。"
+    },
+    {
+      "id": "cpp-recall-1-4-042",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "unit_id": "1-4",
+      "topic": "整數提升",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "32-bit int 環境下，uint8_t a=255; auto x=a+1; 的型別？",
+      "answer": "int",
+      "options": [
+        "int",
+        "uint8_t",
+        "uint16_t",
+        "bool"
+      ],
+      "explanation": "小整數先提升。"
+    },
+    {
+      "id": "cpp-recall-1-4-043",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "unit_id": "1-4",
+      "topic": "無號轉換",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "int x=-2; 轉為 uint8_t，結果？",
+      "answer": "254",
+      "options": [
+        "254",
+        "0",
+        "255",
+        "-2"
+      ],
+      "explanation": "模 256 轉換。"
+    },
+    {
+      "id": "cpp-recall-1-4-044",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "unit_id": "1-4",
+      "topic": "飽和運算",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "8-bit 像素 250 加 10 後飽和輸出？",
+      "answer": "255",
+      "options": [
+        "255",
+        "4",
+        "260",
+        "0"
+      ],
+      "explanation": "完整結果超出上限。"
+    },
+    {
+      "id": "cpp-recall-1-4-045",
+      "lesson_id": "W01D01P1",
+      "section": "1.4",
+      "unit_id": "1-4",
+      "topic": "浮點下溢",
+      "type": "single_choice",
+      "stage": "review",
+      "question": "浮點下溢是否等於除以零？",
+      "answer": "不是",
+      "options": [
+        "不是",
+        "是",
+        "只在 float 是",
+        "只在 double 是"
+      ],
+      "explanation": "下溢描述極小非零數值。"
+    },
+    {
+      "id": "cpp-recall-1-5-046",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "哪個情況最能描述 implicit conversion？",
+      "answer": "編譯器依語言規則轉換型別",
+      "options": [
+        "編譯器依語言規則轉換型別",
+        "使用者手動指定每次轉型",
+        "改變記憶體位址",
+        "改變變數名稱"
+      ],
+      "explanation": "隱式轉型不需明寫 cast。"
+    },
+    {
+      "id": "cpp-recall-1-5-047",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "以下初始化的轉型方向？",
+      "answer": "int → float",
+      "options": [
+        "int → float",
+        "float → int",
+        "double → int",
+        "無轉型"
+      ],
+      "explanation": "整數常值轉為 float。",
+      "code": "float gain = 2;"
+    },
+    {
+      "id": "cpp-recall-1-5-048",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "以下賦值是否包含型別轉換？",
+      "answer": "是，int 轉 double",
+      "options": [
+        "是，int 轉 double",
+        "否，沒有等號",
+        "否，都是 int",
+        "是，double 轉 int"
+      ],
+      "explanation": "右側 int 轉為左側 double。",
+      "code": "double gain = 0.0;\ngain = 5;"
+    },
+    {
+      "id": "cpp-recall-1-5-049",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "浮點轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "double 轉 int 時，若數值可表示，會採用？",
+      "answer": "朝零截斷",
+      "options": [
+        "朝零截斷",
+        "四捨五入",
+        "無條件進位",
+        "取絕對值"
+      ],
+      "explanation": "正負小數皆朝零。"
+    },
+    {
+      "id": "cpp-recall-1-5-050",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "浮點轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int n = 0.9; 的結果？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "0.9"
+      ],
+      "explanation": "朝零截斷。"
+    },
+    {
+      "id": "cpp-recall-1-5-051",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "浮點轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int n = -0.9; 的結果？",
+      "answer": "0",
+      "options": [
+        "0",
+        "-1",
+        "1",
+        "-0.9"
+      ],
+      "explanation": "朝零截斷。"
+    },
+    {
+      "id": "cpp-recall-1-5-052",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "浮點轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "float x = 1.0f; 中 f 的用途？",
+      "answer": "指定常值為 float",
+      "options": [
+        "指定常值為 float",
+        "指定 x 為 int",
+        "要求四捨五入",
+        "指定 64 bits"
+      ],
+      "explanation": "浮點常值後綴。"
+    },
+    {
+      "id": "cpp-recall-1-5-053",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "float 與 int 相加，常見 C++17 運算型別為？",
+      "answer": "float",
+      "options": [
+        "float",
+        "int",
+        "double",
+        "unsigned int"
+      ],
+      "explanation": "一般算術轉換將 int 轉為 float。"
+    },
+    {
+      "id": "cpp-recall-1-5-054",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "double 與 float 相加的型別？",
+      "answer": "double",
+      "options": [
+        "double",
+        "float",
+        "int",
+        "long long"
+      ],
+      "explanation": "float 轉為 double。"
+    },
+    {
+      "id": "cpp-recall-1-5-055",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "32-bit int 中，1 / 2 的結果？",
+      "answer": "0",
+      "options": [
+        "0",
+        "0.5",
+        "1",
+        "2"
+      ],
+      "explanation": "整數除法朝零截斷。"
+    },
+    {
+      "id": "cpp-recall-1-5-056",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "1 / 2.0 的結果？",
+      "answer": "0.5",
+      "options": [
+        "0.5",
+        "0",
+        "1",
+        "2"
+      ],
+      "explanation": "double 運算元使另一運算元轉為 double。"
+    },
+    {
+      "id": "cpp-recall-1-5-057",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "double x = 1 / 2; 的 x？",
+      "answer": "0.0",
+      "options": [
+        "0.0",
+        "0.5",
+        "1.0",
+        "編譯錯誤"
+      ],
+      "explanation": "先整數除法，才轉 double。"
+    },
+    {
+      "id": "cpp-recall-1-5-058",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "如何使 int a、b 的除法產生 double 結果？",
+      "answer": "先將其中一個運算元轉 double",
+      "options": [
+        "先將其中一個運算元轉 double",
+        "先整數相除，再轉 double",
+        "將結果存入 int",
+        "將兩者改成 bool"
+      ],
+      "explanation": "必須在運算前轉型。"
+    },
+    {
+      "id": "cpp-recall-1-5-059",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "32-bit int/unsigned int 中，-1 == UINT_MAX 結果？",
+      "answer": "true",
+      "options": [
+        "true",
+        "false",
+        "UB",
+        "編譯錯誤"
+      ],
+      "explanation": "int -1 轉 unsigned int 為最大值。"
+    },
+    {
+      "id": "cpp-recall-1-5-060",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "比較有號索引與 unsigned 長度時，主要風險？",
+      "answer": "負值可能轉成很大的無號數",
+      "options": [
+        "負值可能轉成很大的無號數",
+        "長度必定變成負數",
+        "比較必定無法編譯",
+        "比較會修改索引"
+      ],
+      "explanation": "混合型別可能觸發無號轉換。"
+    },
+    {
+      "id": "cpp-recall-1-5-061",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "bool b = 5; 的結果？",
+      "answer": "true",
+      "options": [
+        "true",
+        "false",
+        "5",
+        "編譯錯誤"
+      ],
+      "explanation": "非零算術值轉 bool 為 true。"
+    },
+    {
+      "id": "cpp-recall-1-5-062",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "bool b = 0; 的結果？",
+      "answer": "false",
+      "options": [
+        "false",
+        "true",
+        "0.5",
+        "UB"
+      ],
+      "explanation": "零轉 bool 為 false。"
+    },
+    {
+      "id": "cpp-recall-1-5-063",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "將 int 轉為 float 是否一定精確？",
+      "answer": "不一定",
+      "options": [
+        "不一定",
+        "一定",
+        "只要正數就一定",
+        "只要是 32-bit 就一定"
+      ],
+      "explanation": "浮點有效位數有限。"
+    },
+    {
+      "id": "cpp-recall-1-5-064",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "auto x = 2.0; 的 x 型別？",
+      "answer": "double",
+      "options": [
+        "double",
+        "float",
+        "int",
+        "bool"
+      ],
+      "explanation": "auto 依初始化運算式推導。"
+    },
+    {
+      "id": "cpp-recall-1-5-065",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "auto x = 2.0f; 的 x 型別？",
+      "answer": "float",
+      "options": [
+        "float",
+        "double",
+        "int",
+        "bool"
+      ],
+      "explanation": "f 後綴指定 float。"
+    },
+    {
+      "id": "cpp-recall-1-5-066",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "浮點轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "浮點轉 int 超出可表示範圍是否保證飽和？",
+      "answer": "不保證，可能為 UB",
+      "options": [
+        "不保證，可能為 UB",
+        "保證最大值",
+        "保證零",
+        "保證模數回繞"
+      ],
+      "explanation": "截斷後無法由目的整數型別表示則為 UB。"
+    },
+    {
+      "id": "cpp-recall-1-5-067",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "混合運算",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int x = 5 / 2; 的結果？",
+      "answer": "2",
+      "options": [
+        "2",
+        "2.5",
+        "3",
+        "0"
+      ],
+      "explanation": "整數除法朝零截斷。"
+    },
+    {
+      "id": "cpp-recall-1-6-068",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "明確轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast 的主要用途？",
+      "answer": "明確表達型別轉換意圖",
+      "options": [
+        "明確表達型別轉換意圖",
+        "配置記憶體",
+        "檢查所有執行期錯誤",
+        "避免所有資訊損失"
+      ],
+      "explanation": "明確轉型不是自動安全檢查。"
+    },
+    {
+      "id": "cpp-recall-1-6-069",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "明確轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast<double>(5) 的型別？",
+      "answer": "double",
+      "options": [
+        "double",
+        "int",
+        "float",
+        "unsigned int"
+      ],
+      "explanation": "目的型別由尖括號指定。"
+    },
+    {
+      "id": "cpp-recall-1-6-070",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "明確轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast<int>(-4.7) 的值？",
+      "answer": "-4",
+      "options": [
+        "-4",
+        "-5",
+        "4",
+        "-4.7"
+      ],
+      "explanation": "朝零截斷。"
+    },
+    {
+      "id": "cpp-recall-1-6-071",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "明確轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast<int>(0.8) 的值？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "0.8",
+        "UB"
+      ],
+      "explanation": "朝零截斷且可表示。"
+    },
+    {
+      "id": "cpp-recall-1-6-072",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "明確轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast<int>(-0.8) 的值？",
+      "answer": "0",
+      "options": [
+        "0",
+        "-1",
+        "1",
+        "-0.8"
+      ],
+      "explanation": "朝零截斷。"
+    },
+    {
+      "id": "cpp-recall-1-6-073",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "明確轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "下列何者明確將 x 轉為 double？",
+      "answer": "static_cast<double>(x)",
+      "options": [
+        "static_cast<double>(x)",
+        "sizeof(x)",
+        "double x;",
+        "x == 0"
+      ],
+      "explanation": "明確指定目的型別。"
+    },
+    {
+      "id": "cpp-recall-1-6-074",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "明確轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast 是否會修改原始純量變數 x？",
+      "answer": "不會，轉換產生結果值",
+      "options": [
+        "不會，轉換產生結果值",
+        "會，改變 x 的宣告型別",
+        "會，必定清零",
+        "會，移除 x"
+      ],
+      "explanation": "純量值轉換不修改原物件。"
+    },
+    {
+      "id": "cpp-recall-1-6-075",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 中，int x{2.0}; 為何不合法？",
+      "answer": "浮點轉整數在串列初始化中屬窄化",
+      "options": [
+        "浮點轉整數在串列初始化中屬窄化",
+        "2.0 超過 int 最大值",
+        "int 不能初始化",
+        "大括號只能用於陣列"
+      ],
+      "explanation": "即便數值為整數也禁止。"
+    },
+    {
+      "id": "cpp-recall-1-6-076",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 中，int x = 2.0; 是否合法？",
+      "answer": "合法，x 為 2",
+      "options": [
+        "合法，x 為 2",
+        "不合法，所有浮點轉整數都禁止",
+        "合法，x 為 double",
+        "必定 UB"
+      ],
+      "explanation": "複製初始化允許可表示的轉換。"
+    },
+    {
+      "id": "cpp-recall-1-6-077",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 中，int x(2.0); 是否合法？",
+      "answer": "合法",
+      "options": [
+        "合法",
+        "不合法",
+        "只有 static int 合法",
+        "必定 UB"
+      ],
+      "explanation": "圓括號初始化允許此轉換。"
+    },
+    {
+      "id": "cpp-recall-1-6-078",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 中，uint8_t x{0}; 是否合法？",
+      "answer": "合法",
+      "options": [
+        "合法",
+        "不合法",
+        "只有負數合法",
+        "必定 UB"
+      ],
+      "explanation": "常值 0 可表示。"
+    },
+    {
+      "id": "cpp-recall-1-6-079",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 中，uint8_t x{-1}; 是否合法？",
+      "answer": "不合法",
+      "options": [
+        "不合法",
+        "合法且為 255",
+        "合法且為 0",
+        "必定執行時 UB"
+      ],
+      "explanation": "負常值無法由 uint8_t 表示。"
+    },
+    {
+      "id": "cpp-recall-1-6-080",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 中，uint8_t x{100}; 是否合法？",
+      "answer": "合法",
+      "options": [
+        "合法",
+        "不合法，所有 int 都窄化",
+        "只有 255 合法",
+        "執行時才合法"
+      ],
+      "explanation": "整數常值 100 可表示。"
+    },
+    {
+      "id": "cpp-recall-1-6-081",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 中，以下哪個敘述正確？",
+      "answer": "x 不是常值運算式，串列初始化不合法",
+      "options": [
+        "x 不是常值運算式，串列初始化不合法",
+        "x 的值為 5 所以一定合法",
+        "會自動飽和",
+        "會變成 float"
+      ],
+      "explanation": "整數轉較窄型別的例外要求常值運算式。",
+      "code": "int x = 5;\nuint8_t y{x};"
+    },
+    {
+      "id": "cpp-recall-1-6-082",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 中，以下程式是否合法？",
+      "answer": "合法，常值運算式可精確表示",
+      "options": [
+        "合法，常值運算式可精確表示",
+        "不合法，所有 int 轉 uint8_t 都禁止",
+        "不合法，constexpr 不可轉型",
+        "執行時才判斷"
+      ],
+      "explanation": "constexpr 的 5 可由 uint8_t 表示。",
+      "code": "constexpr int x = 5;\nuint8_t y{x};"
+    },
+    {
+      "id": "cpp-recall-1-6-083",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast<uint8_t>(-1) 會得到？",
+      "answer": "255",
+      "options": [
+        "255",
+        "0",
+        "-1",
+        "編譯錯誤"
+      ],
+      "explanation": "轉無號整數依模 256。"
+    },
+    {
+      "id": "cpp-recall-1-6-084",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast<uint8_t>(256) 的結果？",
+      "answer": "0",
+      "options": [
+        "0",
+        "255",
+        "256",
+        "UB"
+      ],
+      "explanation": "模 256。"
+    },
+    {
+      "id": "cpp-recall-1-6-085",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast<uint8_t>(255) 的結果？",
+      "answer": "255",
+      "options": [
+        "255",
+        "0",
+        "-1",
+        "UB"
+      ],
+      "explanation": "255 在有效範圍。"
+    },
+    {
+      "id": "cpp-recall-1-6-086",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若 static_cast<int>(浮點值) 的截斷結果超出 int 範圍，標準保證？",
+      "answer": "不保證有效結果，屬 UB",
+      "options": [
+        "不保證有效結果，屬 UB",
+        "飽和至 INT_MAX",
+        "回繞",
+        "回傳 0"
+      ],
+      "explanation": "明確轉型不消除超出範圍的 UB。"
+    },
+    {
+      "id": "cpp-recall-1-6-087",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "想避免 int 轉 uint8_t 時遺失資料，應先做什麼？",
+      "answer": "確認原值在 0～255",
+      "options": [
+        "確認原值在 0～255",
+        "先轉型再確認",
+        "先取絕對值",
+        "先加 256"
+      ],
+      "explanation": "檢查目的型別可表示範圍。"
+    },
+    {
+      "id": "cpp-recall-1-6-088",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "明確轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "static_cast<int>(3.0) 是否因為明確寫出而一定窄化違規？",
+      "answer": "不是，這是允許的明確轉型",
+      "options": [
+        "不是，這是允許的明確轉型",
+        "是",
+        "必定 UB",
+        "一定變為 double"
+      ],
+      "explanation": "串列初始化的窄化限制不等於所有 cast 都禁止。"
+    },
+    {
+      "id": "cpp-recall-1-6-089",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "窄化轉換",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "哪種初始化語法最直接阻止這類浮點轉整數窄化？",
+      "answer": "大括號串列初始化",
+      "options": [
+        "大括號串列初始化",
+        "一般等號初始化",
+        "圓括號初始化",
+        "先 static_cast 再初始化"
+      ],
+      "explanation": "串列初始化有窄化限制。"
+    },
+    {
+      "id": "cpp-recall-1-6-090",
+      "lesson_id": "W01D01P1",
+      "section": "1.6",
+      "unit_id": "1-6",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "明確轉型是否等於飽和運算？",
+      "answer": "否",
+      "options": [
+        "否",
+        "是",
+        "只在 int 成立",
+        "只在 float 成立"
+      ],
+      "explanation": "飽和需明確限制上下限。"
+    },
+    {
+      "id": "cpp-recall-1-7-091",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "如果要判斷 int 能否精確轉為 uint8_t，應使用？",
+      "answer": "0 <= x 且 x <= 255",
+      "options": [
+        "0 <= x 且 x <= 255",
+        "x != 0",
+        "x <= 255 即可",
+        "x >= 0 即可"
+      ],
+      "explanation": "上下界都需檢查。"
+    },
+    {
+      "id": "cpp-recall-1-7-092",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "下列何者為合法的 8-bit 像素邊界值？",
+      "answer": "0 和 255",
+      "options": [
+        "0 和 255",
+        "-1 和 256",
+        "1 和 256",
+        "-128 和 127"
+      ],
+      "explanation": "uint8_t 的範圍為 0～255。"
+    },
+    {
+      "id": "cpp-recall-1-7-093",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "像素值 0 減 1，飽和輸出？",
+      "answer": "0",
+      "options": [
+        "0",
+        "255",
+        "-1",
+        "1"
+      ],
+      "explanation": "飽和至下限。"
+    },
+    {
+      "id": "cpp-recall-1-7-094",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "像素值 255 加 1，飽和輸出？",
+      "answer": "255",
+      "options": [
+        "255",
+        "0",
+        "256",
+        "1"
+      ],
+      "explanation": "飽和至上限。"
+    },
+    {
+      "id": "cpp-recall-1-7-095",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "像素值 10 加 offset=-3，正常輸出？",
+      "answer": "7",
+      "options": [
+        "7",
+        "13",
+        "0",
+        "255"
+      ],
+      "explanation": "有號 offset 直接相加。"
+    },
+    {
+      "id": "cpp-recall-1-7-096",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "像素值 10 加 offset=0，正常輸出？",
+      "answer": "10",
+      "options": [
+        "10",
+        "0",
+        "255",
+        "1"
+      ],
+      "explanation": "零偏移不改變亮度。"
+    },
+    {
+      "id": "cpp-recall-1-7-097",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "像素值 250 加 offset=10，飽和輸出？",
+      "answer": "255",
+      "options": [
+        "255",
+        "4",
+        "260",
+        "240"
+      ],
+      "explanation": "上限限制。"
+    },
+    {
+      "id": "cpp-recall-1-7-098",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "像素值 5 加 offset=-10，飽和輸出？",
+      "answer": "0",
+      "options": [
+        "0",
+        "251",
+        "-5",
+        "15"
+      ],
+      "explanation": "下限限制。"
+    },
+    {
+      "id": "cpp-recall-1-7-099",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "下列哪個順序容易造成錯誤？",
+      "answer": "先轉 uint8_t 再檢查是否超過 255",
+      "options": [
+        "先轉 uint8_t 再檢查是否超過 255",
+        "先用 int 相加",
+        "先檢查上下界",
+        "最後轉 uint8_t"
+      ],
+      "explanation": "先轉型會遺失超界資訊。"
+    },
+    {
+      "id": "cpp-recall-1-7-100",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "以下哪個判斷可以檢查下限？",
+      "answer": "result < 0",
+      "options": [
+        "result < 0",
+        "result > 0",
+        "result == 255",
+        "result > 255"
+      ],
+      "explanation": "負值低於下限。"
+    },
+    {
+      "id": "cpp-recall-1-7-101",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "以下哪個判斷可以檢查上限？",
+      "answer": "result > 255",
+      "options": [
+        "result > 255",
+        "result < 255",
+        "result < 0",
+        "result == 0"
+      ],
+      "explanation": "超過最大像素。"
+    },
+    {
+      "id": "cpp-recall-1-7-102",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "結果正好等於 255 是否必須特別轉為其他值？",
+      "answer": "不需要",
+      "options": [
+        "不需要",
+        "應轉為 0",
+        "應轉為 254",
+        "應轉為 -1"
+      ],
+      "explanation": "255 是合法值。"
+    },
+    {
+      "id": "cpp-recall-1-7-103",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "結果正好等於 0 是否為超界？",
+      "answer": "不是",
+      "options": [
+        "不是",
+        "是，下限不含零",
+        "是，上限溢位",
+        "取決於 offset 正負"
+      ],
+      "explanation": "零是合法值。"
+    },
+    {
+      "id": "cpp-recall-1-7-104",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "工程應用",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "將兩個 uint8_t 像素先相加再取平均，中間結果使用？",
+      "answer": "int",
+      "options": [
+        "int",
+        "uint8_t",
+        "bool",
+        "int8_t"
+      ],
+      "explanation": "先保留總和避免回繞。"
+    },
+    {
+      "id": "cpp-recall-1-7-105",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "工程應用",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "uint8_t 中間結果過早回繞，主要影響？",
+      "answer": "後續上下界判斷不再可靠",
+      "options": [
+        "後續上下界判斷不再可靠",
+        "總是增加準確率",
+        "只改變變數名稱",
+        "不影響數值"
+      ],
+      "explanation": "回繞會破壞原始數學值。"
+    },
+    {
+      "id": "cpp-recall-1-7-106",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "工程應用",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "飽和減法的目的？",
+      "answer": "避免負結果回繞成高亮像素",
+      "options": [
+        "避免負結果回繞成高亮像素",
+        "使所有像素都變成零",
+        "讓所有像素變亮",
+        "使負值變成 255"
+      ],
+      "explanation": "限制於合法範圍。"
+    },
+    {
+      "id": "cpp-recall-1-7-107",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "工程應用",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "要測試亮度調整的邊界，哪組最適合？",
+      "answer": "0、255 及會超出上下限的偏移",
+      "options": [
+        "0、255 及會超出上下限的偏移",
+        "只測 100+0",
+        "只測正偏移",
+        "只測 128"
+      ],
+      "explanation": "邊界和超界案例能檢查飽和。"
+    },
+    {
+      "id": "cpp-recall-1-7-108",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若 offset 可能為負，哪個型別能直接表達？",
+      "answer": "int",
+      "options": [
+        "int",
+        "uint8_t",
+        "bool",
+        "unsigned int"
+      ],
+      "explanation": "有號整數適合負偏移。"
+    },
+    {
+      "id": "cpp-recall-1-7-109",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++17 的 std::clamp(value,0,255) 可用於？",
+      "answer": "限制 int 結果在 0～255",
+      "options": [
+        "限制 int 結果在 0～255",
+        "自動擴張陣列",
+        "將所有值轉成 float",
+        "配置記憶體"
+      ],
+      "explanation": "clamp 將數值限制於區間。"
+    },
+    {
+      "id": "cpp-recall-1-7-110",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "std::clamp 宣告於哪個標頭？",
+      "answer": "<algorithm>",
+      "options": [
+        "<algorithm>",
+        "<iostream>",
+        "<cstdint>",
+        "<vector>"
+      ],
+      "explanation": "標準演算法標頭。"
+    },
+    {
+      "id": "cpp-recall-1-7-111",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "工程應用",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若輸入偏移範圍為 -255～255，32-bit int 儲存 pixel+offset 是否足夠？",
+      "answer": "足夠",
+      "options": [
+        "足夠",
+        "不足",
+        "只有 offset 正數才足夠",
+        "一定溢位"
+      ],
+      "explanation": "結果介於 -255～510。"
+    },
+    {
+      "id": "cpp-recall-1-7-112",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "下列何者最重要？",
+      "answer": "同一個中間結果用於上下界檢查及回傳",
+      "options": [
+        "同一個中間結果用於上下界檢查及回傳",
+        "上界用加法、下界用減法",
+        "先回傳再檢查",
+        "每次轉回 uint8_t"
+      ],
+      "explanation": "一致的數學運算避免邏輯錯誤。"
+    },
+    {
+      "id": "cpp-recall-1-7-113",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "整數安全轉型前，應檢查來源還是轉型後的值？",
+      "answer": "來源值",
+      "options": [
+        "來源值",
+        "只檢查轉型後",
+        "兩者都不用",
+        "只檢查變數名稱"
+      ],
+      "explanation": "轉換可能已遺失資訊。"
+    },
+    {
+      "id": "cpp-recall-2-1-114",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "內建陣列 int a[3] 的元素型別？",
+      "answer": "int",
+      "options": [
+        "int",
+        "int*",
+        "double",
+        "bool"
+      ],
+      "explanation": "元素同型別。"
+    },
+    {
+      "id": "cpp-recall-2-1-115",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[4]{}; 的 a[2] 初值？",
+      "answer": "0",
+      "options": [
+        "0",
+        "2",
+        "4",
+        "不確定"
+      ],
+      "explanation": "空串列初始化全部元素。"
+    },
+    {
+      "id": "cpp-recall-2-1-116",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]{1}; 的其餘元素？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "不確定",
+        "編譯錯誤"
+      ],
+      "explanation": "未指定的剩餘元素零初始化。"
+    },
+    {
+      "id": "cpp-recall-2-1-117",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[]{2, 4, 6}; 的元素數？",
+      "answer": "3",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "6"
+      ],
+      "explanation": "編譯器從初始化列表推導大小。"
+    },
+    {
+      "id": "cpp-recall-2-1-118",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]{1,2,3,4}; 是否符合標準？",
+      "answer": "不符合，初值過多",
+      "options": [
+        "不符合，初值過多",
+        "符合，丟棄 4",
+        "符合，自動增長",
+        "符合，覆寫第一個元素"
+      ],
+      "explanation": "內建陣列容量固定。"
+    },
+    {
+      "id": "cpp-recall-2-1-119",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "內建陣列可以直接使用 a = b 複製整個陣列嗎？",
+      "answer": "不可以",
+      "options": [
+        "不可以",
+        "可以",
+        "只有 int 可以",
+        "只有長度為 1 可以"
+      ],
+      "explanation": "內建陣列不支援直接整體賦值。"
+    },
+    {
+      "id": "cpp-recall-2-1-120",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]{1,2,3}; a[1] = 9; 後 a[1]？",
+      "answer": "9",
+      "options": [
+        "9",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": "元素可透過索引修改。"
+    },
+    {
+      "id": "cpp-recall-2-1-121",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]{1,2,3}; a[2]？",
+      "answer": "3",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "explanation": "索引從零開始。"
+    },
+    {
+      "id": "cpp-recall-2-1-122",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "普通區域 int a[3]; 沒有初始化時，是否保證元素為零？",
+      "answer": "不保證",
+      "options": [
+        "不保證",
+        "保證",
+        "只有第一個為零",
+        "只有最後一個為零"
+      ],
+      "explanation": "普通區域 int 元素不一定有確定值。"
+    },
+    {
+      "id": "cpp-recall-2-1-123",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "如果需要執行期間動態增加元素，內建固定陣列是否適合直接增長？",
+      "answer": "不適合",
+      "options": [
+        "不適合",
+        "適合",
+        "只要寫越界就可以",
+        "只要 ++a 就可以"
+      ],
+      "explanation": "固定陣列不能改變容量。"
+    },
+    {
+      "id": "cpp-recall-2-1-124",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[2]{}; 含多少個 int？",
+      "answer": "2",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "4"
+      ],
+      "explanation": "長度為兩個元素。"
+    },
+    {
+      "id": "cpp-recall-2-1-125",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "內建陣列大小在標準 C++17 中一般應為？",
+      "answer": "正整數常值運算式",
+      "options": [
+        "正整數常值運算式",
+        "任意執行期負整數",
+        "浮點數",
+        "字串"
+      ],
+      "explanation": "標準內建陣列不使用一般 VLA。"
+    },
+    {
+      "id": "cpp-recall-2-1-126",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]; 與 double b[3]; 元素數關係？",
+      "answer": "相同",
+      "options": [
+        "相同",
+        "a 是 b 兩倍",
+        "b 是 a 兩倍",
+        "由 sizeof 決定元素數"
+      ],
+      "explanation": "元素數都為 3，但位元組大小可能不同。"
+    },
+    {
+      "id": "cpp-recall-2-1-127",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "陣列元素可否混用 int 與 std::string 而不轉換？",
+      "answer": "不可以，元素型別固定",
+      "options": [
+        "不可以，元素型別固定",
+        "可以，所有陣列異質",
+        "只要索引不同就可以",
+        "只要長度大於 1 就可以"
+      ],
+      "explanation": "內建陣列同型別。"
+    },
+    {
+      "id": "cpp-recall-2-1-128",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[4]{1,2}; 的 a[3] 值？",
+      "answer": "0",
+      "options": [
+        "0",
+        "2",
+        "4",
+        "不確定"
+      ],
+      "explanation": "其餘元素零初始化。"
+    },
+    {
+      "id": "cpp-recall-2-1-129",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[1]{7}; 合法索引？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "0 和 1",
+        "-1"
+      ],
+      "explanation": "只有一個元素。"
+    },
+    {
+      "id": "cpp-recall-2-1-130",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "陣列元素存取使用什麼語法？",
+      "answer": "a[i]",
+      "options": [
+        "a[i]",
+        "a(i)",
+        "a.i",
+        "a->i"
+      ],
+      "explanation": "方括號索引。"
+    },
+    {
+      "id": "cpp-recall-2-1-131",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]{2,4,6}; 修改 a[0] 是否必定修改 a[1]？",
+      "answer": "不會",
+      "options": [
+        "不會",
+        "會",
+        "所有元素永遠相同",
+        "取決於 sizeof(int)"
+      ],
+      "explanation": "每個元素是獨立物件。"
+    },
+    {
+      "id": "cpp-recall-2-1-132",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若陣列元素為 const int，能否直接賦值修改元素？",
+      "answer": "不能",
+      "options": [
+        "不能",
+        "可以",
+        "只有第一個可以",
+        "只有最後一個可以"
+      ],
+      "explanation": "const 元素不可直接賦值。"
+    },
+    {
+      "id": "cpp-recall-2-1-133",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3] = {}; 的元素值？",
+      "answer": "全部 0",
+      "options": [
+        "全部 0",
+        "全部 3",
+        "全部不確定",
+        "只有第一個 0"
+      ],
+      "explanation": "空串列初始化。"
+    },
+    {
+      "id": "cpp-recall-2-1-134",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "哪一個表示含 5 個 double 的內建陣列？",
+      "answer": "double a[5];",
+      "options": [
+        "double a[5];",
+        "double a;",
+        "double* a;",
+        "int a[5];"
+      ],
+      "explanation": "元素型別與長度都由宣告指定。"
+    },
+    {
+      "id": "cpp-recall-2-1-135",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "陣列容量與目前元素的數值有關嗎？",
+      "answer": "無關",
+      "options": [
+        "無關",
+        "值越大容量越大",
+        "零元素不占空間",
+        "負值縮短陣列"
+      ],
+      "explanation": "容量由宣告決定。"
+    },
+    {
+      "id": "cpp-recall-2-1-136",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[2]{5,6}; a[0] 的值？",
+      "answer": "5",
+      "options": [
+        "5",
+        "6",
+        "0",
+        "2"
+      ],
+      "explanation": "第一個元素為 5。"
+    },
+    {
+      "id": "cpp-recall-2-1-137",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "初始化 int a[3]{0}; 會讓多少元素為零？",
+      "answer": "全部",
+      "options": [
+        "全部",
+        "只有第一個",
+        "只有最後一個",
+        "沒有"
+      ],
+      "explanation": "剩餘元素也零初始化。"
+    },
+    {
+      "id": "cpp-recall-2-2-138",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "長度 10 的陣列最後合法索引？",
+      "answer": "9",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "0"
+      ],
+      "explanation": "最後為 N-1。"
+    },
+    {
+      "id": "cpp-recall-2-2-139",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "長度 2 的陣列合法索引？",
+      "answer": "0、1",
+      "options": [
+        "0、1",
+        "1、2",
+        "0、2",
+        "-1、0"
+      ],
+      "explanation": "零起始。"
+    },
+    {
+      "id": "cpp-recall-2-2-140",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]; 讀取 a[-1]？",
+      "answer": "UB",
+      "options": [
+        "UB",
+        "讀取最後元素",
+        "自動回傳零",
+        "保證例外"
+      ],
+      "explanation": "負索引越界。"
+    },
+    {
+      "id": "cpp-recall-2-2-141",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]; 寫入 a[3]？",
+      "answer": "UB",
+      "options": [
+        "UB",
+        "合法新增元素",
+        "自動擴容",
+        "保證例外"
+      ],
+      "explanation": "索引 N 越界。"
+    },
+    {
+      "id": "cpp-recall-2-2-142",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "越界存取未當機是否代表合法？",
+      "answer": "不代表",
+      "options": [
+        "不代表",
+        "代表",
+        "只有讀取代表",
+        "只有寫入代表"
+      ],
+      "explanation": "UB 不保證可見錯誤。"
+    },
+    {
+      "id": "cpp-recall-2-2-143",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若 i=0 且 N=0，是否存在可讀的第 i 個元素？",
+      "answer": "否",
+      "options": [
+        "否",
+        "是",
+        "取決於值",
+        "一定讀到零"
+      ],
+      "explanation": "空序列沒有合法索引。"
+    },
+    {
+      "id": "cpp-recall-2-2-144",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "sizeof(int[2]) 在 int 4 bytes 時？",
+      "answer": "8",
+      "options": [
+        "8",
+        "2",
+        "4",
+        "16"
+      ],
+      "explanation": "2 個 int。"
+    },
+    {
+      "id": "cpp-recall-2-2-145",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "sizeof(char[5]) 為何？",
+      "answer": "5",
+      "options": [
+        "5",
+        "1",
+        "4",
+        "8"
+      ],
+      "explanation": "sizeof(char)=1。"
+    },
+    {
+      "id": "cpp-recall-2-2-146",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "sizeof(a)/sizeof(a[0]) 在 a 為內建陣列時，可求得？",
+      "answer": "元素數",
+      "options": [
+        "元素數",
+        "第一個元素值",
+        "最後一個索引",
+        "指標位址"
+      ],
+      "explanation": "陣列總大小除元素大小。"
+    },
+    {
+      "id": "cpp-recall-2-2-147",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若 a 是指標，sizeof(a)/sizeof(a[0]) 能否一般性取得原陣列長度？",
+      "answer": "不能",
+      "options": [
+        "不能",
+        "一定可以",
+        "只要非空就可以",
+        "只有 int* 可以"
+      ],
+      "explanation": "指標不保存陣列大小。"
+    },
+    {
+      "id": "cpp-recall-2-2-148",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "陣列的相鄰元素在記憶體中是否連續？",
+      "answer": "是",
+      "options": [
+        "是",
+        "否",
+        "只有 char 連續",
+        "只有正值元素連續"
+      ],
+      "explanation": "內建陣列元素連續。"
+    },
+    {
+      "id": "cpp-recall-2-2-149",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "常見 LP64 Linux，int a[1] 與 int* p 的 sizeof？",
+      "answer": "4 與 8",
+      "options": [
+        "4 與 8",
+        "8 與 8",
+        "4 與 4",
+        "1 與 8"
+      ],
+      "explanation": "陣列大小由元素數決定。"
+    },
+    {
+      "id": "cpp-recall-2-2-150",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3] 中，&a[1] 指向？",
+      "answer": "第二個元素",
+      "options": [
+        "第二個元素",
+        "第一個元素",
+        "陣列長度",
+        "第三個元素"
+      ],
+      "explanation": "索引 1 是第二個元素。"
+    },
+    {
+      "id": "cpp-recall-2-2-151",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "讀取 a[i] 前至少需確認？",
+      "answer": "i 在有效索引範圍內",
+      "options": [
+        "i 在有效索引範圍內",
+        "i 為偶數",
+        "i 不等於 0",
+        "i 為正且大於 N"
+      ],
+      "explanation": "範圍檢查須包含零。"
+    },
+    {
+      "id": "cpp-recall-2-2-152",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若索引是 signed int，僅檢查 i < N 夠嗎？",
+      "answer": "不夠，也需確認 i >= 0",
+      "options": [
+        "不夠，也需確認 i >= 0",
+        "足夠",
+        "只需檢查 i != 0",
+        "只需檢查 i > N"
+      ],
+      "explanation": "負索引也越界。"
+    },
+    {
+      "id": "cpp-recall-2-2-153",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "sizeof(a[0]) 會根據元素數值改變嗎？",
+      "answer": "不會",
+      "options": [
+        "不會",
+        "會",
+        "只在元素為零會",
+        "只有負值會"
+      ],
+      "explanation": "大小由型別決定。"
+    },
+    {
+      "id": "cpp-recall-2-2-154",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "指標大小與所指元素大小是否必然相同？",
+      "answer": "不必然",
+      "options": [
+        "不必然",
+        "必然",
+        "只有 int* 必然",
+        "只要陣列非空就必然"
+      ],
+      "explanation": "位址與元素是不同物件。"
+    },
+    {
+      "id": "cpp-recall-2-2-155",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "長度 N 的陣列，索引 N-1 合法的前提？",
+      "answer": "N > 0",
+      "options": [
+        "N > 0",
+        "N = 0",
+        "N < 0",
+        "N 為偶數"
+      ],
+      "explanation": "非空陣列才有最後元素。"
+    },
+    {
+      "id": "cpp-recall-2-2-156",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "讀取一個越界位置的值能作為可靠測試結果嗎？",
+      "answer": "不能",
+      "options": [
+        "不能",
+        "能，只要每次相同",
+        "能，只要沒有 crash",
+        "能，只要是零"
+      ],
+      "explanation": "UB 的結果無保證。"
+    },
+    {
+      "id": "cpp-recall-2-2-157",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "sizeof(double[2]) 在 double 8 bytes 時？",
+      "answer": "16",
+      "options": [
+        "16",
+        "2",
+        "4",
+        "8"
+      ],
+      "explanation": "兩個 double。"
+    },
+    {
+      "id": "cpp-recall-2-2-158",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "C++ 內建陣列是否像部分容器的 at() 一樣保證檢查索引？",
+      "answer": "否",
+      "options": [
+        "否",
+        "是",
+        "只有 debug 模式標準保證",
+        "只有 int 陣列保證"
+      ],
+      "explanation": "內建陣列不自動檢查。"
+    },
+    {
+      "id": "cpp-recall-2-2-159",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "a[0] 與 a[N-1] 分別代表？",
+      "answer": "第一個與最後一個元素（N>0）",
+      "options": [
+        "第一個與最後一個元素（N>0）",
+        "長度與最後元素",
+        "第一個與越界位置",
+        "最後與第一個"
+      ],
+      "explanation": "零起始索引。"
+    },
+    {
+      "id": "cpp-recall-2-2-160",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "在陣列名稱仍為陣列型別的範圍內，sizeof(a) 是否會自動退化成指標大小？",
+      "answer": "不會",
+      "options": [
+        "不會",
+        "會",
+        "只在長度大於一時會",
+        "只在陣列未初始化會"
+      ],
+      "explanation": "sizeof 不進行一般的陣列轉指標轉換。"
+    },
+    {
+      "id": "cpp-recall-2-3-161",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for 的第一個子句通常負責？",
+      "answer": "初始化",
+      "options": [
+        "初始化",
+        "條件",
+        "更新",
+        "回傳"
+      ],
+      "explanation": "通常用於初始化迴圈變數。"
+    },
+    {
+      "id": "cpp-recall-2-3-162",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for 的第二個子句通常負責？",
+      "answer": "判斷是否繼續",
+      "options": [
+        "判斷是否繼續",
+        "初始化",
+        "更新",
+        "印出答案"
+      ],
+      "explanation": "條件為真才進入本體。"
+    },
+    {
+      "id": "cpp-recall-2-3-163",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for 的第三個子句通常何時執行？",
+      "answer": "每次迭代本體結束後",
+      "options": [
+        "每次迭代本體結束後",
+        "每次本體之前",
+        "只有第一次",
+        "條件失敗後"
+      ],
+      "explanation": "一般迭代完成後更新。"
+    },
+    {
+      "id": "cpp-recall-2-3-164",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "while 條件一開始就是 false，會執行本體幾次？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "無限次"
+      ],
+      "explanation": "while 為前測式迴圈。"
+    },
+    {
+      "id": "cpp-recall-2-3-165",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "do-while 與 while 的關鍵差異？",
+      "answer": "do-while 至少執行一次本體",
+      "options": [
+        "do-while 至少執行一次本體",
+        "while 至少一次",
+        "兩者都必定零次",
+        "do-while 沒有條件"
+      ],
+      "explanation": "do-while 為後測式迴圈。"
+    },
+    {
+      "id": "cpp-recall-2-3-166",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (int i=0; i<2; ++i) 的 i 依序為？",
+      "answer": "0、1",
+      "options": [
+        "0、1",
+        "1、2",
+        "0、1、2",
+        "2、1"
+      ],
+      "explanation": "不含上界 2。"
+    },
+    {
+      "id": "cpp-recall-2-3-167",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (int i=1; i<=3; ++i) 的迭代次數？",
+      "answer": "3",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "0"
+      ],
+      "explanation": "i 為 1、2、3。"
+    },
+    {
+      "id": "cpp-recall-2-3-168",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (int i=0; i<0; ++i) 執行幾次？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "無限次"
+      ],
+      "explanation": "條件初始即為 false。"
+    },
+    {
+      "id": "cpp-recall-2-3-169",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "break 在巢狀迴圈內通常離開哪一層？",
+      "answer": "最近一層",
+      "options": [
+        "最近一層",
+        "全部迴圈",
+        "最外層",
+        "整個程式"
+      ],
+      "explanation": "break 離開最近適用的迴圈或 switch。"
+    },
+    {
+      "id": "cpp-recall-2-3-170",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "continue 是否終止整個迴圈？",
+      "answer": "否",
+      "options": [
+        "否",
+        "是",
+        "只在 for 是",
+        "只在 while 是"
+      ],
+      "explanation": "跳過目前迭代剩餘部分。"
+    },
+    {
+      "id": "cpp-recall-2-3-171",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "在 for 迴圈本體執行 continue，通常接著執行？",
+      "answer": "更新式，再檢查條件",
+      "options": [
+        "更新式，再檢查條件",
+        "直接回傳函式",
+        "重新初始化 i",
+        "離開所有迴圈"
+      ],
+      "explanation": "for 的 continue 會進入更新階段。"
+    },
+    {
+      "id": "cpp-recall-2-3-172",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "while 中忘記更新控制變數，可能造成？",
+      "answer": "無限迴圈",
+      "options": [
+        "無限迴圈",
+        "一定編譯錯誤",
+        "自動更新",
+        "保證執行一次"
+      ],
+      "explanation": "若條件持續成立，迴圈可能不終止。"
+    },
+    {
+      "id": "cpp-recall-2-3-173",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "++i 和 i++ 單獨作為迴圈更新式時，對 int i 的最終增量？",
+      "answer": "都是加一",
+      "options": [
+        "都是加一",
+        "前者加二",
+        "後者不改變",
+        "前者減一"
+      ],
+      "explanation": "兩者都遞增一次。"
+    },
+    {
+      "id": "cpp-recall-2-3-174",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (;;) 通常表示？",
+      "answer": "無限迴圈，除非其他控制流程離開",
+      "options": [
+        "無限迴圈，除非其他控制流程離開",
+        "執行零次",
+        "編譯錯誤",
+        "固定執行一次"
+      ],
+      "explanation": "省略條件視為真。"
+    },
+    {
+      "id": "cpp-recall-2-3-175",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "以下條件在 i=3 時是否成立？",
+      "answer": "不成立",
+      "options": [
+        "不成立",
+        "成立",
+        "UB",
+        "取決於 sizeof(i)"
+      ],
+      "explanation": "3 < 3 為 false。",
+      "code": "i < 3"
+    },
+    {
+      "id": "cpp-recall-2-3-176",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "迴圈本體中的 return 會？",
+      "answer": "離開目前函式",
+      "options": [
+        "離開目前函式",
+        "只跳到下一次迭代",
+        "只離開最近迴圈",
+        "自動重啟函式"
+      ],
+      "explanation": "return 結束函式。"
+    },
+    {
+      "id": "cpp-recall-2-3-177",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "哪個控制流程適合略過不合格元素？",
+      "answer": "continue",
+      "options": [
+        "continue",
+        "break",
+        "return",
+        "sizeof"
+      ],
+      "explanation": "continue 跳過本次迭代。"
+    },
+    {
+      "id": "cpp-recall-2-3-178",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "找到目標後不必繼續搜尋，適合？",
+      "answer": "break",
+      "options": [
+        "break",
+        "continue",
+        "++i",
+        "sizeof"
+      ],
+      "explanation": "break 提早離開搜尋迴圈。"
+    },
+    {
+      "id": "cpp-recall-2-3-179",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (int i=0; i<3; ++i) 何時停止？",
+      "answer": "i 達到 3 時",
+      "options": [
+        "i 達到 3 時",
+        "i 達到 2 前",
+        "i 達到 4 時",
+        "永遠不停"
+      ],
+      "explanation": "條件 i<3 為 false。"
+    },
+    {
+      "id": "cpp-recall-2-3-180",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "while (false) 的本體是否會執行？",
+      "answer": "不會",
+      "options": [
+        "不會",
+        "會一次",
+        "會兩次",
+        "必定 UB"
+      ],
+      "explanation": "初始條件為 false。"
+    },
+    {
+      "id": "cpp-recall-2-3-181",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "do { } while (false); 本體執行？",
+      "answer": "一次",
+      "options": [
+        "一次",
+        "零次",
+        "兩次",
+        "無限次"
+      ],
+      "explanation": "先執行再檢查。"
+    },
+    {
+      "id": "cpp-recall-2-3-182",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for 迴圈內宣告 int i，通常離開該 for 後還能直接使用 i 嗎？",
+      "answer": "不能，作用域已結束",
+      "options": [
+        "不能，作用域已結束",
+        "可以",
+        "只有 i=0 可以",
+        "必定變成全域"
+      ],
+      "explanation": "for 初始化宣告的變數有區塊作用域。"
+    },
+    {
+      "id": "cpp-recall-2-3-183",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "條件 i<=N 與 i<N 的主要差異？",
+      "answer": "前者包含 i 等於 N",
+      "options": [
+        "前者包含 i 等於 N",
+        "兩者相同",
+        "後者包含 N",
+        "前者少一次迭代"
+      ],
+      "explanation": "比較運算子的邊界不同。"
+    },
+    {
+      "id": "cpp-recall-2-3-184",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若只需要固定 N 次迭代，哪個結構通常清楚？",
+      "answer": "for",
+      "options": [
+        "for",
+        "switch",
+        "sizeof",
+        "typedef"
+      ],
+      "explanation": "for 將初始化、條件和更新集中。"
+    },
+    {
+      "id": "cpp-recall-2-4-185",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "走訪陣列 N 個元素的標準索引起點？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "N"
+      ],
+      "explanation": "陣列零起始。"
+    },
+    {
+      "id": "cpp-recall-2-4-186",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "走訪 N 個元素，停止條件通常為？",
+      "answer": "i >= N 時停止",
+      "options": [
+        "i >= N 時停止",
+        "i == N-1 時停止（不處理該元素）",
+        "i > N 才停止",
+        "i < 0 時停止"
+      ],
+      "explanation": "i < N 為有效迴圈條件。"
+    },
+    {
+      "id": "cpp-recall-2-4-187",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (int i=0; i<3; ++i) 存取 a[i]，最後存取？",
+      "answer": "a[2]",
+      "options": [
+        "a[2]",
+        "a[3]",
+        "a[1]",
+        "a[0]"
+      ],
+      "explanation": "索引 0、1、2。"
+    },
+    {
+      "id": "cpp-recall-2-4-188",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若從 i=1 開始走訪零起始陣列，可能漏掉？",
+      "answer": "第一個元素",
+      "options": [
+        "第一個元素",
+        "最後一個元素",
+        "所有元素",
+        "陣列長度"
+      ],
+      "explanation": "索引 0 未被處理。"
+    },
+    {
+      "id": "cpp-recall-2-4-189",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若 i<=N 且每次讀 a[i]，在最後一次會？",
+      "answer": "可能讀取越界位置",
+      "options": [
+        "可能讀取越界位置",
+        "保證合法",
+        "必定跳過最後元素",
+        "自動停止在 N-1"
+      ],
+      "explanation": "i=N 時越界。"
+    },
+    {
+      "id": "cpp-recall-2-4-190",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "累加前將 sum 初始化為 0 的原因？",
+      "answer": "0 是加法單位元",
+      "options": [
+        "0 是加法單位元",
+        "0 是最大值",
+        "0 會避免所有溢位",
+        "0 是陣列長度"
+      ],
+      "explanation": "不引入額外偏移。"
+    },
+    {
+      "id": "cpp-recall-2-4-191",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "計數器 count 初始通常為？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "N"
+      ],
+      "explanation": "尚未處理任何元素。"
+    },
+    {
+      "id": "cpp-recall-2-4-192",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "找最大值時，若陣列非空且可能全負，合理的初始值？",
+      "answer": "第一個元素",
+      "options": [
+        "第一個元素",
+        "固定 0",
+        "固定 1",
+        "陣列長度"
+      ],
+      "explanation": "0 可能大於所有負元素。"
+    },
+    {
+      "id": "cpp-recall-2-4-193",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "找最小值時，若陣列非空，合理初始值？",
+      "answer": "第一個元素",
+      "options": [
+        "第一個元素",
+        "固定 0",
+        "固定 -1",
+        "元素數"
+      ],
+      "explanation": "使用實際資料作基準。"
+    },
+    {
+      "id": "cpp-recall-2-4-194",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "讀取第一個元素作初始化前，應先確認？",
+      "answer": "陣列非空",
+      "options": [
+        "陣列非空",
+        "所有值為正",
+        "長度為偶數",
+        "陣列已排序"
+      ],
+      "explanation": "空序列無第一元素。"
+    },
+    {
+      "id": "cpp-recall-2-4-195",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "搜尋符合條件的第一個元素後，若不需其他結果可使用？",
+      "answer": "break",
+      "options": [
+        "break",
+        "continue",
+        "sizeof",
+        "++N"
+      ],
+      "explanation": "提早停止搜尋。"
+    },
+    {
+      "id": "cpp-recall-2-4-196",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若要計算全部符合條件的元素數，找到第一個後應？",
+      "answer": "繼續走訪剩餘元素",
+      "options": [
+        "繼續走訪剩餘元素",
+        "立即 break",
+        "立即 return",
+        "將 count 歸零"
+      ],
+      "explanation": "需完整掃描。"
+    },
+    {
+      "id": "cpp-recall-2-4-197",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若要略過負數並處理非負數，適合的流程？",
+      "answer": "負數時 continue",
+      "options": [
+        "負數時 continue",
+        "負數時 break",
+        "負數時 return 結束函式",
+        "負數時將 N 歸零"
+      ],
+      "explanation": "跳過目前元素即可。"
+    },
+    {
+      "id": "cpp-recall-2-4-198",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (int i=0; i<N; ++i) 中 N=1 時，存取哪個索引？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "0、1",
+        "無"
+      ],
+      "explanation": "只有一個合法元素。"
+    },
+    {
+      "id": "cpp-recall-2-4-199",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "走訪過程修改陣列元素，是否必須先確保索引合法？",
+      "answer": "是",
+      "options": [
+        "是",
+        "否",
+        "只有讀取需要",
+        "只有指標需要"
+      ],
+      "explanation": "越界讀寫皆不合法。"
+    },
+    {
+      "id": "cpp-recall-2-4-200",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "從後向前走訪非空陣列，signed int i 的起點？",
+      "answer": "N-1",
+      "options": [
+        "N-1",
+        "N",
+        "0",
+        "-1"
+      ],
+      "explanation": "最後合法索引為 N-1。"
+    },
+    {
+      "id": "cpp-recall-2-4-201",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "從後向前走訪，signed int i 每輪更新通常為？",
+      "answer": "--i",
+      "options": [
+        "--i",
+        "++i",
+        "i=0",
+        "i+=2"
+      ],
+      "explanation": "索引逐步減一。"
+    },
+    {
+      "id": "cpp-recall-2-4-202",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "以 unsigned i 反向走訪時，i>=0 是否能作為有效終止條件？",
+      "answer": "不能，條件永遠成立",
+      "options": [
+        "不能，條件永遠成立",
+        "能",
+        "只有 i=0 時為 false",
+        "必定編譯錯誤"
+      ],
+      "explanation": "無號值不小於零。"
+    },
+    {
+      "id": "cpp-recall-2-4-203",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若有 N 個元素，每個只處理一次，典型時間複雜度？",
+      "answer": "O(N)",
+      "options": [
+        "O(N)",
+        "O(1)",
+        "O(N²)",
+        "O(log N)"
+      ],
+      "explanation": "處理次數與 N 成正比。"
+    },
+    {
+      "id": "cpp-recall-2-4-204",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "累加大量整數時，是否只要迴圈索引正確就一定安全？",
+      "answer": "否，累加結果也可能溢位",
+      "options": [
+        "否，累加結果也可能溢位",
+        "是",
+        "只有負值才安全",
+        "只有陣列長度偶數才安全"
+      ],
+      "explanation": "還須檢查累加型別範圍。"
+    },
+    {
+      "id": "cpp-recall-2-4-205",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "以下迴圈輸出幾次？",
+      "answer": "2",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "explanation": "i 為 0、1。",
+      "code": "for (int i=0; i<2; ++i) {\n  std::cout << i;\n}"
+    },
+    {
+      "id": "cpp-recall-2-4-206",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若 N=0，使用 i<N 的走訪是否應存取任何元素？",
+      "answer": "不應",
+      "options": [
+        "不應",
+        "應存取 a[0]",
+        "應存取 a[-1]",
+        "應存取 a[N]"
+      ],
+      "explanation": "空序列不進入迴圈。"
+    },
+    {
+      "id": "cpp-recall-2-4-207",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "測試走訪邊界最有用的案例包含？",
+      "answer": "空序列、單元素、多元素",
+      "options": [
+        "空序列、單元素、多元素",
+        "只有長度 100",
+        "只有正整數",
+        "只有排序資料"
+      ],
+      "explanation": "不同長度能測出 off-by-one。"
+    },
+    {
+      "id": "cpp-recall-2-4-208",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "哪個寫法避免每輪重設累加器？",
+      "answer": "在迴圈外初始化 sum",
+      "options": [
+        "在迴圈外初始化 sum",
+        "在迴圈本體每輪 sum=0",
+        "每輪 return sum",
+        "使用未初始化 sum"
+      ],
+      "explanation": "累加器需跨迭代保留。"
     }
   ]
 }
