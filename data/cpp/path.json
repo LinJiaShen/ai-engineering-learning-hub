@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "1",
+      "title": "資料型別與數值運算"
+    },
+    {
+      "id": "2",
+      "title": "陣列與迴圈"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "1-1",
+      "section": "1.1",
+      "title": "基本資料型別",
+      "lesson": "常見 LP64 Linux：int、float 為 4 bytes，double、指標為 8 bytes。sizeof(ptr) 是指標大小；sizeof(*ptr) 是指向型別大小。時間戳記宜以 int64_t 精確保存。",
+      "code": "float x = 1.0f;\nfloat* p = &x;\n// sizeof(p) = 8, sizeof(*p) = 4",
+      "chapter": 1,
+      "lesson_id": "W01D01P1"
+    },
+    {
+      "id": "1-2",
+      "section": "1.2",
+      "title": "二進位與二補數",
+      "lesson": "從右往左權重為 1、2、4、8…；8-bit 二補數最高位權重為 -128。最高位為 1 時，先算無號值 U，再減 256。負數編碼可將正數位元反轉加一。",
+      "code": "11111111 = 255 (unsigned)\n11111111 = -1 (signed)",
+      "chapter": 1,
+      "lesson_id": "W01D01P1"
+    },
+    {
+      "id": "1-3",
+      "section": "1.3",
+      "title": "宣告、初始化與賦值",
+      "lesson": "建立新物件時設定初始狀態是初始化；修改既有物件是賦值。普通區域 int 未初始化時，讀取其不確定值在 C++17 是 UB。",
+      "code": "int x{5};  // Direct-list initialization\nx = 10;    // Assignment",
+      "chapter": 1,
+      "lesson_id": "W01D01P1"
+    },
+    {
+      "id": "1-4",
+      "section": "1.4",
+      "title": "溢位、提升與下溢",
+      "lesson": "無號算術採模 2^N；有號算術溢位是 UB。uint8_t 運算先提升為 int，轉回 uint8_t 才回繞。float32 過小可能成為次正常數或零。",
+      "code": "uint8_t a = 255;\nint sum = a + 1;  // 256",
+      "chapter": 1,
+      "lesson_id": "W01D01P1"
+    },
+    {
+      "id": "1-5",
+      "section": "1.5",
+      "title": "隱式與明確轉型",
+      "lesson": "隱式轉型由語言規則發生；明確轉型由程式設計者指定。浮點轉整數在結果可表示時朝零截斷。混合 signed/unsigned 比較需小心。",
+      "code": "double x = 5;  // implicit\nint y = static_cast<int>(-3.8);  // -3",
+      "chapter": 1,
+      "lesson_id": "W01D01P1"
+    },
+    {
+      "id": "1-6",
+      "section": "1.6",
+      "title": "static_cast 與窄化",
+      "lesson": "static_cast 表達轉換意圖，但不保證範圍安全。串列初始化禁止浮點轉整數等窄化；可精確表示的整數常值有例外。",
+      "code": "int x{3.0};  // ill-formed\nuint8_t y{255};  // OK",
+      "chapter": 1,
+      "lesson_id": "W01D01P1"
+    },
+    {
+      "id": "1-7",
+      "section": "1.7",
+      "title": "安全數值轉換",
+      "lesson": "先以較寬型別保留運算結果，確認上下限後才轉型。飽和運算是明確限制數值，不等同於無號回繞。",
+      "code": "int sum = pixel + offset;\n// Check 0 <= sum <= 255 before conversion.",
+      "chapter": 1,
+      "lesson_id": "W01D01P1"
+    },
+    {
+      "id": "2-1",
+      "section": "2.1",
+      "title": "陣列基礎",
+      "lesson": "內建陣列儲存固定數量、同型別的連續元素。索引從 0 開始，陣列大小是元素數乘元素大小。",
+      "code": "int a[3]{1, 2, 3};\n// a[0] == 1",
+      "chapter": 2,
+      "lesson_id": "W01D02P1"
+    },
+    {
+      "id": "2-2",
+      "section": "2.1",
+      "title": "索引與記憶體",
+      "lesson": "長度 N 的內建陣列合法索引為 0 到 N-1。越界讀寫是 UB。sizeof(array) 與 sizeof(pointer) 不同。",
+      "code": "int a[5]{};\n// a[4] is valid; a[5] is not.",
+      "chapter": 2,
+      "lesson_id": "W01D02P1"
+    },
+    {
+      "id": "2-3",
+      "section": "2.1",
+      "title": "迴圈控制",
+      "lesson": "for 包含初始化、條件、更新；while 在每次執行前判斷條件。break 離開最近一層迴圈；continue 跳到下一次迭代。",
+      "code": "for (int i = 0; i < 3; ++i) {\n  // i: 0, 1, 2\n}",
+      "chapter": 2,
+      "lesson_id": "W01D02P1"
+    },
+    {
+      "id": "2-4",
+      "section": "2.1",
+      "title": "走訪與邊界檢查",
+      "lesson": "走訪 N 個元素通常使用 i < N。避免 i <= N；迴圈內可使用條件判斷或累加器處理元素。",
+      "code": "for (int i = 0; i < N; ++i) {\n  sum += a[i];\n}",
+      "chapter": 2,
+      "lesson_id": "W01D02P1"
+    }
+  ]
+}

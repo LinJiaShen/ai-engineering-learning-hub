@@ -1750,7 +1750,8 @@
         "-1",
         "陣列長度"
       ],
-      "explanation": "陣列索引從零開始。"
+      "explanation": "陣列索引從零開始。",
+      "unit_id": "2-1"
     },
     {
       "id": "cpp-w01d01p1-104",
@@ -1767,7 +1768,8 @@
         "3",
         "-1"
       ],
-      "explanation": "合法索引為 0～4。"
+      "explanation": "合法索引為 0～4。",
+      "unit_id": "2-2"
     },
     {
       "id": "cpp-w01d01p1-105",
@@ -1784,7 +1786,8 @@
         "i > N",
         "i == N"
       ],
-      "explanation": "i < N 避免存取索引 N。"
+      "explanation": "i < N 避免存取索引 N。",
+      "unit_id": "2-4"
     },
     {
       "id": "cpp-w01d01p1-106",
@@ -1801,7 +1804,8 @@
         "保證擲出例外",
         "自動擴充陣列"
       ],
-      "explanation": "內建陣列不提供自動範圍檢查。"
+      "explanation": "內建陣列不提供自動範圍檢查。",
+      "unit_id": "2-2"
     },
     {
       "id": "cpp-w01d01p1-107",
@@ -1818,7 +1822,8 @@
         "將 i 減少 1",
         "跳出迴圈"
       ],
-      "explanation": "前置遞增將變數增加一。"
+      "explanation": "前置遞增將變數增加一。",
+      "unit_id": "2-3"
     },
     {
       "id": "cpp-w01d01p1-108",
@@ -1835,7 +1840,8 @@
         "重新開始迴圈",
         "結束整個程式"
       ],
-      "explanation": "break 結束最近一層適用的迴圈。"
+      "explanation": "break 結束最近一層適用的迴圈。",
+      "unit_id": "2-3"
     },
     {
       "id": "cpp-w01d01p1-109",
@@ -2006,6 +2012,457 @@
         "反覆調整模型直到測試滿分"
       ],
       "explanation": "測試資料應保持獨立，避免評估偏差。"
+    },
+    {
+      "id": "cpp-path-1-5-001",
+      "lesson_id": "W01D01P1",
+      "section": "1.5",
+      "unit_id": "1-5",
+      "topic": "隱式轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "哪個敘述包含隱式轉型？",
+      "answer": "double x = 7;",
+      "options": [
+        "double x = 7;",
+        "int x = 7;",
+        "double x = 7.0;",
+        "int x{7};"
+      ],
+      "explanation": "整數 7 隱式轉成 double。"
+    },
+    {
+      "id": "cpp-path-1-7-002",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若像素運算結果為 -1，飽和輸出應為？",
+      "answer": "0",
+      "options": [
+        "0",
+        "255",
+        "-1",
+        "1"
+      ],
+      "explanation": "飽和運算將負數限制至下限 0。"
+    },
+    {
+      "id": "cpp-path-1-7-003",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若像素運算結果為 256，飽和輸出應為？",
+      "answer": "255",
+      "options": [
+        "255",
+        "0",
+        "256",
+        "1"
+      ],
+      "explanation": "飽和運算將超出上限的數值限制為 255。"
+    },
+    {
+      "id": "cpp-path-1-7-004",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若像素運算結果已在 0～255，應如何處理？",
+      "answer": "保留原值並轉成 uint8_t",
+      "options": [
+        "保留原值並轉成 uint8_t",
+        "一律回傳 255",
+        "一律回傳 0",
+        "先減去 256"
+      ],
+      "explanation": "範圍內不需要飽和修正。"
+    },
+    {
+      "id": "cpp-path-1-7-005",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "哪個變數適合保存亮度調整的中間結果？",
+      "answer": "int result",
+      "options": [
+        "int result",
+        "uint8_t result",
+        "bool result",
+        "int8_t result"
+      ],
+      "explanation": "int 可保留負值與超過 255 的值。"
+    },
+    {
+      "id": "cpp-path-1-7-006",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "安全轉型",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "為何只在最後轉為 uint8_t？",
+      "answer": "避免範圍檢查前失去原始數值",
+      "options": [
+        "避免範圍檢查前失去原始數值",
+        "避免所有浮點運算",
+        "強迫編譯器使用 SIMD",
+        "讓 int 變成 8 bits"
+      ],
+      "explanation": "先轉型可能回繞，讓後續判斷失效。"
+    },
+    {
+      "id": "cpp-path-2-1-007",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "內建陣列的元素通常如何儲存？",
+      "answer": "連續且同型別",
+      "options": [
+        "連續且同型別",
+        "不連續且同型別",
+        "連續但各元素型別任意",
+        "只儲存指標"
+      ],
+      "explanation": "內建陣列包含連續的同型別元素。"
+    },
+    {
+      "id": "cpp-path-2-1-008",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[4]{}; 的元素數？",
+      "answer": "4",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "0"
+      ],
+      "explanation": "方括號中的 4 是元素數。"
+    },
+    {
+      "id": "cpp-path-2-1-009",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]{1, 2, 3}; 的 a[0]？",
+      "answer": "1",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "explanation": "第一個元素索引為零。"
+    },
+    {
+      "id": "cpp-path-2-1-010",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[3]{}; 的初始元素值？",
+      "answer": "全部為 0",
+      "options": [
+        "全部為 0",
+        "全部為 3",
+        "第一個為 3",
+        "全部不確定"
+      ],
+      "explanation": "空串列初始化使 int 元素為零。"
+    },
+    {
+      "id": "cpp-path-2-1-011",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-1",
+      "topic": "陣列",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "內建陣列宣告 int a[3]; 後，可否直接 append 增加容量？",
+      "answer": "不可，容量固定",
+      "options": [
+        "不可，容量固定",
+        "可以，自動擴充",
+        "可以，使用 a.append",
+        "可以，索引越界即可"
+      ],
+      "explanation": "內建陣列大小固定。"
+    },
+    {
+      "id": "cpp-path-2-2-012",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[4] 中，哪個索引合法？",
+      "answer": "3",
+      "options": [
+        "3",
+        "4",
+        "-1",
+        "5"
+      ],
+      "explanation": "合法索引為 0～3。"
+    },
+    {
+      "id": "cpp-path-2-2-013",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "內建陣列存取越界時，C++17 是否保證擲出例外？",
+      "answer": "不保證，屬於 UB",
+      "options": [
+        "不保證，屬於 UB",
+        "保證擲出例外",
+        "保證回傳 0",
+        "保證回到第一個元素"
+      ],
+      "explanation": "內建陣列沒有自動邊界檢查。"
+    },
+    {
+      "id": "cpp-path-2-2-014",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "假設 sizeof(int)=4，sizeof(int[3]) 為何？",
+      "answer": "12",
+      "options": [
+        "12",
+        "3",
+        "4",
+        "8"
+      ],
+      "explanation": "3 個 int 共 12 bytes。"
+    },
+    {
+      "id": "cpp-path-2-2-015",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "記憶體",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "常見 LP64 Linux 中，int a[4] 與 int* p 的 sizeof 分別？",
+      "answer": "16 與 8",
+      "options": [
+        "16 與 8",
+        "8 與 8",
+        "4 與 4",
+        "16 與 16"
+      ],
+      "explanation": "陣列包含四個 int；指標通常為 8 bytes。"
+    },
+    {
+      "id": "cpp-path-2-2-016",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "索引",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "int a[5] 的 a[5] 是否為最後一個元素？",
+      "answer": "否，最後一個是 a[4]",
+      "options": [
+        "否，最後一個是 a[4]",
+        "是，索引從 1 開始",
+        "是，索引包含 5",
+        "否，最後一個是 a[6]"
+      ],
+      "explanation": "索引從零開始。"
+    },
+    {
+      "id": "cpp-path-2-3-017",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "continue 的作用？",
+      "answer": "跳到下一次迭代",
+      "options": [
+        "跳到下一次迭代",
+        "結束整個函式",
+        "離開最近一層迴圈",
+        "重設所有變數"
+      ],
+      "explanation": "continue 略過目前迭代剩餘部分。"
+    },
+    {
+      "id": "cpp-path-2-3-018",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "while 迴圈何時判斷條件？",
+      "answer": "每次進入迴圈本體前",
+      "options": [
+        "每次進入迴圈本體前",
+        "只在第一次結束後",
+        "只在程式結束時",
+        "永遠不判斷"
+      ],
+      "explanation": "while 是前測式迴圈。"
+    },
+    {
+      "id": "cpp-path-2-3-019",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "下列 for 迴圈會執行幾次？",
+      "answer": "3",
+      "options": [
+        "3",
+        "0",
+        "2",
+        "4"
+      ],
+      "explanation": "i 依序為 0、1、2。",
+      "code": "for (int i = 0; i < 3; ++i) {}"
+    },
+    {
+      "id": "cpp-path-2-3-020",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-3",
+      "topic": "迴圈",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (int i = 0; i < 5; ++i) 的更新式？",
+      "answer": "++i",
+      "options": [
+        "++i",
+        "int i = 0",
+        "i < 5",
+        "for"
+      ],
+      "explanation": "第三個子句是每次迭代的更新式。"
+    },
+    {
+      "id": "cpp-path-2-4-021",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "遍歷陣列時 i <= N 有何風險？",
+      "answer": "可能存取 a[N] 而越界",
+      "options": [
+        "可能存取 a[N] 而越界",
+        "必定漏掉第一個元素",
+        "必定無法編譯",
+        "必定只執行一次"
+      ],
+      "explanation": "合法索引止於 N-1。"
+    },
+    {
+      "id": "cpp-path-2-4-022",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "累加整數陣列前，sum 通常初始化為？",
+      "answer": "0",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "不初始化"
+      ],
+      "explanation": "加法的單位元是零。"
+    },
+    {
+      "id": "cpp-path-2-4-023",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "for (int i = 0; i < N; ++i) 中，N = 0 時？",
+      "answer": "不執行迴圈本體",
+      "options": [
+        "不執行迴圈本體",
+        "執行一次",
+        "無限迴圈",
+        "必定 UB"
+      ],
+      "explanation": "初始條件為 false。"
+    },
+    {
+      "id": "cpp-path-2-4-024",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "若要找出陣列中符合條件的元素數，應使用？",
+      "answer": "初始化計數器，再於符合條件時遞增",
+      "options": [
+        "初始化計數器，再於符合條件時遞增",
+        "每次迭代都把計數器歸零",
+        "不初始化計數器",
+        "直接回傳陣列大小"
+      ],
+      "explanation": "只對符合條件的元素計數。"
+    },
+    {
+      "id": "cpp-path-2-4-025",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "走訪",
+      "type": "single_choice",
+      "stage": "preview",
+      "question": "哪個是正確的 N 元素索引範圍？",
+      "answer": "0 <= i 且 i < N",
+      "options": [
+        "0 <= i 且 i < N",
+        "0 <= i 且 i <= N",
+        "1 <= i 且 i <= N",
+        "-1 <= i 且 i < N"
+      ],
+      "explanation": "零起始索引的上界不包含 N。"
     }
   ]
 }

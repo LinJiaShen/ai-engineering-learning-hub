@@ -34,7 +34,7 @@ export function saveState(db, state) {
   });
 }
 
-export function validateBackup(value, questionIds) {
+export function validateBackup(value, questionIds, pathIds = new Set()) {
   if (!value || value.version !== 1 || !value.reviews ||
       typeof value.reviews !== 'object' || Array.isArray(value.reviews) ||
       !Array.isArray(value.history)) throw new Error('不支援的備份格式');
@@ -58,5 +58,23 @@ export function validateBackup(value, questionIds) {
         !Number.isInteger(item.correct) || item.correct < 0 ||
         item.correct > item.total) throw new Error('備份包含無效測驗紀錄');
   }
-  return {version: 1, reviews, history: value.history};
+  const result = {version: 1, reviews, history: value.history};
+  if (value.path !== undefined) {
+    if (!value.path || typeof value.path !== 'object' || Array.isArray(value.path)) {
+      throw new Error('無效闖關紀錄');
+    }
+    result.path = {};
+    for (const [id, record] of Object.entries(value.path)) {
+      if (!pathIds.has(id) || !record || typeof record.read !== 'boolean' ||
+          (record.passed !== undefined && typeof record.passed !== 'boolean') ||
+          (record.attempts !== undefined && (!Number.isInteger(record.attempts) || record.attempts < 0)) ||
+          (record.passes !== undefined && (!Number.isInteger(record.passes) || record.passes < 0 || record.passes > record.attempts)) ||
+          (record.firstPassedAt != null && !Number.isFinite(record.firstPassedAt)) ||
+          (record.lastScore !== undefined && (!Number.isFinite(record.lastScore) || record.lastScore < 0 || record.lastScore > 100))) {
+        throw new Error('無效闖關紀錄');
+      }
+      result.path[id] = record;
+    }
+  }
+  return result;
 }

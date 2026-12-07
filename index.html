@@ -21,6 +21,7 @@
         <div><small>正確率</small><strong id="accuracy">—</strong></div>
         <div><small>待補強</small><strong id="wrong">0</strong></div>
       </div>
+      <article><span class="eyebrow">LEARNING PATH</span><h2>C++ 學習闖關</h2><p>每關先學習，再完成 5 題；章末 10 題，80% 通關。</p><div id="path"></div></article>
       <article><span class="eyebrow">DAILY SESSION</span><h2>今日複習</h2>
         <p>優先到期題目，穿插新題與已學知識。</p>
         <button id="daily" class="primary">開始 10 題</button>
@@ -40,6 +41,7 @@
         <small>紀錄僅儲存在此瀏覽器，不會傳送到 GitHub。清除網站資料前請先備份。</small>
       </article>
     </section>
+    <section id="learn" hidden><article><span id="learnTitle" class="eyebrow"></span><h2 id="learnName"></h2><p id="learnText"></p><pre id="learnCode"></pre><p id="learnMode"></p><button id="learnStart" class="primary">開始 5 題</button><button id="learnBack">返回首頁</button></article></section>
     <section id="quiz" hidden>
       <div class="toolbar"><button id="exit">返回首頁</button><span id="progress"></span></div>
       <progress id="progressbar" max="1" value="0"></progress>
@@ -53,7 +55,7 @@
       </article>
     </section>
     <section id="result" hidden><article><h2>本次練習完成</h2><p id="score" class="score"></p><p id="resultNote"></p><button id="back" class="primary">返回首頁</button><button id="retry">練習本次錯題</button></article></section>
-    <footer>v0.2 · 無 AI API · 本機儲存 · C++17</footer>
+    <footer>v0.3 · 無 AI API · 本機儲存 · C++17</footer>
   </main>
   <script type="module" src="./js/app.mjs"></script>
 </body>

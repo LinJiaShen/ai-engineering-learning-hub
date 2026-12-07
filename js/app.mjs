@@ -1,6 +1,18 @@
 import {chooseQuestions, isCorrect, nextReview, validateBank} from './quiz-engine.mjs';
 import {loadState, openDatabase, saveState, validateBackup} from './storage.mjs';
 
+import {unitQuestions, pathQuestions, alternative, passed, unlocked, mastery, recordPass} from './path-engine.mjs';
+
+let curriculum;
+let allQuestions = [];
+let activeUnit = null;
+let activeChapter = null;
+let pathPreview = false;
+let baseLength = 0;
+let baseCorrect = 0;
+let usedIds = new Set();
+let repairIds = new Set();
+
 const $ = id => document.getElementById(id);
 let bank = [];
 let previewBank = [];
@@ -15,12 +27,89 @@ let locked = false;
 let saving = false;
 
 function show(view) {
-  for (const name of ['home', 'quiz', 'result']) $(name).hidden = name !== view;
+  for (const name of ['home', 'learn', 'quiz', 'result']) $(name).hidden = name !== view;
   window.scrollTo(0, 0);
 }
 
+function reviewPool() {
+  return allQuestions.filter(q => q.stage !== 'preview' || state.reviews[q.id]);
+}
+
+function renderPath() {
+  $('path').replaceChildren();
+  for (const chapter of curriculum.chapters) {
+    const units = curriculum.lessons.filter(unit => String(unit.chapter) === chapter.id);
+    const panel = document.createElement('div');
+    panel.className = 'path-chapter';
+    const title = document.createElement('h3');
+    title.textContent = 'Chapter ' + chapter.id + ' · ' + chapter.title;
+    panel.append(title);
+    for (const unit of units) {
+      const open = unlocked(unit, curriculum, state.path);
+      const level = mastery(state.path[unit.id], state.reviews, unitQuestions(allQuestions, unit));
+      const button = document.createElement('button');
+      button.className = 'path-step ' + (level >= 2 ? 'done' : open ? '' : 'locked');
+      const node = document.createElement('span');
+      node.className = 'node';
+      node.textContent = unit.id;
+      const text = document.createElement('span');
+      text.textContent = unit.title;
+      const detail = document.createElement('small');
+      detail.textContent = (open ? 'Lv.' + level + ' · ' +
+          ['尚未學習', '已閱讀', '通關', '重複通關', '跨日精熟'][level] : '未解鎖 · 可自由預習');
+      text.append(detail);
+      button.append(node, text);
+      button.onclick = () => openLesson(unit, !open);
+      panel.append(button);
+    }
+    const exam = document.createElement('button');
+    exam.className = 'primary';
+    exam.textContent = (state.path['chapter-' + chapter.id]?.passed ? '✓ ' : '') +
+        'Chapter ' + chapter.id + ' 總練習';
+    exam.disabled = !units.every(unit => state.path[unit.id]?.passed);
+    exam.onclick = () => startChapter(chapter.id);
+    panel.append(exam);
+    $('path').append(panel);
+  }
+}
+
+function openLesson(unit, freePreview) {
+  $('learnTitle').textContent = 'LEVEL ' + unit.id;
+  $('learnName').textContent = unit.title;
+  $('learnText').textContent = unit.lesson;
+  $('learnCode').textContent = unit.code;
+  $('learnMode').textContent = freePreview ? '自由預習：不記錄通關。' : '讀完後開始抽考。';
+  $('learnStart').textContent = '開始 5 題';
+  $('learnStart').disabled = false;
+  $('learnStart').onclick = async () => {
+    $('learnStart').disabled = true;
+    try {
+      if (!freePreview) {
+        const updated = {...state, path: {...state.path,
+          [unit.id]: {...state.path[unit.id], read: true}}};
+        await saveState(db, updated);
+        state = updated;
+      }
+      start(pathQuestions(allQuestions, [unit]), unit, null, freePreview);
+    } catch (error) {
+      $('status').textContent = '儲存失敗：' + error.message;
+      $('learnStart').disabled = false;
+    }
+  };
+  show('learn');
+}
+
+function startChapter(chapter) {
+  const units = curriculum.lessons.filter(unit => String(unit.chapter) === String(chapter));
+  if (!units.every(unit => state.path[unit.id]?.passed)) return;
+  start(pathQuestions(allQuestions, units), null, chapter);
+}
+
+$('learnBack').onclick = renderHome;
+
 function renderHome() {
-  const records = bank.map(q => state.reviews[q.id]).filter(Boolean);
+  renderPath();
+  const records = allQuestions.map(q => state.reviews[q.id]).filter(Boolean);
   const attempts = records.reduce((sum, r) => sum + r.attempts, 0);
   const correct = records.reduce((sum, r) => sum + r.correct, 0);
   const wrong = records.filter(r => !r.lastCorrect).length;
@@ -42,13 +131,20 @@ function renderHome() {
   show('home');
 }
 
-function start(questions) {
+function start(questions, unit = null, chapter = null, freePreview = false) {
   if (!questions.length) {
     $('status').textContent = '目前沒有符合條件的題目。';
     return;
   }
-  queue = questions;
-  previewSession = questions.every(q => q.stage === 'preview');
+  queue = [...questions];
+  activeUnit = unit;
+  activeChapter = chapter;
+  pathPreview = freePreview;
+  baseLength = queue.length;
+  baseCorrect = 0;
+  usedIds = new Set(queue.map(q => q.id));
+  repairIds = new Set();
+  previewSession = freePreview || (!unit && !chapter && questions.every(q => q.stage === 'preview'));
   index = 0;
   correctCount = 0;
   missed = [];
@@ -64,7 +160,7 @@ function renderQuestion() {
   $('progress').textContent = (index + 1) + ' / ' + queue.length;
   $('progressbar').max = queue.length;
   $('progressbar').value = index;
-  $('topic').textContent = (previewSession ? '預習 · ' : '複習 · ') + q.lesson_id + ' · ' + q.section + ' · ' + q.topic;
+  $('topic').textContent = (repairIds.has(q.id) ? '補救變化題 · ' : previewSession ? '預習 · ' : activeUnit || activeChapter ? '闖關 · ' : '複習 · ') + q.lesson_id + ' · ' + q.section + ' · ' + q.topic;
   $('question').textContent = q.question;
   $('code').hidden = !q.code;
   $('code').firstElementChild.textContent = q.code ?? '';
@@ -137,14 +233,28 @@ $('answerForm').addEventListener('submit', async event => {
   locked = true;
   saving = false;
   $('exit').disabled = false;
-  if (correct) ++correctCount;
-  else missed.push(q);
+  if (correct) {
+    ++correctCount;
+    if (!repairIds.has(q.id)) ++baseCorrect;
+  } else {
+    missed.push(q);
+    if ((activeUnit || activeChapter) && !repairIds.has(q.id)) {
+      const unit = activeUnit ?? curriculum.lessons.find(item =>
+          unitQuestions(allQuestions, item).some(candidate => candidate.id === q.id));
+      const variation = unit && alternative(allQuestions, q, usedIds, unit);
+      if (variation) {
+        queue.push(variation);
+        usedIds.add(variation.id);
+        repairIds.add(variation.id);
+      }
+    }
+  }
   for (const input of $('choices').querySelectorAll('input')) input.disabled = true;
   const answer = Array.isArray(q.answer) ? q.answer.join('、') :
       q.type === 'true_false' ? (q.answer === 'true' ? '正確' : '錯誤') : q.answer;
   $('feedback').className = correct ? 'correct' : 'incorrect';
   $('feedback').textContent = (correct ? '答對了。' : '答錯了。正確答案：' + answer + '。') +
-      ' ' + q.explanation;
+      ' ' + q.explanation + (!correct && (activeUnit || activeChapter) ? ' 補救：' + (activeUnit ?? curriculum.lessons.find(item => unitQuestions(allQuestions, item).some(candidate => candidate.id === q.id)))?.lesson : '');
   $('feedback').hidden = false;
   $('submit').hidden = true;
   $('next').hidden = false;
@@ -165,14 +275,25 @@ $('next').addEventListener('click', async () => {
   $('exit').disabled = true;
   const updated = {...state, history: [...state.history,
     {at: Date.now(), total: queue.length, correct: correctCount}]};
+  const key = activeUnit?.id ?? (activeChapter ? 'chapter-' + activeChapter : null);
+  if (key && !pathPreview) {
+    updated.path = {...state.path, [key]: recordPass(state.path?.[key],
+        baseCorrect, baseLength)};
+  }
   try {
     if (!previewSession) {
       await saveState(db, updated);
       state = updated;
     }
-    $('score').textContent = correctCount + ' / ' + queue.length;
+    $('score').textContent = key ? baseCorrect + ' / ' + baseLength : correctCount + ' / ' + queue.length;
     $('resultNote').textContent = '正確率 ' +
         Math.round(correctCount / queue.length * 100) + (previewSession ? '%。預習不列入正式複習統計。' : '%。作答紀錄已儲存。');
+    if (key) {
+      $('resultNote').textContent = pathPreview ? '自由預習完成，不影響通關或正式統計。' :
+          (passed(baseCorrect, baseLength) ? '通關成功！' : '尚未達 80%，可閱讀教材再挑戰。') +
+          ' 原始抽考 ' + baseCorrect + '/' + baseLength +
+          '，補救題 ' + repairIds.size + ' 題（不計入通關分數）。';
+    }
     $('retry').disabled = !missed.length;
     show('result');
   } catch (error) {
@@ -184,9 +305,9 @@ $('next').addEventListener('click', async () => {
   }
 });
 
-$('daily').onclick = () => start(chooseQuestions(bank, state.reviews));
+$('daily').onclick = () => start(chooseQuestions(reviewPool(), state.reviews));
 $('preview').onclick = () => start(chooseQuestions(previewBank, {}, 'daily', 10));
-$('mistakes').onclick = () => start(chooseQuestions(bank, state.reviews, 'wrong'));
+$('mistakes').onclick = () => start(chooseQuestions(reviewPool(), state.reviews, 'wrong'));
 $('all').onclick = () => start(chooseQuestions(bank, state.reviews, 'all'));
 $('practice').onclick = () => {
   const selected = $('lesson').value;
@@ -197,7 +318,11 @@ $('exit').onclick = () => {
   if (!saving && confirm('結束本次練習？正式複習已回答的題目仍會保留，預習不計入正式紀錄。')) renderHome();
 };
 $('back').onclick = renderHome;
-$('retry').onclick = () => start([...missed]);
+$('retry').onclick = () => {
+  if (activeUnit) return openLesson(activeUnit, pathPreview);
+  if (activeChapter) return startChapter(activeChapter);
+  start([...missed]);
+};
 $('export').onclick = () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)],
       {type: 'application/json'}));
@@ -212,7 +337,7 @@ $('import').onchange = async event => {
   if (!file) return;
   try {
     const backup = validateBackup(JSON.parse(await file.text()),
-        new Set(bank.map(q => q.id)));
+        new Set(allQuestions.map(q => q.id)), new Set([...curriculum.lessons.map(unit => unit.id), ...curriculum.chapters.map(ch => 'chapter-' + ch.id)]));
     if (!confirm('此操作將取代本機學習紀錄，確定匯入？')) return;
     await saveState(db, backup);
     state = backup;
@@ -230,10 +355,15 @@ async function init() {
     const response = await fetch('./data/cpp/w01d01p1.json');
     if (!response.ok) throw new Error('題庫讀取失敗');
     const questions = validateBank(await response.json());
+    allQuestions = questions;
+    const pathResponse = await fetch('./data/cpp/path.json');
+    if (!pathResponse.ok) throw new Error('學習路線讀取失敗');
+    curriculum = await pathResponse.json();
     bank = questions.filter(q => q.stage !== 'preview');
     previewBank = questions.filter(q => q.stage === 'preview');
     db = await openDatabase();
     state = await loadState(db);
+    state.path ??= {};
     for (const section of new Set(bank.map(q => q.section))) {
       const option = document.createElement('option');
       option.value = section;
