@@ -14,7 +14,7 @@ let usedIds = new Set();
 let repairIds = new Set();
 
 import {BATCH_SIZE, validEndpoint, validToken, makeEvent, initializeSync,
-  enqueue, acknowledge, sendBatch} from './sync.mjs';
+  enqueue, acknowledge, sendBatch, drainOutbox} from './sync.mjs';
 
 let sessionId;
 let questionStarted = 0;
@@ -33,32 +33,47 @@ function readSyncConfig() {
 }
 
 function updateSyncStatus(message = '') {
-  $('syncStatus').textContent = (syncConfig ? '已設定同步' : '尚未啟用雲端同步') +
+  const text = (syncConfig ? '已設定同步' : '尚未啟用雲端同步') +
       ' · 待傳 ' + (state?.outbox?.length ?? 0) + ' 筆' +
       (message ? ' · ' + message : '');
+  $('syncStatus').textContent = text;
+  $('resultSyncStatus').textContent = text;
+}
+
+function canSync(config = syncConfig) {
+  return Boolean(config && config === syncConfig && state &&
+      navigator.onLine && !saving && $('quiz').hidden && $('learn').hidden);
 }
 
 async function flushSync() {
-  if (!syncConfig || syncBusy || saving || !state || !navigator.onLine ||
-      !$('quiz').hidden || !$('learn').hidden) return;
+  if (syncBusy || !canSync()) return;
   syncBusy = true;
   const config = syncConfig;
+  updateSyncStatus('自動同步中');
   try {
-    const batch = (state.outbox ?? []).slice(0, BATCH_SIZE);
-    const acked = await sendBatch(config.endpoint, config.token, batch);
-    // Do not overwrite a concurrent answer save; retry idempotently later.
-    if (saving || config !== syncConfig || !$('quiz').hidden || !$('learn').hidden) return;
-    saving = true;
-    try {
-      const updated = acknowledge(state, acked);
-      await saveState(db, updated);
-      state = updated;
-    } finally {
-      saving = false;
+    await drainOutbox({
+      getEvents: () => state.outbox ?? [],
+      canContinue: () => canSync(config),
+      send: batch => sendBatch(config.endpoint, config.token, batch),
+      commit: async ids => {
+        if (!canSync(config)) return false;
+        saving = true;
+        try {
+          const updated = acknowledge(state, ids);
+          await saveState(db, updated);
+          state = updated;
+          updateSyncStatus(state.outbox.length ? '自動同步中' : '伺服器已確認');
+          return true;
+        } finally {
+          saving = false;
+        }
+      },
+    });
+    if (config === syncConfig) {
+      updateSyncStatus(state.outbox.length ? '待傳資料將自動重試' : '伺服器已確認');
     }
-    updateSyncStatus('伺服器已確認');
   } catch (_) {
-    updateSyncStatus('尚未收到確認，保留待傳資料');
+    if (config === syncConfig) updateSyncStatus('同步未確認，資料已保留，將自動重試');
   } finally {
     syncBusy = false;
   }
@@ -376,6 +391,7 @@ $('next').addEventListener('click', async () => {
     }
     $('retry').disabled = !missed.length;
     $('retry').textContent = key ? '錯題＋新題重新挑戰' : '練習本次錯題';
+    updateSyncStatus(syncConfig ? '即將自動同步' : '已保存於本機');
     show('result');
   } catch (error) {
     $('status').textContent = '測驗紀錄儲存失敗：' + error.message;

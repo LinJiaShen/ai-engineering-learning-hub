@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initializeSync, enqueue, acknowledge, sendBatch, validEndpoint, validToken} from '../js/sync.mjs';
+import {initializeSync, enqueue, acknowledge, sendBatch, validEndpoint, validToken, drainOutbox} from '../js/sync.mjs';
 
 const url = 'https://script.google.com/macros/s/example/exec';
 const token = 'a'.repeat(64);
@@ -26,4 +26,27 @@ test('server ack and invalid response', async () => {
   await assert.rejects(sendBatch(url,token,events,async () =>
       ({ok:true,json:async()=>({ok:true,acked:['other']})})));
   await assert.rejects(sendBatch(url,token,events,async () => {throw Error('offline');}));
+});
+
+test('automatic sync drains 68 events in three batches', async () => {
+  let events = Array.from({length:68}, (_, i) => ({id:String(i)}));
+  const sizes = [];
+  await drainOutbox({getEvents:()=>events,canContinue:()=>true,
+    send:async batch=>{sizes.push(batch.length);return batch.map(e=>e.id);},
+    commit:async ids=>{events=acknowledge({outbox:events},ids).outbox;return true;}});
+  assert.deepEqual(sizes,[25,25,18]); assert.equal(events.length,0);
+});
+test('failed batch preserves unacknowledged events', async () => {
+  let events = Array.from({length:30}, (_, i)=>({id:String(i)}));
+  let count=0;
+  await assert.rejects(drainOutbox({getEvents:()=>events,canContinue:()=>true,
+    send:async batch=>{if(++count===2)throw Error('offline');return batch.map(e=>e.id);},
+    commit:async ids=>{events=acknowledge({outbox:events},ids).outbox;return true;}}));
+  assert.equal(events.length,5);
+});
+test('pause after send leaves events for safe retry', async () => {
+  const events=[{id:'a'}];let active=true;
+  await drainOutbox({getEvents:()=>events,canContinue:()=>active,
+    send:async()=>{active=false;return ['a'];},commit:async()=>{throw Error('unexpected');}});
+  assert.equal(events.length,1);
 });

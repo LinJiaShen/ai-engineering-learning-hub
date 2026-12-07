@@ -35,7 +35,7 @@
       </article>
       <article><h2>私人雲端同步</h2>
         <p id="syncStatus" role="status">尚未設定</p>
-        <p>設定後，逐題作答與歷史摘要會傳至你指定的私人試算表。未確認事件會留在本機。</p>
+        <p>設定後，每次完成練習會自動同步所有待傳批次。未確認事件會留在本機，恢復網路後自動重試。</p>
         <label for="syncEndpoint">Apps Script Web App URL</label>
         <input id="syncEndpoint" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
         <label for="syncToken">同步金鑰（僅保存在此瀏覽器）</label>
@@ -67,8 +67,8 @@
         <button id="next" class="primary" hidden>下一題</button>
       </article>
     </section>
-    <section id="result" hidden><article><h2>本次練習完成</h2><p id="score" class="score"></p><p id="resultNote"></p><button id="back" class="primary">返回首頁</button><button id="retry">練習本次錯題</button></article></section>
-    <footer>v0.4 · 無 AI API · 本機儲存 · C++17</footer>
+    <section id="result" hidden><article><h2>本次練習完成</h2><p id="score" class="score"></p><p id="resultNote"></p><p id="resultSyncStatus" role="status" aria-live="polite"></p><button id="back" class="primary">返回首頁</button><button id="retry">練習本次錯題</button></article></section>
+    <footer>v0.4.1 · 無 AI API · 本機儲存 · C++17</footer>
   </main>
   <script type="module" src="./js/app.mjs"></script>
 </body>

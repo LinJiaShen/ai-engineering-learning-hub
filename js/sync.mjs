@@ -67,3 +67,19 @@ export async function sendBatch(endpoint, token, events, fetcher = fetch) {
     clearTimeout(timer);
   }
 }
+
+// Drain all acknowledged batches; stop on disconnect, UI activity or error.
+export async function drainOutbox({getEvents, canContinue, send, commit}) {
+  while (canContinue()) {
+    const batch = getEvents().slice(0, BATCH_SIZE);
+    if (!batch.length) return;
+    const ids = await send(batch);
+    const sent = new Set(batch.map(event => event.id));
+    if (!Array.isArray(ids) || !ids.length || ids.some(id => !sent.has(id))) {
+      throw new Error('Invalid acknowledgement');
+    }
+    if (!canContinue() || !await commit(ids)) return;
+    const pending = new Set(getEvents().map(event => event.id));
+    if (ids.every(id => pending.has(id))) throw new Error('No sync progress');
+  }
+}
