@@ -3,6 +3,8 @@ import {loadState, openDatabase, saveState, validateBackup} from './storage.mjs'
 
 const $ = id => document.getElementById(id);
 let bank = [];
+let previewBank = [];
+let previewSession = false;
 let db;
 let state;
 let queue = [];
@@ -23,6 +25,7 @@ function renderHome() {
   const correct = records.reduce((sum, r) => sum + r.correct, 0);
   const wrong = records.filter(r => !r.lastCorrect).length;
   $('total').textContent = bank.length;
+  $('previewCount').textContent = previewBank.length;
   $('accuracy').textContent = attempts ? Math.round(correct / attempts * 100) + '%' : '—';
   $('wrong').textContent = wrong;
   $('mistakes').disabled = !wrong;
@@ -45,6 +48,7 @@ function start(questions) {
     return;
   }
   queue = questions;
+  previewSession = questions.every(q => q.stage === 'preview');
   index = 0;
   correctCount = 0;
   missed = [];
@@ -60,7 +64,7 @@ function renderQuestion() {
   $('progress').textContent = (index + 1) + ' / ' + queue.length;
   $('progressbar').max = queue.length;
   $('progressbar').value = index;
-  $('topic').textContent = q.lesson_id + ' · ' + q.section + ' · ' + q.topic;
+  $('topic').textContent = (previewSession ? '預習 · ' : '複習 · ') + q.lesson_id + ' · ' + q.section + ' · ' + q.topic;
   $('question').textContent = q.question;
   $('code').hidden = !q.code;
   $('code').firstElementChild.textContent = q.code ?? '';
@@ -72,7 +76,12 @@ function renderQuestion() {
   $('exit').disabled = false;
   const options = q.type === 'true_false' ? ['true', 'false'] : q.options;
   if (options) {
-    for (const option of options) {
+    const shuffled = [...options];
+    for (let i = shuffled.length - 1; i > 0; --i) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    for (const option of shuffled) {
       const label = document.createElement('label');
       label.className = 'choice';
       const input = document.createElement('input');
@@ -114,8 +123,10 @@ $('answerForm').addEventListener('submit', async event => {
   const updated = {...state, reviews: {...state.reviews,
     [q.id]: nextReview(state.reviews[q.id], correct)}};
   try {
-    await saveState(db, updated);
-    state = updated;
+    if (!previewSession) {
+      await saveState(db, updated);
+      state = updated;
+    }
   } catch (error) {
     $('status').textContent = '儲存失敗，請再試一次：' + error.message;
     $('submit').disabled = false;
@@ -155,11 +166,13 @@ $('next').addEventListener('click', async () => {
   const updated = {...state, history: [...state.history,
     {at: Date.now(), total: queue.length, correct: correctCount}]};
   try {
-    await saveState(db, updated);
-    state = updated;
+    if (!previewSession) {
+      await saveState(db, updated);
+      state = updated;
+    }
     $('score').textContent = correctCount + ' / ' + queue.length;
     $('resultNote').textContent = '正確率 ' +
-        Math.round(correctCount / queue.length * 100) + '%。作答紀錄已儲存。';
+        Math.round(correctCount / queue.length * 100) + (previewSession ? '%。預習不列入正式複習統計。' : '%。作答紀錄已儲存。');
     $('retry').disabled = !missed.length;
     show('result');
   } catch (error) {
@@ -172,6 +185,7 @@ $('next').addEventListener('click', async () => {
 });
 
 $('daily').onclick = () => start(chooseQuestions(bank, state.reviews));
+$('preview').onclick = () => start(chooseQuestions(previewBank, {}, 'daily', 10));
 $('mistakes').onclick = () => start(chooseQuestions(bank, state.reviews, 'wrong'));
 $('all').onclick = () => start(chooseQuestions(bank, state.reviews, 'all'));
 $('practice').onclick = () => {
@@ -180,7 +194,7 @@ $('practice').onclick = () => {
   start(chooseQuestions(items, state.reviews));
 };
 $('exit').onclick = () => {
-  if (!saving && confirm('結束本次練習？已回答的題目仍會保留。')) renderHome();
+  if (!saving && confirm('結束本次練習？正式複習已回答的題目仍會保留，預習不計入正式紀錄。')) renderHome();
 };
 $('back').onclick = renderHome;
 $('retry').onclick = () => start([...missed]);
@@ -215,7 +229,9 @@ async function init() {
   try {
     const response = await fetch('./data/cpp/w01d01p1.json');
     if (!response.ok) throw new Error('題庫讀取失敗');
-    bank = validateBank(await response.json());
+    const questions = validateBank(await response.json());
+    bank = questions.filter(q => q.stage !== 'preview');
+    previewBank = questions.filter(q => q.stage === 'preview');
     db = await openDatabase();
     state = await loadState(db);
     for (const section of new Set(bank.map(q => q.section))) {

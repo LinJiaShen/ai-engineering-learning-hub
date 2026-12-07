@@ -13,7 +13,7 @@
 <body>
   <main>
     <header><span class="eyebrow">ENGINEERING / DAILY REVIEW</span>
-      <h1>AI Learning Hub</h1><p>每天十分鐘，累積獨立解題能力。</p></header>
+      <h1>AI Learning Hub</h1><p>每天幾分鐘，透過短題強化記憶。</p></header>
     <p id="status" role="status">載入題庫中…</p>
     <section id="home" hidden>
       <div class="stats">
@@ -26,6 +26,7 @@
         <button id="daily" class="primary">開始 10 題</button>
         <button id="mistakes">錯題練習</button>
       </article>
+      <article><span class="eyebrow">PREVIEW</span><h2>課前預習</h2><p>先認識接下來的觀念，不計入正式複習成績。共 <span id="previewCount">0</span> 題。</p><button id="preview">開始預習 10 題</button></article>
       <article><h2>課程題庫</h2>
         <label for="lesson">選擇章節</label><select id="lesson"><option value="all">全部已授課內容</option></select>
         <button id="practice">章節練習（最多 10 題）</button>
@@ -52,7 +53,7 @@
       </article>
     </section>
     <section id="result" hidden><article><h2>本次練習完成</h2><p id="score" class="score"></p><p id="resultNote"></p><button id="back" class="primary">返回首頁</button><button id="retry">練習本次錯題</button></article></section>
-    <footer>v0.1 · 無 AI API · 本機儲存 · C++17</footer>
+    <footer>v0.2 · 無 AI API · 本機儲存 · C++17</footer>
   </main>
   <script type="module" src="./js/app.mjs"></script>
 </body>

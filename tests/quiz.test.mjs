@@ -11,7 +11,7 @@ const questions = validateBank(bank);
 
 test('bank schema, unique IDs and all four sections', () => {
   assert.ok(questions.length >= 40);
-  assert.deepEqual([...new Set(questions.map(q => q.section))],
+  assert.deepEqual([...new Set(questions.filter(q => q.stage !== 'preview').map(q => q.section))],
       ['1.1', '1.2', '1.3', '1.4']);
   for (const q of questions) assert.ok(isCorrect(q, q.answer), q.id);
 });
@@ -56,4 +56,13 @@ test('backup rejects malformed records', () => {
 test('reject duplicate question IDs and invalid answer', () => {
   assert.throws(() => validateBank({...bank, questions: [questions[0], questions[0]]}));
   assert.throws(() => validateBank({...bank, questions: [{...questions[0], answer: 'bad'}]}));
+});
+
+test('mobile bank uses selection questions and separates preview', () => {
+  const review = questions.filter(q => q.stage !== 'preview');
+  const preview = questions.filter(q => q.stage === 'preview');
+  assert.ok(review.length > 46);
+  assert.ok(preview.length > 0);
+  assert.ok(questions.every(q => ['single_choice', 'multiple_choice', 'true_false'].includes(q.type)));
+  assert.ok(chooseQuestions(review, {}).every(q => q.stage !== 'preview'));
 });

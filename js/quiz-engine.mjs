@@ -56,7 +56,8 @@ export function validateBank(bank) {
   for (const q of bank.questions) {
     if (!q.id || ids.has(q.id) || !types.includes(q.type) ||
         !q.question || !q.explanation || !q.lesson_id || !q.section ||
-        !q.topic) throw new Error('Invalid question: ' + q.id);
+        !q.topic || (q.stage !== undefined &&
+        !['review', 'preview'].includes(q.stage))) throw new Error('Invalid question: ' + q.id);
     ids.add(q.id);
     if (q.type === 'multiple_choice' || q.type === 'single_choice') {
       const answers = Array.isArray(q.answer) ? q.answer : [q.answer];
