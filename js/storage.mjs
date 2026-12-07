@@ -76,5 +76,17 @@ export function validateBackup(value, questionIds, pathIds = new Set()) {
       result.path[id] = record;
     }
   }
+  if (value.seen !== undefined) {
+    if (!value.seen || typeof value.seen !== 'object' || Array.isArray(value.seen)) {
+      throw new Error('無效題目曝光紀錄');
+    }
+    result.seen = {};
+    for (const [id, at] of Object.entries(value.seen)) {
+      if (!questionIds.has(id) || !Number.isFinite(at) || at < 0) {
+        throw new Error('無效題目曝光紀錄');
+      }
+      result.seen[id] = at;
+    }
+  }
   return result;
 }

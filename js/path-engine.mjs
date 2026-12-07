@@ -12,23 +12,47 @@ export function shuffle(items, random = Math.random) {
   return result;
 }
 
-export function pathQuestions(bank, units, random = Math.random) {
-  const pools = units.map(unit => shuffle(unitQuestions(bank, unit), random));
+export function pathQuestions(bank, units, random = Math.random,
+    reviews = {}, seen = {}, retryIds = []) {
   const limit = units.length === 1 ? 5 : 10;
-  const result = [];
+  const eligible = units.flatMap(unit => unitQuestions(bank, unit));
+  const priority = new Set(retryIds);
+  const wrong = shuffle(eligible.filter(q => priority.has(q.id) ||
+      reviews[q.id]?.lastCorrect === false), random);
+  wrong.sort((a, b) => Number(priority.has(b.id)) - Number(priority.has(a.id)) ||
+      (reviews[a.id]?.lastAt ?? 0) - (reviews[b.id]?.lastAt ?? 0));
+  const result = wrong.slice(0, limit);
+  const selected = new Set(result.map(q => q.id));
+  const pools = units.map(unit => shuffle(unitQuestions(bank, unit)
+      .filter(q => !selected.has(q.id)), random)
+      .sort((a, b) => Number(Boolean(seen[a.id] || reviews[a.id])) -
+          Number(Boolean(seen[b.id] || reviews[b.id])) ||
+          (seen[a.id] ?? reviews[a.id]?.lastAt ?? 0) -
+          (seen[b.id] ?? reviews[b.id]?.lastAt ?? 0)));
+  // Ensure unseen questions are preferred globally while rotating units.
+  const older = [];
+  for (const pool of pools) {
+    const index = pool.findIndex(q => seen[q.id] || reviews[q.id]);
+    if (index >= 0) pool.splice(index).forEach(q => older.push(q));
+  }
   while (result.length < limit && pools.some(pool => pool.length)) {
     for (const pool of pools) {
       if (pool.length && result.length < limit) result.push(pool.shift());
     }
   }
+  result.push(...older.sort((a, b) => (seen[a.id] ?? reviews[a.id]?.lastAt ?? 0) -
+      (seen[b.id] ?? reviews[b.id]?.lastAt ?? 0)).slice(0, limit - result.length));
   return shuffle(result, random);
 }
 
-export function alternative(bank, question, used, unit, random = Math.random) {
+export function alternative(bank, question, used, unit, random = Math.random,
+    reviews = {}, seen = {}) {
   const pool = unitQuestions(bank, unit).filter(q =>
       q.id !== question.id && !used.has(q.id));
-  return shuffle(pool.filter(q => q.topic === question.topic), random)[0] ??
-      shuffle(pool, random)[0] ?? null;
+  const ranked = shuffle(pool, random).sort((a, b) =>
+      Number(b.topic === question.topic) - Number(a.topic === question.topic) ||
+      Number(Boolean(seen[a.id] || reviews[a.id])) - Number(Boolean(seen[b.id] || reviews[b.id])));
+  return ranked[0] ?? null;
 }
 
 export function passed(correct, total) {

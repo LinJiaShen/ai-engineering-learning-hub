@@ -73,7 +73,7 @@ function renderPath() {
   }
 }
 
-function openLesson(unit, freePreview) {
+function openLesson(unit, freePreview, retryIds = []) {
   $('learnTitle').textContent = 'LEVEL ' + unit.id;
   $('learnName').textContent = unit.title;
   $('learnText').textContent = unit.lesson;
@@ -90,7 +90,8 @@ function openLesson(unit, freePreview) {
         await saveState(db, updated);
         state = updated;
       }
-      start(pathQuestions(allQuestions, [unit]), unit, null, freePreview);
+      start(pathQuestions(allQuestions, [unit], Math.random, state.reviews,
+          state.seen, retryIds), unit, null, freePreview);
     } catch (error) {
       $('status').textContent = '儲存失敗：' + error.message;
       $('learnStart').disabled = false;
@@ -99,10 +100,11 @@ function openLesson(unit, freePreview) {
   show('learn');
 }
 
-function startChapter(chapter) {
+function startChapter(chapter, retryIds = []) {
   const units = curriculum.lessons.filter(unit => String(unit.chapter) === String(chapter));
   if (!units.every(unit => state.path[unit.id]?.passed)) return;
-  start(pathQuestions(allQuestions, units), null, chapter);
+  start(pathQuestions(allQuestions, units, Math.random, state.reviews,
+      state.seen, retryIds), null, chapter);
 }
 
 $('learnBack').onclick = renderHome;
@@ -216,13 +218,12 @@ $('answerForm').addEventListener('submit', async event => {
   saving = true;
   $('submit').disabled = true;
   $('exit').disabled = true;
-  const updated = {...state, reviews: {...state.reviews,
-    [q.id]: nextReview(state.reviews[q.id], correct)}};
+  const updated = {...state, seen: {...state.seen, [q.id]: Date.now()}};
+  if (!previewSession) updated.reviews = {...state.reviews,
+    [q.id]: nextReview(state.reviews[q.id], correct)};
   try {
-    if (!previewSession) {
-      await saveState(db, updated);
-      state = updated;
-    }
+    await saveState(db, updated);
+    state = updated;
   } catch (error) {
     $('status').textContent = '儲存失敗，請再試一次：' + error.message;
     $('submit').disabled = false;
@@ -241,7 +242,8 @@ $('answerForm').addEventListener('submit', async event => {
     if ((activeUnit || activeChapter) && !repairIds.has(q.id)) {
       const unit = activeUnit ?? curriculum.lessons.find(item =>
           unitQuestions(allQuestions, item).some(candidate => candidate.id === q.id));
-      const variation = unit && alternative(allQuestions, q, usedIds, unit);
+      const variation = unit && alternative(allQuestions, q, usedIds, unit, Math.random,
+          state.reviews, state.seen);
       if (variation) {
         queue.push(variation);
         usedIds.add(variation.id);
@@ -295,6 +297,7 @@ $('next').addEventListener('click', async () => {
           '，補救題 ' + repairIds.size + ' 題（不計入通關分數）。';
     }
     $('retry').disabled = !missed.length;
+    $('retry').textContent = key ? '錯題＋新題重新挑戰' : '練習本次錯題';
     show('result');
   } catch (error) {
     $('status').textContent = '測驗紀錄儲存失敗：' + error.message;
@@ -319,8 +322,9 @@ $('exit').onclick = () => {
 };
 $('back').onclick = renderHome;
 $('retry').onclick = () => {
-  if (activeUnit) return openLesson(activeUnit, pathPreview);
-  if (activeChapter) return startChapter(activeChapter);
+  const retryIds = missed.map(q => q.id);
+  if (activeUnit) return openLesson(activeUnit, pathPreview, retryIds);
+  if (activeChapter) return startChapter(activeChapter, retryIds);
   start([...missed]);
 };
 $('export').onclick = () => {
@@ -341,6 +345,8 @@ $('import').onchange = async event => {
     if (!confirm('此操作將取代本機學習紀錄，確定匯入？')) return;
     await saveState(db, backup);
     state = backup;
+    state.path ??= {};
+    state.seen ??= {};
     renderHome();
     $('status').textContent = '備份已還原。';
   } catch (error) {
@@ -364,6 +370,7 @@ async function init() {
     db = await openDatabase();
     state = await loadState(db);
     state.path ??= {};
+    state.seen ??= {};
     for (const section of new Set(bank.map(q => q.section))) {
       const option = document.createElement('option');
       option.value = section;
