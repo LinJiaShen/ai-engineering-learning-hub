@@ -13,6 +13,57 @@ let baseCorrect = 0;
 let usedIds = new Set();
 let repairIds = new Set();
 
+import {BATCH_SIZE, validEndpoint, validToken, makeEvent, initializeSync,
+  enqueue, acknowledge, sendBatch} from './sync.mjs';
+
+let sessionId;
+let questionStarted = 0;
+let sessionMode = 'practice';
+let syncBusy = false;
+let syncConfig = null;
+const SYNC_CONFIG_KEY = 'learning-hub-sync-config-v1';
+
+function readSyncConfig() {
+  try {
+    const config = JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY) || 'null');
+    return config && validEndpoint(config.endpoint) && validToken(config.token) ? config : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function updateSyncStatus(message = '') {
+  $('syncStatus').textContent = (syncConfig ? '已設定同步' : '尚未啟用雲端同步') +
+      ' · 待傳 ' + (state?.outbox?.length ?? 0) + ' 筆' +
+      (message ? ' · ' + message : '');
+}
+
+async function flushSync() {
+  if (!syncConfig || syncBusy || saving || !state || !navigator.onLine ||
+      !$('quiz').hidden || !$('learn').hidden) return;
+  syncBusy = true;
+  const config = syncConfig;
+  try {
+    const batch = (state.outbox ?? []).slice(0, BATCH_SIZE);
+    const acked = await sendBatch(config.endpoint, config.token, batch);
+    // Do not overwrite a concurrent answer save; retry idempotently later.
+    if (saving || config !== syncConfig || !$('quiz').hidden || !$('learn').hidden) return;
+    saving = true;
+    try {
+      const updated = acknowledge(state, acked);
+      await saveState(db, updated);
+      state = updated;
+    } finally {
+      saving = false;
+    }
+    updateSyncStatus('伺服器已確認');
+  } catch (_) {
+    updateSyncStatus('尚未收到確認，保留待傳資料');
+  } finally {
+    syncBusy = false;
+  }
+}
+
 const $ = id => document.getElementById(id);
 let bank = [];
 let previewBank = [];
@@ -74,6 +125,7 @@ function renderPath() {
 }
 
 function openLesson(unit, freePreview, retryIds = []) {
+  if (saving) return;
   $('learnTitle').textContent = 'LEVEL ' + unit.id;
   $('learnName').textContent = unit.title;
   $('learnText').textContent = unit.lesson;
@@ -110,6 +162,7 @@ function startChapter(chapter, retryIds = []) {
 $('learnBack').onclick = renderHome;
 
 function renderHome() {
+  updateSyncStatus();
   renderPath();
   const records = allQuestions.map(q => state.reviews[q.id]).filter(Boolean);
   const attempts = records.reduce((sum, r) => sum + r.attempts, 0);
@@ -131,13 +184,17 @@ function renderHome() {
     $('topics').append(line);
   }
   show('home');
+  void flushSync();
 }
 
-function start(questions, unit = null, chapter = null, freePreview = false) {
+function start(questions, unit = null, chapter = null, freePreview = false, mode = 'practice') {
+  if (saving) return;
   if (!questions.length) {
     $('status').textContent = '目前沒有符合條件的題目。';
     return;
   }
+  sessionId = crypto.randomUUID();
+  sessionMode = mode;
   queue = [...questions];
   activeUnit = unit;
   activeChapter = chapter;
@@ -156,6 +213,7 @@ function start(questions, unit = null, chapter = null, freePreview = false) {
 }
 
 function renderQuestion() {
+  questionStarted = performance.now();
   locked = false;
   saving = false;
   const q = queue[index];
@@ -221,6 +279,18 @@ $('answerForm').addEventListener('submit', async event => {
   const updated = {...state, seen: {...state.seen, [q.id]: Date.now()}};
   if (!previewSession) updated.reviews = {...state.reviews,
     [q.id]: nextReview(state.reviews[q.id], correct)};
+  const mode = repairIds.has(q.id) ? (previewSession ? 'preview_remediation' : 'remediation') :
+      previewSession ? 'preview' : activeUnit ? 'unit' : activeChapter ? 'chapter' : sessionMode;
+  const review = updated.reviews[q.id];
+  updated.outbox = enqueue(updated, makeEvent('answer', {
+    sessionId, questionId: q.id, lessonId: q.lesson_id, section: q.section,
+    topic: q.topic, mode, selected: response, correctAnswer: q.answer, correct,
+    responseMs: Math.max(0, Math.round(performance.now() - questionStarted)),
+    attempt: previewSession ? null : review?.attempts,
+    reviewStage: previewSession ? null : review?.stage,
+    dueAt: previewSession ? null : review?.due,
+    pathKey: activeUnit?.id ?? (activeChapter ? 'chapter-' + activeChapter : null),
+  })).outbox;
   try {
     await saveState(db, updated);
     state = updated;
@@ -263,6 +333,7 @@ $('answerForm').addEventListener('submit', async event => {
   $('next').disabled = false;
   $('next').textContent = index + 1 === queue.length ? '完成練習' : '下一題';
   $('progressbar').value = index + 1;
+  void flushSync();
 });
 
 $('next').addEventListener('click', async () => {
@@ -282,11 +353,18 @@ $('next').addEventListener('click', async () => {
     updated.path = {...state.path, [key]: recordPass(state.path?.[key],
         baseCorrect, baseLength)};
   }
+  const finalState = previewSession ? state : updated;
+  const sessionEvent = makeEvent('session', {
+    sessionId, mode: previewSession ? 'preview' : activeUnit ? 'unit' :
+        activeChapter ? 'chapter' : sessionMode,
+    pathKey: key, score: key ? baseCorrect : correctCount,
+    total: key ? baseLength : queue.length,
+    snapshot: key && !previewSession ? updated.path[key] : null,
+  });
   try {
-    if (!previewSession) {
-      await saveState(db, updated);
-      state = updated;
-    }
+    const saved = enqueue(finalState, sessionEvent);
+    await saveState(db, saved);
+    state = saved;
     $('score').textContent = key ? baseCorrect + ' / ' + baseLength : correctCount + ' / ' + queue.length;
     $('resultNote').textContent = '正確率 ' +
         Math.round(correctCount / queue.length * 100) + (previewSession ? '%。預習不列入正式複習統計。' : '%。作答紀錄已儲存。');
@@ -305,13 +383,14 @@ $('next').addEventListener('click', async () => {
     $('exit').disabled = false;
   } finally {
     saving = false;
+    void flushSync();
   }
 });
 
-$('daily').onclick = () => start(chooseQuestions(reviewPool(), state.reviews));
+$('daily').onclick = () => start(chooseQuestions(reviewPool(), state.reviews), null, null, false, 'daily');
 $('preview').onclick = () => start(chooseQuestions(previewBank, {}, 'daily', 10));
-$('mistakes').onclick = () => start(chooseQuestions(reviewPool(), state.reviews, 'wrong'));
-$('all').onclick = () => start(chooseQuestions(bank, state.reviews, 'all'));
+$('mistakes').onclick = () => start(chooseQuestions(reviewPool(), state.reviews, 'wrong'), null, null, false, 'wrong');
+$('all').onclick = () => start(chooseQuestions(bank, state.reviews, 'all'), null, null, false, 'all');
 $('practice').onclick = () => {
   const selected = $('lesson').value;
   const items = selected === 'all' ? bank : bank.filter(q => q.section === selected);
@@ -325,7 +404,7 @@ $('retry').onclick = () => {
   const retryIds = missed.map(q => q.id);
   if (activeUnit) return openLesson(activeUnit, pathPreview, retryIds);
   if (activeChapter) return startChapter(activeChapter, retryIds);
-  start([...missed]);
+  start([...missed], null, null, previewSession, 'wrong');
 };
 $('export').onclick = () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)],
@@ -342,9 +421,11 @@ $('import').onchange = async event => {
   try {
     const backup = validateBackup(JSON.parse(await file.text()),
         new Set(allQuestions.map(q => q.id)), new Set([...curriculum.lessons.map(unit => unit.id), ...curriculum.chapters.map(ch => 'chapter-' + ch.id)]));
-    if (!confirm('此操作將取代本機學習紀錄，確定匯入？')) return;
-    await saveState(db, backup);
-    state = backup;
+    if (saving || syncBusy) throw new Error('請待同步或儲存結束再匯入');
+    if (!confirm('此操作將取代本機學習紀錄及待傳事件，確定匯入？')) return;
+    saving = true;
+    state = initializeSync(backup);
+    await saveState(db, state);
     state.path ??= {};
     state.seen ??= {};
     renderHome();
@@ -352,7 +433,9 @@ $('import').onchange = async event => {
   } catch (error) {
     $('status').textContent = '匯入失敗：' + error.message;
   } finally {
+    saving = false;
     event.target.value = '';
+    void flushSync();
   }
 };
 
@@ -368,7 +451,11 @@ async function init() {
     bank = questions.filter(q => q.stage !== 'preview');
     previewBank = questions.filter(q => q.stage === 'preview');
     db = await openDatabase();
-    state = await loadState(db);
+    state = initializeSync(await loadState(db));
+    await saveState(db, state);
+    syncConfig = readSyncConfig();
+    $('syncEndpoint').value = syncConfig?.endpoint ?? '';
+    $('syncToken').value = syncConfig?.token ?? '';
     state.path ??= {};
     state.seen ??= {};
     for (const section of new Set(bank.map(q => q.section))) {
@@ -379,6 +466,7 @@ async function init() {
     }
     $('status').textContent = '';
     renderHome();
+    void flushSync();
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./service-worker.js').catch(() => {
         $('status').textContent = '可正常練習，但離線快取尚未啟用。';
@@ -388,5 +476,42 @@ async function init() {
     $('status').textContent = '初始化失敗：' + error.message + '。請重新整理。';
   }
 }
+
+$('syncGenerate').onclick = () => {
+  $('syncToken').value = Array.from(crypto.getRandomValues(new Uint8Array(32)),
+      value => value.toString(16).padStart(2, '0')).join('');
+  $('syncToken').type = 'text';
+};
+$('syncSave').onclick = async () => {
+  const endpoint = $('syncEndpoint').value.trim();
+  const token = $('syncToken').value.trim();
+  if (!validEndpoint(endpoint) || !validToken(token)) {
+    updateSyncStatus('請輸入 Apps Script /exec 網址及 64 位十六進位金鑰');
+    return;
+  }
+  try {
+    localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify({endpoint, token}));
+    syncConfig = {endpoint, token};
+    $('syncToken').type = 'password';
+    updateSyncStatus();
+    await flushSync();
+  } catch (_) {
+    updateSyncStatus('無法儲存同步設定');
+  }
+};
+$('syncNow').onclick = flushSync;
+$('syncDisable').onclick = () => {
+  localStorage.removeItem(SYNC_CONFIG_KEY);
+  syncConfig = null;
+  $('syncToken').value = '';
+  $('syncEndpoint').value = '';
+  updateSyncStatus('已停止後續傳送，待傳資料保留');
+};
+window.addEventListener('online', flushSync);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void flushSync();
+});
+setInterval(() => { if (document.visibilityState === 'visible' &&
+    state?.outbox?.length) void flushSync(); }, 30000);
 
 init();

@@ -88,5 +88,14 @@ export function validateBackup(value, questionIds, pathIds = new Set()) {
       result.seen[id] = at;
     }
   }
+  if (value.analyticsVersion === 1) {
+    if (!Array.isArray(value.outbox) || value.outbox.some(event => !event ||
+        typeof event.id !== 'string' || !Number.isFinite(event.at) ||
+        !['answer','session','legacy_review','legacy_path','legacy_session'].includes(event.kind))) {
+      throw new Error('無效同步佇列');
+    }
+    result.analyticsVersion = 1;
+    result.outbox = value.outbox;
+  }
   return result;
 }

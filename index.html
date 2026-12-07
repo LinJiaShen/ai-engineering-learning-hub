@@ -33,12 +33,25 @@
         <button id="practice">章節練習（最多 10 題）</button>
         <button id="all">完整題庫練習</button>
       </article>
+      <article><h2>私人雲端同步</h2>
+        <p id="syncStatus" role="status">尚未設定</p>
+        <p>設定後，逐題作答與歷史摘要會傳至你指定的私人試算表。未確認事件會留在本機。</p>
+        <label for="syncEndpoint">Apps Script Web App URL</label>
+        <input id="syncEndpoint" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+        <label for="syncToken">同步金鑰（僅保存在此瀏覽器）</label>
+        <input id="syncToken" type="password" autocomplete="off" spellcheck="false">
+        <button id="syncGenerate">產生隨機金鑰</button>
+        <button id="syncSave" class="primary">儲存設定並同步</button>
+        <button id="syncNow">立即同步</button>
+        <button id="syncDisable">停用同步</button>
+        <small>金鑰請勿貼到聊天、GitHub 或公開分享。此版本只上傳，不會自動合併不同裝置的進度。</small>
+      </article>
       <article><h2>本機學習紀錄</h2><p id="history"></p>
         <div id="topics"></div>
         <button id="export">匯出備份 JSON</button>
         <label class="file-label" for="import">匯入備份（取代目前紀錄）</label>
         <input id="import" type="file" accept="application/json,.json">
-        <small>紀錄僅儲存在此瀏覽器，不會傳送到 GitHub。清除網站資料前請先備份。</small>
+        <small>紀錄保存在此瀏覽器；啟用同步後傳至私人試算表，不會傳到 GitHub。清除網站資料前請先備份。</small>
       </article>
     </section>
     <section id="learn" hidden><article><span id="learnTitle" class="eyebrow"></span><h2 id="learnName"></h2><p id="learnText"></p><pre id="learnCode"></pre><p id="learnMode"></p><button id="learnStart" class="primary">開始 5 題</button><button id="learnBack">返回首頁</button></article></section>
@@ -55,7 +68,7 @@
       </article>
     </section>
     <section id="result" hidden><article><h2>本次練習完成</h2><p id="score" class="score"></p><p id="resultNote"></p><button id="back" class="primary">返回首頁</button><button id="retry">練習本次錯題</button></article></section>
-    <footer>v0.3.1 · 無 AI API · 本機儲存 · C++17</footer>
+    <footer>v0.4 · 無 AI API · 本機儲存 · C++17</footer>
   </main>
   <script type="module" src="./js/app.mjs"></script>
 </body>

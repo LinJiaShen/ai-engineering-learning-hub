@@ -1,6 +1,6 @@
-const CACHE = 'learning-hub-v0.3.1';
+const CACHE = 'learning-hub-v0.4.0';
 const ASSETS = ['./', './index.html', './css/style.css', './js/app.mjs',
-  './js/quiz-engine.mjs', './js/storage.mjs', './data/cpp/w01d01p1.json',
+  './js/quiz-engine.mjs', './js/storage.mjs', './js/sync.mjs', './data/cpp/w01d01p1.json',
   './data/cpp/path.json', './js/path-engine.mjs', './manifest.webmanifest', './assets/icon.svg'];
 
 self.addEventListener('install', event => {
