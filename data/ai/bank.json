@@ -17,7 +17,7 @@
       ],
       "answer": "監督式分類",
       "explanation": "標註為離散類別。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-1-q2",
@@ -35,7 +35,7 @@
       ],
       "answer": "迴歸",
       "explanation": "目標是連續數值。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-1-q3",
@@ -53,7 +53,7 @@
       ],
       "answer": "分群",
       "explanation": "分群尋找資料結構。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-1-q4",
@@ -71,7 +71,7 @@
       ],
       "answer": "模型輸入的特徵",
       "explanation": "特徵是供模型使用的輸入資訊。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-1-q5",
@@ -89,7 +89,7 @@
       ],
       "answer": "訓練目標",
       "explanation": "標註表示期望預測目標。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-1-q6",
@@ -143,7 +143,7 @@
       ],
       "answer": "離散類別",
       "explanation": "這是二元分類。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-2-q1",
@@ -161,7 +161,7 @@
       ],
       "answer": "估計模型參數",
       "explanation": "訓練資料用於擬合。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-2-q2",
@@ -179,7 +179,7 @@
       ],
       "answer": "模型選擇與超參數調整",
       "explanation": "驗證集支援開發決策。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-2-q3",
@@ -197,7 +197,7 @@
       ],
       "answer": "最終獨立評估",
       "explanation": "反覆調整會破壞測試獨立性。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-2-q4",
@@ -215,7 +215,7 @@
       ],
       "answer": "過度擬合",
       "explanation": "泛化能力不足是過度擬合警訊。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-2-q5",
@@ -233,7 +233,7 @@
       ],
       "answer": "欠擬合",
       "explanation": "模型可能無法掌握有效結構。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-2-q6",
@@ -251,7 +251,7 @@
       ],
       "answer": "資料洩漏",
       "explanation": "測試資訊進入訓練前處理。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-2-q7",
@@ -269,7 +269,7 @@
       ],
       "answer": "依時間先後切分",
       "explanation": "時間切分可避免未來資訊洩漏。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-2-q8",
@@ -287,7 +287,7 @@
       ],
       "answer": "在未見資料上維持表現",
       "explanation": "泛化關注未見資料。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-3-q1",
@@ -305,7 +305,7 @@
       ],
       "answer": "95%",
       "explanation": "95 筆預測正確。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-3-q2",
@@ -323,7 +323,7 @@
       ],
       "answer": "Recall",
       "explanation": "Recall 衡量真陽性被找出的比例。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-3-q3",
@@ -341,7 +341,7 @@
       ],
       "answer": "預測為陽性的數量",
       "explanation": "Precision = TP/(TP+FP)。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-3-q4",
@@ -359,7 +359,7 @@
       ],
       "answer": "實際陽性的數量",
       "explanation": "Recall = TP/(TP+FN)。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-3-q5",
@@ -377,7 +377,7 @@
       ],
       "answer": "平均絕對預測誤差",
       "explanation": "MAE 對絕對誤差取平均。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-3-q6",
@@ -395,7 +395,7 @@
       ],
       "answer": "更新步長",
       "explanation": "學習率縮放參數更新量。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-3-q7",
@@ -413,7 +413,7 @@
       ],
       "answer": "否",
       "explanation": "訓練目標與評估指標可以不同。",
-      "stage": "preview"
+      "stage": "review"
     },
     {
       "id": "ai-1-3-q8",
@@ -431,7 +431,1087 @@
       ],
       "answer": "Learning rate",
       "explanation": "學習率通常由訓練設定決定。",
-      "stage": "preview"
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q1",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "H=2，η=0.4，非零初始誤差，收斂行為？",
+      "options": [
+        "單調收斂",
+        "震盪收斂",
+        "持續震盪",
+        "震盪發散"
+      ],
+      "answer": "單調收斂",
+      "explanation": "r=0.2。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q2",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "H=6，η=0.4，非零初始誤差，收斂行為？",
+      "options": [
+        "震盪發散",
+        "單調收斂",
+        "一步收斂",
+        "持續震盪"
+      ],
+      "answer": "震盪發散",
+      "explanation": "r=−1.4。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q3",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "固定 η 時更新步伐逐漸縮小的原因？",
+      "options": [
+        "梯度絕對值下降",
+        "η 自動下降",
+        "H 必然下降",
+        "參數必然增加"
+      ],
+      "answer": "梯度絕對值下降",
+      "explanation": "更新量為 −ηg。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q4",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "L=(w−4)²，η=0.75，w₀=0，前兩次更新？",
+      "options": [
+        "6、3",
+        "3、3.75",
+        "8、0",
+        "4、4"
+      ],
+      "answer": "6、3",
+      "explanation": "梯度為 2(w−4)。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q5",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "H=4，η=0.25 時？",
+      "options": [
+        "一步到最佳解",
+        "單調但非一步",
+        "持續震盪",
+        "發散"
+      ],
+      "answer": "一步到最佳解",
+      "explanation": "r=0。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q6",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "H=4，η=0.5 時，非零初始誤差？",
+      "options": [
+        "持續震盪",
+        "單調收斂",
+        "一步收斂",
+        "震盪發散"
+      ],
+      "answer": "持續震盪",
+      "explanation": "r=−1。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q7",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "H=8 的嚴格收斂學習率範圍？",
+      "options": [
+        "0<η<0.25",
+        "0<η≤0.25",
+        "η>0.25",
+        "任意正值"
+      ],
+      "answer": "0<η<0.25",
+      "explanation": "上限 2/H 不含。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q8",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "r=−0.3 代表？",
+      "options": [
+        "每步反向且剩餘誤差 30%",
+        "誤差每步增加 30%",
+        "學習率為負",
+        "不再更新"
+      ],
+      "answer": "每步反向且剩餘誤差 30%",
+      "explanation": "符號反轉，絕對值縮小。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q9",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "相同 η 的兩個二次損失是否必然具有相同行為？",
+      "options": [
+        "否，曲率也影響穩定性",
+        "是",
+        "只看最佳解",
+        "只看初始值"
+      ],
+      "answer": "否，曲率也影響穩定性",
+      "explanation": "r 同時依賴 η 與 H。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q10",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "H=10，η=0.15，非零初始誤差？",
+      "options": [
+        "震盪收斂",
+        "單調收斂",
+        "持續震盪",
+        "震盪發散"
+      ],
+      "answer": "震盪收斂",
+      "explanation": "r=−0.5。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q11",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "一維凸二次損失的收斂條件能否直接保證任意非線性全域收斂？",
+      "options": [
+        "不能",
+        "能",
+        "只要 η 正即可",
+        "只要初始值零即可"
+      ],
+      "answer": "不能",
+      "explanation": "此精確條件有適用前提。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-1-q12",
+      "lesson_id": "AI-W01D02",
+      "section": "2.1",
+      "unit_id": "ai-2-1",
+      "topic": "梯度下降與收斂",
+      "type": "single_choice",
+      "question": "r=0.8，經兩步剩餘誤差比例？",
+      "options": [
+        "64%",
+        "80%",
+        "40%",
+        "20%"
+      ],
+      "answer": "64%",
+      "explanation": "0.8²=0.64。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q1",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "CPU、RAM、解析度預測延遲，Target 是？",
+      "options": [
+        "實際執行時間",
+        "CPU",
+        "模型權重",
+        "預測誤差"
+      ],
+      "answer": "實際執行時間",
+      "explanation": "目標為實測延遲。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q2",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "線性模型 wx+b 的 Parameter？",
+      "options": [
+        "w 與 b",
+        "x 與 y",
+        "只有 x",
+        "Loss"
+      ],
+      "answer": "w 與 b",
+      "explanation": "權重和偏置由訓練學習。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q3",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "固定權重部署至 RPi，無即時標註，應？",
+      "options": [
+        "只執行 forward pass",
+        "每幀更新權重",
+        "每幀重新初始化",
+        "停止推論"
+      ],
+      "answer": "只執行 forward pass",
+      "explanation": "一般推論不需標註或更新。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q4",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "PyTorch model.eval() 本身是否停止梯度追蹤？",
+      "options": [
+        "否",
+        "是",
+        "只在 CPU 是",
+        "只在 GPU 是"
+      ],
+      "answer": "否",
+      "explanation": "eval 改變 Dropout、BN 等行為。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q5",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "一般梯度式訓練何時更新參數？",
+      "options": [
+        "optimizer.step()",
+        "model.eval()",
+        "單純 forward",
+        "讀取 Target 時"
+      ],
+      "answer": "optimizer.step()",
+      "explanation": "step 使用梯度更新。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q6",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "Accuracy 不適合直接用一般梯度下降的原因？",
+      "options": [
+        "階梯函數幾乎處處梯度零",
+        "無法計算",
+        "永遠為零",
+        "必須使用 PCA"
+      ],
+      "answer": "階梯函數幾乎處處梯度零",
+      "explanation": "分類決策不連續。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q7",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "99% 正常，漏報成本高，較合理方案？",
+      "options": [
+        "加權 BCE、Recall/Precision 與成本",
+        "只用 Accuracy",
+        "只看 training loss",
+        "直接以硬 Recall 梯度下降"
+      ],
+      "answer": "加權 BCE、Recall/Precision 與成本",
+      "explanation": "目標與評估需符合成本。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q8",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "MSE 能否同時當 loss 和 metric？",
+      "options": [
+        "可以",
+        "不能",
+        "只能當 metric",
+        "只能當分類閾值"
+      ],
+      "answer": "可以",
+      "explanation": "兩者職責可重疊。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q9",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "提高正類 BCE 權重是否保證 Recall 上升？",
+      "options": [
+        "不保證，需驗證",
+        "保證",
+        "必然下降",
+        "機率固定為 1"
+      ],
+      "answer": "不保證，需驗證",
+      "explanation": "效果取決於資料與模型。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q10",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "推論模型是否通常需要 Ground Truth？",
+      "options": [
+        "不需要",
+        "需要",
+        "只有影像需要",
+        "只有 CPU 需要"
+      ],
+      "answer": "不需要",
+      "explanation": "Ground Truth 用於監督訓練和評估。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q11",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "模型預測與真實目標差異由何者衡量？",
+      "options": [
+        "Loss",
+        "Feature",
+        "Parameter",
+        "Batch size"
+      ],
+      "answer": "Loss",
+      "explanation": "Loss 定義訓練目標。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-2-q12",
+      "lesson_id": "AI-W01D02",
+      "section": "2.2",
+      "unit_id": "ai-2-2",
+      "topic": "監督式學習、訓練與推論",
+      "type": "single_choice",
+      "question": "選擇模型超參數應使用？",
+      "options": [
+        "Validation",
+        "Test 反覆調整",
+        "部署資料必然全用",
+        "模型權重本身"
+      ],
+      "answer": "Validation",
+      "explanation": "驗證集用於模型選擇。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q1",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "影像是否模糊，輸出模糊類別機率，屬於？",
+      "options": [
+        "分類",
+        "迴歸",
+        "PCA",
+        "分群"
+      ],
+      "answer": "分類",
+      "explanation": "目標是離散類別。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q2",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "預測影像模糊程度的連續量，屬於？",
+      "options": [
+        "迴歸",
+        "分類",
+        "分群",
+        "降維"
+      ],
+      "answer": "迴歸",
+      "explanation": "目標是連續數值。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q3",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "Logistic Regression 二元分類的 sigmoid 作用？",
+      "options": [
+        "將 logit 映射為 0 到 1",
+        "降低特徵維度",
+        "更新權重",
+        "設定標註"
+      ],
+      "answer": "將 logit 映射為 0 到 1",
+      "explanation": "輸出可解讀為機率估計。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q4",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "z=1.5，p≈0.8176，T 從 .5 到 .9，結果？",
+      "options": [
+        "機率不變，異常變正常",
+        "機率下降，異常變正常",
+        "機率上升，維持異常",
+        "機率不變，維持異常"
+      ],
+      "answer": "機率不變，異常變正常",
+      "explanation": "閾值只影響決策。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q5",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "固定 p=.72，T=.6 與 .85 的決策？",
+      "options": [
+        "前者正類，後者負類",
+        "兩者正類",
+        "兩者負類",
+        "後者機率增加"
+      ],
+      "answer": "前者正類，後者負類",
+      "explanation": "比較 p 與 T。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q6",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "固定預測分數，提高 threshold，Recall 如何？",
+      "options": [
+        "不會增加",
+        "必然增加",
+        "必然不變",
+        "必然為零"
+      ],
+      "answer": "不會增加",
+      "explanation": "預測正類集合只會縮小。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q7",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "提高 threshold 是否保證 Precision 上升？",
+      "options": [
+        "不保證",
+        "保證",
+        "必然下降",
+        "必然為 1"
+      ],
+      "answer": "不保證",
+      "explanation": "取決於移除的 TP 與 FP。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q8",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "真實正類分數 .95,.75,.60，負類 .65,.20；T=.5 的 Recall 與 Precision？",
+      "options": [
+        "100%、75%",
+        "33.3%、100%",
+        "75%、100%",
+        "60%、80%"
+      ],
+      "answer": "100%、75%",
+      "explanation": "TP=3, FP=1, FN=0。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q9",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "同一組分數，T=.8 的 Recall 與 Precision？",
+      "options": [
+        "33.3%、100%",
+        "100%、75%",
+        "75%、33.3%",
+        "80%、60%"
+      ],
+      "answer": "33.3%、100%",
+      "explanation": "TP=1, FP=0, FN=2。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q10",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "降低閾值會直接提高模型機率嗎？",
+      "options": [
+        "不會",
+        "會",
+        "只對正類會",
+        "只對負類會"
+      ],
+      "answer": "不會",
+      "explanation": "固定推論輸出不變。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q11",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "剩餘壽命與 CPU 使用率預測屬於？",
+      "options": [
+        "迴歸",
+        "分類",
+        "分群",
+        "強化學習"
+      ],
+      "answer": "迴歸",
+      "explanation": "兩者目標均為連續量。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-3-q12",
+      "lesson_id": "AI-W01D02",
+      "section": "2.3",
+      "unit_id": "ai-2-3",
+      "topic": "分類、迴歸與決策閾值",
+      "type": "single_choice",
+      "question": "設備狀態正常、警告、故障，屬於？",
+      "options": [
+        "多類別分類",
+        "迴歸",
+        "PCA",
+        "K-Means 必然"
+      ],
+      "answer": "多類別分類",
+      "explanation": "已定義離散目標類別。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q1",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "無標註設備資料欲探索運作模式，應？",
+      "options": [
+        "分群後分析工程意義",
+        "直接監督分類",
+        "全部標為正常",
+        "使用已知故障標註"
+      ],
+      "answer": "分群後分析工程意義",
+      "explanation": "無外部目標，探索結構。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q2",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "K-Means 最佳化目標？",
+      "options": [
+        "群內平方歐氏距離總和",
+        "分類 Accuracy",
+        "最大化群內距離",
+        "交叉熵必然"
+      ],
+      "answer": "群內平方歐氏距離總和",
+      "explanation": "中心與分配交替更新。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q3",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "K-Means 更新中心的方式？",
+      "options": [
+        "群內資料平均",
+        "任取最遠點",
+        "取所有資料最大值",
+        "更新標註"
+      ],
+      "answer": "群內資料平均",
+      "explanation": "平均最小化平方距離。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q4",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "加速度 0–2、轉速 0–6000，直接歐氏距離的問題？",
+      "options": [
+        "轉速可能主導，應適當縮放",
+        "加速度必然主導",
+        "自動消除尺度",
+        "增加 K 即可"
+      ],
+      "answer": "轉速可能主導，應適當縮放",
+      "explanation": "尺度會影響距離。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q5",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "K-Means 是否保證全域最佳？",
+      "options": [
+        "否",
+        "是",
+        "K=3 就保證",
+        "只要標準化就保證"
+      ],
+      "answer": "否",
+      "explanation": "初始值影響局部解。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q6",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "群組 ID 是否必然對應故障類型？",
+      "options": [
+        "否，需驗證語意",
+        "是",
+        "ID 最大就是故障",
+        "ID=0 必定正常"
+      ],
+      "answer": "否，需驗證語意",
+      "explanation": "群組編號沒有固定語意。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q7",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "PCA 主要目標？",
+      "options": [
+        "保留高變異方向以降維",
+        "直接輸出故障標籤",
+        "增加標註",
+        "更新分類閾值"
+      ],
+      "answer": "保留高變異方向以降維",
+      "explanation": "線性投影。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q8",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "PCA 特徵值代表？",
+      "options": [
+        "對應主成分的變異量",
+        "類別機率",
+        "樣本 ID",
+        "閾值"
+      ],
+      "answer": "對應主成分的變異量",
+      "explanation": "特徵向量代表方向。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q9",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "120 維降到 10 維後是否保證整體快 91.7%？",
+      "options": [
+        "否",
+        "是",
+        "必然更慢",
+        "完全無影響"
+      ],
+      "answer": "否",
+      "explanation": "還有 PCA、迭代及記憶體成本。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q10",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "無標註高維資料探索模式，合理流程？",
+      "options": [
+        "縮放→PCA→K-Means→驗證",
+        "K-Means→Logistic Regression 無標註",
+        "PCA 直接產生故障標註",
+        "全部標為正常"
+      ],
+      "answer": "縮放→PCA→K-Means→驗證",
+      "explanation": "降維與分群分工。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q11",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "PCA 是否保證保留故障辨識資訊？",
+      "options": [
+        "否",
+        "是",
+        "保留一維即可",
+        "只看最大特徵值即可"
+      ],
+      "answer": "否",
+      "explanation": "低變異方向也可能具辨識力。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-4-q12",
+      "lesson_id": "AI-W01D02",
+      "section": "2.4",
+      "unit_id": "ai-2-4",
+      "topic": "非監督式學習、K-Means 與 PCA",
+      "type": "single_choice",
+      "question": "非監督式學習是否沒有目標函數？",
+      "options": [
+        "否，仍可有最佳化目標",
+        "是",
+        "只有分類才有",
+        "只有迴歸才有"
+      ],
+      "answer": "否，仍可有最佳化目標",
+      "explanation": "K-Means 即為例子。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q1",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "先對全資料 Fit PCA 再切分的問題？",
+      "options": [
+        "資料洩漏",
+        "沒有問題因為無標註",
+        "只影響速度",
+        "必然欠擬合"
+      ],
+      "answer": "資料洩漏",
+      "explanation": "測試特徵統計已參與建構。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q2",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "Validation 應如何使用已訓練 Scaler？",
+      "options": [
+        "transform",
+        "重新 fit",
+        "fit_transform",
+        "移除全部特徵"
+      ],
+      "answer": "transform",
+      "explanation": "使用訓練集參數。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q3",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "PCA 應在哪個資料集 Fit？",
+      "options": [
+        "Training",
+        "Test",
+        "全部資料",
+        "每個集合各自 fit"
+      ],
+      "answer": "Training",
+      "explanation": "保留獨立評估。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q4",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "何者適合選分類閾值？",
+      "options": [
+        "Validation",
+        "Test 反覆調整",
+        "所有資料不切分",
+        "直接取最大特徵值"
+      ],
+      "answer": "Validation",
+      "explanation": "驗證集用於選擇。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q5",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "fit 與 transform 差異？",
+      "options": [
+        "fit 學習參數，transform 使用參數",
+        "兩者都重新訓練",
+        "兩者都不學習",
+        "transform 學習標註"
+      ],
+      "answer": "fit 學習參數，transform 使用參數",
+      "explanation": "前處理器職責不同。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q6",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "StandardScaler 的 fit 學習哪些資訊？",
+      "options": [
+        "平均值與尺度",
+        "分類權重",
+        "決策閾值",
+        "群組 ID"
+      ],
+      "answer": "平均值與尺度",
+      "explanation": "統計量從訓練資料估計。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q7",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "測試集無標註參與 PCA fit 是否仍可能洩漏？",
+      "options": [
+        "是",
+        "否",
+        "只有分類才會",
+        "只有梯度下降才會"
+      ],
+      "answer": "是",
+      "explanation": "資料特徵資訊也可能洩漏。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q8",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "分別對 train/test fit scaler 的問題？",
+      "options": [
+        "特徵座標不一致且利用測試統計",
+        "必然提高泛化",
+        "完全等價",
+        "可保證無洩漏"
+      ],
+      "answer": "特徵座標不一致且利用測試統計",
+      "explanation": "應使用相同前處理器。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q9",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "反覆以 test 分數選 PCA 維度，問題？",
+      "options": [
+        "測試集變成模型選擇資料",
+        "合理且獨立",
+        "只影響訓練速度",
+        "PCA 無法執行"
+      ],
+      "answer": "測試集變成模型選擇資料",
+      "explanation": "最終測試失去獨立性。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q10",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "探索階段資料若包含未來保留的測試樣本？",
+      "options": [
+        "可能污染測試，應隔離",
+        "一定沒問題",
+        "只要無標註即可",
+        "必然提高真實泛化"
+      ],
+      "answer": "可能污染測試，應隔離",
+      "explanation": "探索也可能影響決策。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q11",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "完整故障分類部署流程？",
+      "options": [
+        "切分→訓練 fit→驗證選閾值→測試→固定推論",
+        "全資料 fit→切分",
+        "測試調權重→部署",
+        "每幀重新初始化"
+      ],
+      "answer": "切分→訓練 fit→驗證選閾值→測試→固定推論",
+      "explanation": "維持資料與模組職責。",
+      "stage": "review"
+    },
+    {
+      "id": "ai-2-5-q12",
+      "lesson_id": "AI-W01D02",
+      "section": "2.5",
+      "unit_id": "ai-2-5",
+      "topic": "ML Pipeline 與資料洩漏",
+      "type": "single_choice",
+      "question": "固定分類模型降低閾值的正確描述？",
+      "options": [
+        "可能提高 Recall，機率不變",
+        "直接提高機率",
+        "必然提高 Precision",
+        "重新訓練模型"
+      ],
+      "answer": "可能提高 Recall，機率不變",
+      "explanation": "決策政策與推論分離。",
+      "stage": "review"
     }
   ]
 }

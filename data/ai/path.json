@@ -3,7 +3,11 @@
   "chapters": [
     {
       "id": "ai-1",
-      "title": "機器學習基礎預習"
+      "title": "W01D01 機器學習基礎"
+    },
+    {
+      "id": "ai-2",
+      "title": "W01D02 監督式與非監督式學習"
     }
   ],
   "lessons": [
@@ -33,6 +37,51 @@
       "code": "weights = weights - learning_rate * gradient",
       "chapter": "ai-1",
       "lesson_id": "W01D01P3"
+    },
+    {
+      "id": "ai-2-1",
+      "section": "2.1",
+      "title": "梯度下降與收斂",
+      "lesson": "固定學習率的一維凸二次損失 L=½H(w−w*)²：誤差更新 r=1−ηH；0<ηH<1 單調收斂，ηH=1 一步收斂，1<ηH<2 震盪收斂，ηH=2 持續震盪，ηH>2 發散。",
+      "code": "r = 1 - eta * hessian",
+      "chapter": "ai-2",
+      "lesson_id": "AI-W01D02"
+    },
+    {
+      "id": "ai-2-2",
+      "section": "2.2",
+      "title": "監督式學習、訓練與推論",
+      "lesson": "Feature 為輸入，Target 為已知目標，Parameter 為模型學習值。訓練以 Loss 更新參數；固定權重推論只需輸入。分類失衡時可採加權 BCE 並評估 Recall、Precision 和成本。",
+      "code": "prediction = model(features)\nloss = loss_fn(prediction, targets)\n# training: backward + optimizer.step()\n# inference: fixed weights",
+      "chapter": "ai-2",
+      "lesson_id": "AI-W01D02"
+    },
+    {
+      "id": "ai-2-3",
+      "section": "2.3",
+      "title": "分類、迴歸與決策閾值",
+      "lesson": "任務由學習目標決定，不由輸出是否浮點數決定。Logistic Regression 以 sigmoid(z) 估計類別機率；固定模型與輸入時 Threshold 只改變決策，不改變機率。提高閾值 Recall 不會增加；Precision 不保證單調。",
+      "code": "p = sigmoid(z)\nlabel = int(p >= threshold)",
+      "chapter": "ai-2",
+      "lesson_id": "AI-W01D02"
+    },
+    {
+      "id": "ai-2-4",
+      "section": "2.4",
+      "title": "非監督式學習、K-Means 與 PCA",
+      "lesson": "無外部標註可探索資料結構；K-Means 最小化群內平方距離，需指定 K，對尺度與初始中心敏感。PCA 中心化後找最大變異方向，可降維但不保證保留故障辨識資訊。",
+      "code": "X_scaled = scaler.fit_transform(X)\nZ = pca.fit_transform(X_scaled)\nclusters = kmeans.fit_predict(Z)\n# exploratory data only",
+      "chapter": "ai-2",
+      "lesson_id": "AI-W01D02"
+    },
+    {
+      "id": "ai-2-5",
+      "section": "2.5",
+      "title": "ML Pipeline 與資料洩漏",
+      "lesson": "先切分，再只用 Training Fit Scaler、PCA 和模型；Validation/Test 只 Transform 已學前處理器；Validation 選超參數與 Threshold，Test 做最終獨立評估。探索資料不得污染獨立測試集。",
+      "code": "scaler.fit(X_train)\nX_val_scaled = scaler.transform(X_val)\nX_test_scaled = scaler.transform(X_test)",
+      "chapter": "ai-2",
+      "lesson_id": "AI-W01D02"
     }
   ]
 }

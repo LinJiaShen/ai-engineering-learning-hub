@@ -1,4 +1,4 @@
-const CACHE = 'learning-hub-v0.5.1';
+const CACHE = 'learning-hub-v0.5.2';
 const ASSETS = ['./', './index.html', './css/style.css', './js/app.mjs',
   './js/quiz-engine.mjs', './js/storage.mjs', './js/sync.mjs', './data/cpp/w01d01p1.json',
   './data/cpp/path.json', './data/python/path.json', './data/python/bank.json',

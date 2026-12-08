@@ -114,7 +114,7 @@ function renderPath() {
     title.textContent = 'Chapter ' + chapter.id + ' · ' + chapter.title;
     panel.append(title);
     for (const unit of units) {
-      const open = subject !== 'ai' && unlocked(unit, curriculum, state.path);
+      const open = unlocked(unit, curriculum, state.path);
       const level = mastery(state.path[unit.id], state.reviews, unitQuestions(allQuestions, unit));
       const button = document.createElement('button');
       button.className = 'path-step ' + (level >= 2 ? 'done' : open ? '' : 'locked');
@@ -135,7 +135,7 @@ function renderPath() {
     exam.className = 'primary';
     exam.textContent = (state.path['chapter-' + chapter.id]?.passed ? '✓ ' : '') +
         'Chapter ' + chapter.id + ' 總練習';
-    exam.disabled = subject === 'ai' || !units.every(unit => state.path[unit.id]?.passed);
+    exam.disabled = !units.every(unit => state.path[unit.id]?.passed);
     exam.onclick = () => startChapter(chapter.id);
     panel.append(exam);
     $('path').append(panel);
@@ -160,7 +160,7 @@ function openLesson(unit, freePreview, retryIds = []) {
         await saveState(db, updated);
         state = updated;
       }
-      start(pathQuestions(allQuestions, [unit], Math.random, state.reviews,
+      start(pathQuestions(subject === 'ai' && !freePreview ? bank : allQuestions, [unit], Math.random, state.reviews,
           state.seen, retryIds), unit, null, freePreview);
     } catch (error) {
       $('status').textContent = '儲存失敗：' + error.message;
@@ -173,7 +173,7 @@ function openLesson(unit, freePreview, retryIds = []) {
 function startChapter(chapter, retryIds = []) {
   const units = curriculum.lessons.filter(unit => String(unit.chapter) === String(chapter));
   if (!units.every(unit => state.path[unit.id]?.passed)) return;
-  start(pathQuestions(allQuestions, units, Math.random, state.reviews,
+  start(pathQuestions(subject === 'ai' ? bank : allQuestions, units, Math.random, state.reviews,
       state.seen, retryIds), null, chapter);
 }
 
