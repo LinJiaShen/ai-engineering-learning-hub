@@ -1,0 +1,1085 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "id": "eng-1-1-q1",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我分析感測器資料。",
+      "options": [
+        "I analyze sensor data.",
+        "I am analyze sensor data.",
+        "I analysis sensor data.",
+        "I analyzing sensor data."
+      ],
+      "answer": "I analyze sensor data.",
+      "explanation": "analyze 是動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q2",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我們開發軟體工具。",
+      "options": [
+        "We develop software tools.",
+        "We are develop software tools.",
+        "We development software tools.",
+        "We developing software tools."
+      ],
+      "answer": "We develop software tools.",
+      "explanation": "develop 是動作動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q3",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我檢查測試紀錄。",
+      "options": [
+        "I check test logs.",
+        "I am check test logs.",
+        "I checking test logs.",
+        "I checks test logs."
+      ],
+      "answer": "I check test logs.",
+      "explanation": "I 搭配原形動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q4",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我們比較實驗結果。",
+      "options": [
+        "We compare experimental results.",
+        "We compares experimental results.",
+        "We are compare experimental results.",
+        "We comparison experimental results."
+      ],
+      "answer": "We compare experimental results.",
+      "explanation": "compare 是動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q5",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我撰寫技術文件。",
+      "options": [
+        "I write technical documentation.",
+        "I writes technical documentation.",
+        "I am write technical documentation.",
+        "I writing technical documentation."
+      ],
+      "answer": "I write technical documentation.",
+      "explanation": "write 是主要動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q6",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我們驗證模型。",
+      "options": [
+        "We validate the model.",
+        "We validation the model.",
+        "We are validate the model.",
+        "We validates the model."
+      ],
+      "answer": "We validate the model.",
+      "explanation": "validate 是動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q7",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我評估硬體元件。",
+      "options": [
+        "I evaluate hardware components.",
+        "I evaluation hardware components.",
+        "I am evaluate hardware components.",
+        "I evaluates hardware components."
+      ],
+      "answer": "I evaluate hardware components.",
+      "explanation": "evaluate 是動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q8",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我們收集影像。",
+      "options": [
+        "We collect images.",
+        "We collects images.",
+        "We collecting images.",
+        "We are collect images."
+      ],
+      "answer": "We collect images.",
+      "explanation": "we 搭配 collect。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q9",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我測量執行時間。",
+      "options": [
+        "I measure execution time.",
+        "I measurement execution time.",
+        "I am measure execution time.",
+        "I measures execution time."
+      ],
+      "answer": "I measure execution time.",
+      "explanation": "measure 是動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q10",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我們使用參考資料。",
+      "options": [
+        "We use reference data.",
+        "We are use reference data.",
+        "We uses reference data.",
+        "We using reference data."
+      ],
+      "answer": "We use reference data.",
+      "explanation": "use 是主要動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q11",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我更新專案文件。",
+      "options": [
+        "I update project documentation.",
+        "I updates project documentation.",
+        "I updating project documentation.",
+        "I am update project documentation."
+      ],
+      "answer": "I update project documentation.",
+      "explanation": "update 是動作動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-1-q12",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.1",
+      "unit_id": "eng-1-1",
+      "topic": "主詞與動作動詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我們找出軟體問題。",
+      "options": [
+        "We identify software issues.",
+        "We identification software issues.",
+        "We are identify software issues.",
+        "We identifies software issues."
+      ],
+      "answer": "We identify software issues.",
+      "explanation": "identify 是動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q1",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我負責韌體開發。",
+      "options": [
+        "I am responsible for firmware development.",
+        "I responsible for firmware development.",
+        "I am responsibility for firmware development.",
+        "I am responsible with firmware development."
+      ],
+      "answer": "I am responsible for firmware development.",
+      "explanation": "responsible 為形容詞，搭配 am 和 for。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q2",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這些工程師熟悉數值最佳化。",
+      "options": [
+        "These engineers are familiar with numerical optimization.",
+        "These engineers familiar with numerical optimization.",
+        "These engineers is familiar with numerical optimization.",
+        "These engineers are familiar for numerical optimization."
+      ],
+      "answer": "These engineers are familiar with numerical optimization.",
+      "explanation": "複數主詞用 are；familiar with。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q3",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n感測器的量測值是準確的。",
+      "options": [
+        "The sensor measurements are accurate.",
+        "The sensor measurements is accurate.",
+        "The sensor measurements accurate.",
+        "The sensor measurement accuracy is accurate."
+      ],
+      "answer": "The sensor measurements are accurate.",
+      "explanation": "描述量測值用 measurements are accurate。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q4",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我對機器學習有興趣。",
+      "options": [
+        "I am interested in machine learning.",
+        "I interested in machine learning.",
+        "I am interested for machine learning.",
+        "I am interest in machine learning."
+      ],
+      "answer": "I am interested in machine learning.",
+      "explanation": "be interested in。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q5",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個系統很穩定。",
+      "options": [
+        "The system is stable.",
+        "The system stable.",
+        "The system are stable.",
+        "The system is stability."
+      ],
+      "answer": "The system is stable.",
+      "explanation": "stable 是形容詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q6",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這些結果是可靠的。",
+      "options": [
+        "These results are reliable.",
+        "These results is reliable.",
+        "These results reliable.",
+        "These results are reliability."
+      ],
+      "answer": "These results are reliable.",
+      "explanation": "results 是複數。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q7",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我熟悉 C++。",
+      "options": [
+        "I am familiar with C++.",
+        "I familiar with C++.",
+        "I am familiar for C++.",
+        "I am familiarity with C++."
+      ],
+      "answer": "I am familiar with C++.",
+      "explanation": "be familiar with。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q8",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個介面很簡單。",
+      "options": [
+        "The interface is simple.",
+        "The interface simple.",
+        "The interface are simple.",
+        "The interface is simplicity."
+      ],
+      "answer": "The interface is simple.",
+      "explanation": "simple 是形容詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q9",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我們對結果有信心。",
+      "options": [
+        "We are confident in the results.",
+        "We confident in the results.",
+        "We is confident in the results.",
+        "We are confidence in the results."
+      ],
+      "answer": "We are confident in the results.",
+      "explanation": "be confident in。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q10",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這些資料是有效的。",
+      "options": [
+        "These data are valid.",
+        "These data valid.",
+        "These data are validity.",
+        "These data is validity."
+      ],
+      "answer": "These data are valid.",
+      "explanation": "valid 是形容詞；此句使用複數 data。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q11",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個方法是可行的。",
+      "options": [
+        "The method is feasible.",
+        "The method feasible.",
+        "The method are feasible.",
+        "The method is feasibility."
+      ],
+      "answer": "The method is feasible.",
+      "explanation": "feasible 是形容詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-2-q12",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.2",
+      "unit_id": "eng-1-2",
+      "topic": "Be Verb 與形容詞",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n感測器的準確度很高。",
+      "options": [
+        "The sensor's accuracy is high.",
+        "The sensor's accuracy is accurate.",
+        "The sensor's accuracy are high.",
+        "The sensor's accuracy high."
+      ],
+      "answer": "The sensor's accuracy is high.",
+      "explanation": "accuracy 是名詞，描述程度用 high。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q1",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個演算法會偵測視覺特徵。",
+      "options": [
+        "This algorithm detects visual features.",
+        "This algorithm detect visual features.",
+        "This algorithm is detect visual features.",
+        "This algorithm detecting visual features."
+      ],
+      "answer": "This algorithm detects visual features.",
+      "explanation": "第三人稱單數 detects。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q2",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n相機擷取影像。",
+      "options": [
+        "The camera captures images.",
+        "The camera capture images.",
+        "The camera is capture images.",
+        "The camera capturing images."
+      ],
+      "answer": "The camera captures images.",
+      "explanation": "camera 為單數。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q3",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這些相機擷取影像。",
+      "options": [
+        "These cameras capture images.",
+        "These cameras captures images.",
+        "These cameras are capture images.",
+        "These cameras capturing images."
+      ],
+      "answer": "These cameras capture images.",
+      "explanation": "複數主詞使用原形。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q4",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n系統可靠地運作。",
+      "options": [
+        "The system operates reliably.",
+        "The system operate reliably.",
+        "The system is operate reliably.",
+        "The system operates reliable."
+      ],
+      "answer": "The system operates reliably.",
+      "explanation": "單數 operates，副詞 reliably。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q5",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n系統能可靠地運作。",
+      "options": [
+        "The system can operate reliably.",
+        "The system can operates reliably.",
+        "The system can operating reliably.",
+        "The system can operation reliably."
+      ],
+      "answer": "The system can operate reliably.",
+      "explanation": "can 後接原形。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q6",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個函式回傳一個數值。",
+      "options": [
+        "The function returns a value.",
+        "The function return a value.",
+        "The function is return a value.",
+        "The function returning a value."
+      ],
+      "answer": "The function returns a value.",
+      "explanation": "單數 returns。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q7",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這些函式回傳數值。",
+      "options": [
+        "These functions return values.",
+        "These functions returns values.",
+        "These functions are return values.",
+        "These functions returning values."
+      ],
+      "answer": "These functions return values.",
+      "explanation": "複數 return。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q8",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n處理器執行指令。",
+      "options": [
+        "The processor executes instructions.",
+        "The processor execute instructions.",
+        "The processor is execute instructions.",
+        "The processor executing instructions."
+      ],
+      "answer": "The processor executes instructions.",
+      "explanation": "單數 executes。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q9",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個模型預測結果。",
+      "options": [
+        "The model predicts outcomes.",
+        "The model predict outcomes.",
+        "The model is predict outcomes.",
+        "The model predicting outcomes."
+      ],
+      "answer": "The model predicts outcomes.",
+      "explanation": "單數 predicts。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q10",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個工具可以分析紀錄。",
+      "options": [
+        "The tool can analyze logs.",
+        "The tool can analyzes logs.",
+        "The tool can analyzing logs.",
+        "The tool can analysis logs."
+      ],
+      "answer": "The tool can analyze logs.",
+      "explanation": "can analyze。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q11",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這些模組交換資料。",
+      "options": [
+        "These modules exchange data.",
+        "These modules exchanges data.",
+        "These modules are exchange data.",
+        "These modules exchanging data."
+      ],
+      "answer": "These modules exchange data.",
+      "explanation": "複數 exchange。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-3-q12",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.3",
+      "unit_id": "eng-1-3",
+      "topic": "主詞與動詞一致性",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個程式處理輸入。",
+      "options": [
+        "The program processes input.",
+        "The program process input.",
+        "The program is process input.",
+        "The program processing input."
+      ],
+      "answer": "The program processes input.",
+      "explanation": "process 第三人稱單數加 es。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q1",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n當網路連線不穩定時，系統會在本機儲存資料。",
+      "options": [
+        "When the network connection is unstable, the system stores data locally.",
+        "When the network connection unstable, the system stores data locally.",
+        "When the network connection is unstable. The system stores data locally.",
+        "When the network connection is unstable, the system store data locally."
+      ],
+      "answer": "When the network connection is unstable, the system stores data locally.",
+      "explanation": "從屬子句需 is；主要子句用 stores。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q2",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n當測試失敗時，我們檢查紀錄。",
+      "options": [
+        "When the test fails, we check the logs.",
+        "When the test fail, we check the logs.",
+        "When the test fails. We check the logs.",
+        "When the test fails, we checks the logs."
+      ],
+      "answer": "When the test fails, we check the logs.",
+      "explanation": "when 子句須接主要子句。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q3",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n如果資料無效，系統會拒絕它。",
+      "options": [
+        "If the data is invalid, the system rejects it.",
+        "If the data invalid, the system rejects it.",
+        "If the data is invalid. The system rejects it.",
+        "If the data is invalid, the system reject it."
+      ],
+      "answer": "If the data is invalid, the system rejects it.",
+      "explanation": "此句 data 作集合名詞，is 正確。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q4",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n雖然模型很簡單，但它能產生可靠的結果。",
+      "options": [
+        "Although the model is simple, it produces reliable results.",
+        "Although the model is simple, but it produces reliable results.",
+        "Although the model simple, it produces reliable results.",
+        "Although the model is simple, it produce reliable results."
+      ],
+      "answer": "Although the model is simple, it produces reliable results.",
+      "explanation": "Although 不與 but 重複搭配。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q5",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n因為檔案太大，程式需要更多記憶體。",
+      "options": [
+        "Because the file is too large, the program needs more memory.",
+        "Because the file too large, the program needs more memory.",
+        "Because the file is too large. The program needs more memory.",
+        "Because the file is too large, the program need more memory."
+      ],
+      "answer": "Because the file is too large, the program needs more memory.",
+      "explanation": "because 從屬子句須完整。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q6",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n當溫度升高時，感測器變得不穩定。",
+      "options": [
+        "When the temperature increases, the sensor becomes unstable.",
+        "When the temperature increase, the sensor becomes unstable.",
+        "When the temperature increases, the sensor become unstable.",
+        "When the temperature increases. The sensor becomes unstable."
+      ],
+      "answer": "When the temperature increases, the sensor becomes unstable.",
+      "explanation": "兩個單數主詞各自配合動詞。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q7",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n如果輸入為空，函式回傳零。",
+      "options": [
+        "If the input is empty, the function returns zero.",
+        "If the input empty, the function returns zero.",
+        "If the input is empty, the function return zero.",
+        "If the input is empty. The function returns zero."
+      ],
+      "answer": "If the input is empty, the function returns zero.",
+      "explanation": "is 與 returns 均不可遺漏。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q8",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n雖然測試很困難，但我們能完成它。",
+      "options": [
+        "Although the test is difficult, we can complete it.",
+        "Although the test is difficult, but we can complete it.",
+        "Although the test difficult, we can complete it.",
+        "Although the test is difficult, we can completes it."
+      ],
+      "answer": "Although the test is difficult, we can complete it.",
+      "explanation": "although 不搭配 but；can 接原形。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q9",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n當使用者按下按鈕時，程式儲存設定。",
+      "options": [
+        "When the user presses the button, the program saves the settings.",
+        "When the user press the button, the program saves the settings.",
+        "When the user presses the button, the program save the settings.",
+        "When the user presses the button. The program saves the settings."
+      ],
+      "answer": "When the user presses the button, the program saves the settings.",
+      "explanation": "presses 與 saves。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q10",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n因為結果不一致，我們重複測試。",
+      "options": [
+        "Because the results are inconsistent, we repeat the test.",
+        "Because the results is inconsistent, we repeat the test.",
+        "Because the results inconsistent, we repeat the test.",
+        "Because the results are inconsistent. We repeat the test."
+      ],
+      "answer": "Because the results are inconsistent, we repeat the test.",
+      "explanation": "results are；主要子句必須存在。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q11",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n如果系統忙碌，它會將任務加入佇列。",
+      "options": [
+        "If the system is busy, it queues the task.",
+        "If the system busy, it queues the task.",
+        "If the system is busy, it queue the task.",
+        "If the system is busy. It queues the task."
+      ],
+      "answer": "If the system is busy, it queues the task.",
+      "explanation": "is busy 與 queues。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-4-q12",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.4",
+      "unit_id": "eng-1-4",
+      "topic": "完整句子與從屬子句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n雖然資源有限，程式仍能正常運作。",
+      "options": [
+        "Although resources are limited, the program can still operate normally.",
+        "Although resources is limited, the program can still operate normally.",
+        "Although resources are limited, but the program can still operate normally.",
+        "Although resources are limited, the program can still operates normally."
+      ],
+      "answer": "Although resources are limited, the program can still operate normally.",
+      "explanation": "複數 are，can operate。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q1",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n演算法當時不穩定，因此我修改了參數。",
+      "options": [
+        "The algorithm was unstable, so I modified its parameters.",
+        "The algorithm was ustable, so I modified its parameters.",
+        "The algorithm was unstable, I modified its parameters.",
+        "The algorithm unstable, so I modified its parameters."
+      ],
+      "answer": "The algorithm was unstable, so I modified its parameters.",
+      "explanation": "unstable 拼字；逗號加 so。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q2",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n感測器不可靠，因此我更換了它。",
+      "options": [
+        "The sensor was unreliable, so I replaced it.",
+        "The sensor was unreliable, I replaced it.",
+        "The sensor unreliable, so I replaced it.",
+        "The sensor was unreliable, so I replacement it."
+      ],
+      "answer": "The sensor was unreliable, so I replaced it.",
+      "explanation": "兩個獨立子句用 so 連接。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q3",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n程式失敗了，因此我檢查了紀錄。",
+      "options": [
+        "The program failed, so I checked the logs.",
+        "The program failed, I checked the logs.",
+        "The program fail, so I checked the logs.",
+        "The program failed, so I check the logs."
+      ],
+      "answer": "The program failed, so I checked the logs.",
+      "explanation": "描述已發生事件用過去式。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q4",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個方法簡單，但結果不準確。",
+      "options": [
+        "The method is simple, but the results are inaccurate.",
+        "The method simple, but the results are inaccurate.",
+        "The method is simple, the results are inaccurate.",
+        "The method is simple, but the results is inaccurate."
+      ],
+      "answer": "The method is simple, but the results are inaccurate.",
+      "explanation": "but 表轉折；results are。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q5",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我收集了資料，並且分析了結果。",
+      "options": [
+        "I collected data, and I analyzed the results.",
+        "I collected data, I analyzed the results.",
+        "I collect data, and I analyzed the results.",
+        "I collected data, and I analysis the results."
+      ],
+      "answer": "I collected data, and I analyzed the results.",
+      "explanation": "兩個過去式獨立子句用 and。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q6",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這個工具很快，但它不可靠。",
+      "options": [
+        "The tool is fast, but it is unreliable.",
+        "The tool is fast, it is unreliable.",
+        "The tool fast, but it is unreliable.",
+        "The tool is fast, but it unreliable."
+      ],
+      "answer": "The tool is fast, but it is unreliable.",
+      "explanation": "兩個子句都有 Be Verb。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q7",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n測試成功了，因此我們記錄了結果。",
+      "options": [
+        "The test succeeded, so we documented the results.",
+        "The test succeeded, we documented the results.",
+        "The test succeed, so we documented the results.",
+        "The test succeeded, so we documentation the results."
+      ],
+      "answer": "The test succeeded, so we documented the results.",
+      "explanation": "succeeded 與 documented。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q8",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n網路連線失敗了，但資料仍然可用。",
+      "options": [
+        "The connection failed, but the data was still available.",
+        "The connection failed, the data was still available.",
+        "The connection fail, but the data was still available.",
+        "The connection failed, but the data still available."
+      ],
+      "answer": "The connection failed, but the data was still available.",
+      "explanation": "but 連接兩個獨立子句。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q9",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n雖然這個處理器的運算能力有限，但系統仍能可靠地運作。",
+      "options": [
+        "Although the processor has limited processing power, the system can still operate reliably.",
+        "Although the processor has limited processing power, the system can still operates reliably.",
+        "Although the processor has limited processing power, but the system can still operate reliably.",
+        "Although the processor have limited processing power, the system can still operate reliably."
+      ],
+      "answer": "Although the processor has limited processing power, the system can still operate reliably.",
+      "explanation": "has；can 後原形 operate。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q10",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n雖然記憶體有限，但程式仍正常運作。",
+      "options": [
+        "Although memory is limited, the program still operates normally.",
+        "Although memory is limited, the program still operate normally.",
+        "Although memory limited, the program still operates normally.",
+        "Although memory is limited, but the program still operates normally."
+      ],
+      "answer": "Although memory is limited, the program still operates normally.",
+      "explanation": "無助動詞，單數 program 用 operates。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q11",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n我熟悉這個工具，因此我使用它分析資料。",
+      "options": [
+        "I am familiar with the tool, so I use it to analyze data.",
+        "I familiar with the tool, so I use it to analyze data.",
+        "I am familiar with the tool, I use it to analyze data.",
+        "I am familiar with the tool, so I uses it to analyze data."
+      ],
+      "answer": "I am familiar with the tool, so I use it to analyze data.",
+      "explanation": "am 不可省略；I use。",
+      "stage": "review"
+    },
+    {
+      "id": "eng-1-5-q12",
+      "lesson_id": "ENG-W01D01",
+      "section": "1.5",
+      "unit_id": "eng-1-5",
+      "topic": "獨立子句與綜合造句",
+      "type": "single_choice",
+      "question": "選出最符合中文語意且文法正確的英文：\n這些結果不準確，因此我們重新檢查資料。",
+      "options": [
+        "The results are inaccurate, so we recheck the data.",
+        "The results are inaccuracy, so we recheck the data.",
+        "The results is inaccurate, so we recheck the data.",
+        "The results are inaccurate, we recheck the data."
+      ],
+      "answer": "The results are inaccurate, so we recheck the data.",
+      "explanation": "形容詞 inaccurate；複數 are；so。",
+      "stage": "review"
+    }
+  ]
+}

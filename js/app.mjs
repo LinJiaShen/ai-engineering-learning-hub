@@ -4,7 +4,7 @@ import {loadState, openDatabase, saveState, validateBackup} from './storage.mjs'
 import {unitQuestions, pathQuestions, alternative, passed, unlocked, mastery, recordPass} from './path-engine.mjs';
 
 let curriculum;
-const subjects = {cpp: {label: 'C++', bank: 'w01d01p1.json'}, python: {label: 'Python', bank: 'bank.json'}, ai: {label: 'AI', bank: 'bank.json'}};
+const subjects = {cpp: {label: 'C++', bank: 'w01d01p1.json'}, python: {label: 'Python', bank: 'bank.json'}, ai: {label: 'AI', bank: 'bank.json'}, english: {label: 'Technical English', bank: 'bank.json'}};
 const catalogs = {};
 let subject = 'cpp';
 let allQuestions = [];

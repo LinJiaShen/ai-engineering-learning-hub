@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "eng-1",
+      "title": "W01D01 基本英文句型"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "eng-1-1",
+      "section": "1.1",
+      "title": "主詞與動作動詞",
+      "lesson": "英文陳述句需要主詞與完整謂語。動作動詞不需要額外的 Be Verb。",
+      "code": "I analyze sensor data.\nThe camera captures images.",
+      "chapter": "eng-1",
+      "lesson_id": "ENG-W01D01"
+    },
+    {
+      "id": "eng-1-2",
+      "section": "1.2",
+      "title": "Be Verb 與形容詞",
+      "lesson": "主詞 + am/is/are + 形容詞。familiar with、responsible for、interested in 為常見搭配。",
+      "code": "I am responsible for firmware development.\nThe measurements are accurate.",
+      "chapter": "eng-1",
+      "lesson_id": "ENG-W01D01"
+    },
+    {
+      "id": "eng-1-3",
+      "section": "1.3",
+      "title": "主詞與動詞一致性",
+      "lesson": "現在簡單式第三人稱單數一般動詞加 s/es；複數主詞用原形。情態助動詞後用原形。",
+      "code": "The system operates reliably.\nThe systems operate reliably.\nThe system can operate reliably.",
+      "chapter": "eng-1",
+      "lesson_id": "ENG-W01D01"
+    },
+    {
+      "id": "eng-1-4",
+      "section": "1.4",
+      "title": "完整句子與從屬子句",
+      "lesson": "When、Because、Although 引導的從屬子句須搭配主要子句。Although 不再搭配 but。",
+      "code": "When the connection is unstable, the system stores data locally.",
+      "chapter": "eng-1",
+      "lesson_id": "ENG-W01D01"
+    },
+    {
+      "id": "eng-1-5",
+      "section": "1.5",
+      "title": "獨立子句與綜合造句",
+      "lesson": "兩個獨立子句可用句號或逗號加對等連接詞連接，不可只用逗號。檢查時態、拼字及詞性。",
+      "code": "The algorithm was unstable, so I modified its parameters.",
+      "chapter": "eng-1",
+      "lesson_id": "ENG-W01D01"
+    }
+  ]
+}
