@@ -4,6 +4,10 @@
     {
       "id": "python-1",
       "title": "基礎資料處理與迭代器"
+    },
+    {
+      "id": "python-2",
+      "title": "W01D02 List、Dictionary 與 Function"
     }
   ],
   "lessons": [
@@ -42,6 +46,51 @@
       "code": "for sample in filtered:\n    total += sample",
       "chapter": "python-1",
       "lesson_id": "W01D01P2"
+    },
+    {
+      "id": "python-2-1",
+      "section": "2.1",
+      "title": "延遲驗收與資料管線",
+      "lesson": "Generator 由下游按需拉取；Iterator 消耗不會刪除原始 List；all/any 可短路。型別檢查應先於數值運算。",
+      "code": "all(isinstance(x, (int, float)) and abs(x) <= 10 for x in data)",
+      "chapter": "python-2",
+      "lesson_id": "PYTHON-W01D02"
+    },
+    {
+      "id": "python-2-2",
+      "section": "2.2",
+      "title": "List、物件參考與拷貝",
+      "lesson": "賦值只綁定名稱；淺拷貝複製外層容器。deepcopy 對內建巢狀 List 保留原始共享關係，使用 memo 避免重複複製。List 乘法重複參考。",
+      "code": "import copy\na = [[0, 0]] * 3\nb = a.copy()\nc = copy.deepcopy(a)\nrows = [[0, 0] for _ in range(3)]",
+      "chapter": "python-2",
+      "lesson_id": "PYTHON-W01D02"
+    },
+    {
+      "id": "python-2-3",
+      "section": "2.3",
+      "title": "Dictionary 與資料分組",
+      "lesson": "get 不插入缺少的鍵；setdefault 缺鍵時插入傳入的物件。每個群組需要獨立 List 時，避免重用同一可變預設值。",
+      "code": "groups = {}\nfor sensor, value in samples:\n    groups.setdefault(sensor, []).append(value)",
+      "chapter": "python-2",
+      "lesson_id": "PYTHON-W01D02"
+    },
+    {
+      "id": "python-2-4",
+      "section": "2.4",
+      "title": "Function、參數與作用域",
+      "lesson": "函式參數名稱綁定傳入物件；修改可變物件可能影響呼叫端，重新綁定不會。預設參數在函式定義時求值，避免可變預設參數。",
+      "code": "def collect(value, values=None):\n    if values is None:\n        values = []\n    values.append(value)\n    return values",
+      "chapter": "python-2",
+      "lesson_id": "PYTHON-W01D02"
+    },
+    {
+      "id": "python-2-5",
+      "section": "2.5",
+      "title": "工程整合：資料清理與統計",
+      "lesson": "先驗證欄位、型別與空資料契約，再分組或統計；避免修改來源巢狀資料；串流統計採單次走訪。ML 前處理只以訓練資料 fit。",
+      "code": "def mean(values):\n    total = 0\n    count = 0\n    for value in values:\n        total += value\n        count += 1\n    return total / count if count else None",
+      "chapter": "python-2",
+      "lesson_id": "PYTHON-W01D02"
     }
   ]
 }

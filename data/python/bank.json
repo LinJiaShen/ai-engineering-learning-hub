@@ -576,6 +576,798 @@
       "answer": "O(1)",
       "explanation": "固定狀態的串流可使用常數額外空間。",
       "stage": "review"
+    },
+    {
+      "id": "python-2-1-q1",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.1",
+      "unit_id": "python-2-1",
+      "topic": "延遲驗收與資料管線",
+      "type": "single_choice",
+      "question": "next(transform(filter_data(raw))) 若上游依序印 F 且略過負數、下游印 T 並乘十，raw=[-1,2,-3,4]，輸出？",
+      "options": [
+        "F -1；F 2；T 2；20",
+        "F 2；T 2；20",
+        "全部資料先處理",
+        "F -1；T -1；-10"
+      ],
+      "answer": "F -1；F 2；T 2；20",
+      "explanation": "下游只拉取第一個有效結果。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-1-q2",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.1",
+      "unit_id": "python-2-1",
+      "topic": "延遲驗收與資料管線",
+      "type": "single_choice",
+      "question": "data=[10,20,30,40]；it=iter(data)；next(it) 後連續兩次 list(it) 再 list(data)？",
+      "options": [
+        "[20,30,40]；[]；[10,20,30,40]",
+        "兩次均為完整 List",
+        "兩次均為剩餘 List",
+        "原始 data 為空"
+      ],
+      "answer": "[20,30,40]；[]；[10,20,30,40]",
+      "explanation": "Iterator 耗盡不會刪除來源。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-1-q3",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.1",
+      "unit_id": "python-2-1",
+      "topic": "延遲驗收與資料管線",
+      "type": "single_choice",
+      "question": "all(is_valid(x) for x in [0.5,-2.0,15.0,'error',3.0])，合法條件為數字且 abs(x)<=10，會檢查哪些值？",
+      "options": [
+        "0.5、-2.0、15.0",
+        "全部",
+        "僅 0.5",
+        "包含 error 後拋例外"
+      ],
+      "answer": "0.5、-2.0、15.0",
+      "explanation": "第一個 False 停止。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-1-q4",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.1",
+      "unit_id": "python-2-1",
+      "topic": "延遲驗收與資料管線",
+      "type": "single_choice",
+      "question": "iter(it) 若 it 是 List Iterator，結果？",
+      "options": [
+        "it 本身",
+        "新 Iterator",
+        "List",
+        "None"
+      ],
+      "answer": "it 本身",
+      "explanation": "Iterator 的 iter 回傳自身。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-1-q5",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.1",
+      "unit_id": "python-2-1",
+      "topic": "延遲驗收與資料管線",
+      "type": "single_choice",
+      "question": "all([]) 與 any([])？",
+      "options": [
+        "True、False",
+        "False、False",
+        "True、True",
+        "False、True"
+      ],
+      "answer": "True、False",
+      "explanation": "空集合沒有反例也沒有真值。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-1-q6",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.1",
+      "unit_id": "python-2-1",
+      "topic": "延遲驗收與資料管線",
+      "type": "single_choice",
+      "question": "g=(x*2 for x in [1,2,3])；next(g) 兩次結果？",
+      "options": [
+        "2、4",
+        "2、2",
+        "4、6",
+        "全部 List"
+      ],
+      "answer": "2、4",
+      "explanation": "每次 next 推進。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-1-q7",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.1",
+      "unit_id": "python-2-1",
+      "topic": "延遲驗收與資料管線",
+      "type": "single_choice",
+      "question": "要避免 abs('error') 拋例外，哪種順序？",
+      "options": [
+        "isinstance(x,(int,float)) and abs(x)<=10",
+        "abs(x)<=10 and isinstance(x,int)",
+        "abs(x) 一律先算",
+        "直接 int(x)"
+      ],
+      "answer": "isinstance(x,(int,float)) and abs(x)<=10",
+      "explanation": "and 先判斷左側。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-1-q8",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.1",
+      "unit_id": "python-2-1",
+      "topic": "延遲驗收與資料管線",
+      "type": "single_choice",
+      "question": "對單次 iterator 同時計算 count 與 sum，較適合？",
+      "options": [
+        "同一個迴圈累加",
+        "先 sum 再 len(list(it))",
+        "每次重建原始資料",
+        "假定 iterator 自動重設"
+      ],
+      "answer": "同一個迴圈累加",
+      "explanation": "單次走訪避免耗盡。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q1",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "a=[10,20,30]；b=a；b.append(40)；b=[100,200]；b.append(300)。a、b、a is b？",
+      "options": [
+        "[10,20,30,40]；[100,200,300]；False",
+        "[10,20,30]；[100,200,300]；False",
+        "兩者均為 [100,200,300]；True",
+        "[10,20,30,40]；[100,200,300]；True"
+      ],
+      "answer": "[10,20,30,40]；[100,200,300]；False",
+      "explanation": "先修改共享 List，再重新綁定 b。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q2",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "a=[[1,2],[3,4]]；b=a.copy()；b[0].append(99)；b.append([5,6])。a is b 與 a[0] is b[0]？",
+      "options": [
+        "False、True",
+        "False、False",
+        "True、True",
+        "True、False"
+      ],
+      "answer": "False、True",
+      "explanation": "外層獨立，內層共享。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q3",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "import copy；a=[[0,0]]*3；b=a.copy()；c=copy.deepcopy(a)；b[0][0]=7；c[1][1]=9。結果？",
+      "options": [
+        "a、b 各三列 [7,0]；c 三列 [0,9]",
+        "a 不變；b 僅第一列變；c 僅第二列變",
+        "a、b 三列 [7,0]；c 僅第二列變",
+        "全部三列 [7,9]"
+      ],
+      "answer": "a、b 各三列 [7,0]；c 三列 [0,9]",
+      "explanation": "deepcopy 保留同一來源內部的共享結構，但隔離原始可變 List。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q4",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "a=[[1,2]]*2；b=copy.deepcopy(a)；b[0].append(3)。b[0] is b[1]？",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "TypeError"
+      ],
+      "answer": "True",
+      "explanation": "兩個位置指向同一個複製後的 List。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q5",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "a=[[1],[2]]；b=a.copy()；b[0]=[99]。a？",
+      "options": [
+        "[[1],[2]]",
+        "[[99],[2]]",
+        "[[99]]",
+        "[]"
+      ],
+      "answer": "[[1],[2]]",
+      "explanation": "替換 b 外層的參考，不修改原內層物件。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q6",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "要建立三個獨立的可變 List 列，應使用？",
+      "options": [
+        "[[0,0] for _ in range(3)]",
+        "[[0,0]]*3",
+        "row=[0,0]; [row]*3",
+        "[[]]*3"
+      ],
+      "answer": "[[0,0] for _ in range(3)]",
+      "explanation": "每次 comprehension 建立新 List。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q7",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "a=[[1]]*2；b=[copy.deepcopy(row) for row in a]。b[0] is b[1]？",
+      "options": [
+        "False",
+        "True",
+        "None",
+        "TypeError"
+      ],
+      "answer": "False",
+      "explanation": "各次 deepcopy 使用獨立 memo。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q8",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "a=[1,2]；b=a[:]；b.append(3)。a？",
+      "options": [
+        "[1,2]",
+        "[1,2,3]",
+        "[3]",
+        "None"
+      ],
+      "answer": "[1,2]",
+      "explanation": "切片建立新外層 List。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q9",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "is 與 == 的差異？",
+      "options": [
+        "is 判斷物件身分；== 判斷相等",
+        "兩者完全相同",
+        "is 比較內容",
+        "== 比較位址"
+      ],
+      "answer": "is 判斷物件身分；== 判斷相等",
+      "explanation": "物件身分與值相等不同。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q10",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "a=[[1],[2]]；b=copy.deepcopy(a)；b[0].append(8)。a？",
+      "options": [
+        "[[1],[2]]",
+        "[[1,8],[2]]",
+        "[[1,8],[2,8]]",
+        "[]"
+      ],
+      "answer": "[[1],[2]]",
+      "explanation": "本例內層 List 已獨立複製。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q11",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "a=[[]]*3；a[0].append(5)。a？",
+      "options": [
+        "[[5],[5],[5]]",
+        "[[5],[],[]]",
+        "[5,5,5]",
+        "[[],[],[]]"
+      ],
+      "answer": "[[5],[5],[5]]",
+      "explanation": "三個元素共享同一個空 List。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-2-q12",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "List、物件參考與拷貝",
+      "type": "single_choice",
+      "question": "deepcopy 的 memo 主要功能？",
+      "options": [
+        "記錄已複製物件，保留共享並處理循環",
+        "強制每條參考獨立",
+        "只複製第一層",
+        "清空來源"
+      ],
+      "answer": "記錄已複製物件，保留共享並處理循環",
+      "explanation": "相同來源物件可重用複製結果。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-3-q1",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "Dictionary 與資料分組",
+      "type": "single_choice",
+      "question": "data=['imu','gps','imu','camera','imu','gps']；counts[s]=counts.get(s,0)+1。get('imu')、get('lidar',0)、'lidar' in counts、len(counts)？",
+      "options": [
+        "3；0；False；3",
+        "3；0；True；4",
+        "3；None；False；3",
+        "3；0；False；6"
+      ],
+      "answer": "3；0；False；3",
+      "explanation": "get 不插入鍵，len 計算鍵數。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-3-q2",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "Dictionary 與資料分組",
+      "type": "single_choice",
+      "question": "groups={}；default=[]；groups.setdefault('imu',default).append(10)；groups.setdefault('gps',default).append(20)；groups.setdefault('imu',[]).append(30)。兩組內容及 is？",
+      "options": [
+        "[10,20,30]；[10,20,30]；True",
+        "[10,30]；[20]；False",
+        "[30]；[10,20]；False",
+        "[10,30]；[10,20]；True"
+      ],
+      "answer": "[10,20,30]；[10,20,30]；True",
+      "explanation": "兩個鍵共享 default；既有鍵不被新預設值覆蓋。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-3-q3",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "Dictionary 與資料分組",
+      "type": "single_choice",
+      "question": "d={'x':None}；d.get('x',5)？",
+      "options": [
+        "None",
+        "5",
+        "KeyError",
+        "0"
+      ],
+      "answer": "None",
+      "explanation": "鍵存在時回傳既有值。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-3-q4",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "Dictionary 與資料分組",
+      "type": "single_choice",
+      "question": "d={}；d.setdefault('x',[]).append(1)；d.setdefault('y',[]).append(2)。d？",
+      "options": [
+        "{'x':[1],'y':[2]}",
+        "{'x':[1,2],'y':[1,2]}",
+        "{}",
+        "{'x':1,'y':2}"
+      ],
+      "answer": "{'x':[1],'y':[2]}",
+      "explanation": "每次 [] 建立獨立物件。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-3-q5",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "Dictionary 與資料分組",
+      "type": "single_choice",
+      "question": "d={'x':3}；d.setdefault('x',9)？",
+      "options": [
+        "3",
+        "9",
+        "None",
+        "KeyError"
+      ],
+      "answer": "3",
+      "explanation": "既有鍵不覆蓋。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-3-q6",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "Dictionary 與資料分組",
+      "type": "single_choice",
+      "question": "dict.fromkeys(['a','b'],[]) 的兩個 Value 是否共享？",
+      "options": [
+        "是",
+        "否",
+        "只有 a 有值",
+        "TypeError"
+      ],
+      "answer": "是",
+      "explanation": "fromkeys 使用同一個指定物件。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-3-q7",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "Dictionary 與資料分組",
+      "type": "single_choice",
+      "question": "建立各鍵獨立空 List 的方式？",
+      "options": [
+        "{key: [] for key in keys}",
+        "dict.fromkeys(keys, [])",
+        "default=[]；每個鍵都使用 default",
+        "所有鍵指向同一 List"
+      ],
+      "answer": "{key: [] for key in keys}",
+      "explanation": "每次迭代建立新 List。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-3-q8",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "Dictionary 與資料分組",
+      "type": "single_choice",
+      "question": "計算 counts 所有計數的總和？",
+      "options": [
+        "sum(counts.values())",
+        "len(counts)",
+        "sum(counts.keys())",
+        "counts.get(0)"
+      ],
+      "answer": "sum(counts.values())",
+      "explanation": "values 取得計數值。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-4-q1",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "Function、參數與作用域",
+      "type": "single_choice",
+      "question": "def f(x): x.append(3)；a=[1,2]；f(a)。a？",
+      "options": [
+        "[1,2,3]",
+        "[1,2]",
+        "[3]",
+        "None"
+      ],
+      "answer": "[1,2,3]",
+      "explanation": "修改傳入的 List。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-4-q2",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "Function、參數與作用域",
+      "type": "single_choice",
+      "question": "def f(x): x=[9]；a=[1,2]；f(a)。a？",
+      "options": [
+        "[1,2]",
+        "[9]",
+        "[]",
+        "None"
+      ],
+      "answer": "[1,2]",
+      "explanation": "區域名稱重新綁定不影響呼叫端。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-4-q3",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "Function、參數與作用域",
+      "type": "single_choice",
+      "question": "def f(x, items=[]): items.append(x); return items；依序 print(f(1))、print(f(2))？",
+      "options": [
+        "[1]；[1,2]",
+        "[1]；[2]",
+        "[1,2]；[1,2]",
+        "TypeError"
+      ],
+      "answer": "[1]；[1,2]",
+      "explanation": "預設 List 在定義時建立，跨呼叫共享。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-4-q4",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "Function、參數與作用域",
+      "type": "single_choice",
+      "question": "避免可變預設參數的慣用方式？",
+      "options": [
+        "預設 None，函式內建立 List",
+        "預設 []",
+        "預設 {}",
+        "每次修改全域 List"
+      ],
+      "answer": "預設 None，函式內建立 List",
+      "explanation": "None sentinel 避免共享。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-4-q5",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "Function、參數與作用域",
+      "type": "single_choice",
+      "question": "函式沒有 return 敘述，回傳？",
+      "options": [
+        "None",
+        "0",
+        "False",
+        "空 List"
+      ],
+      "answer": "None",
+      "explanation": "隱含回傳 None。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-4-q6",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "Function、參數與作用域",
+      "type": "single_choice",
+      "question": "x=10；def f(): x=20; return x；f() 後全域 x？",
+      "options": [
+        "10",
+        "20",
+        "None",
+        "NameError"
+      ],
+      "answer": "10",
+      "explanation": "區域名稱不改變全域綁定。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-4-q7",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "Function、參數與作用域",
+      "type": "single_choice",
+      "question": "def f(x): x += [3]；a=[1,2]；f(a)。a？",
+      "options": [
+        "[1,2,3]",
+        "[1,2]",
+        "[3]",
+        "TypeError"
+      ],
+      "answer": "[1,2,3]",
+      "explanation": "內建 List 的 += 原地擴充。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-4-q8",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "Function、參數與作用域",
+      "type": "single_choice",
+      "question": "def f(x): x = x + [3]；a=[1,2]；f(a)。a？",
+      "options": [
+        "[1,2]",
+        "[1,2,3]",
+        "[3]",
+        "None"
+      ],
+      "answer": "[1,2]",
+      "explanation": "+ 建立新 List，再綁定區域名稱。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-5-q1",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程整合：資料清理與統計",
+      "type": "single_choice",
+      "question": "要複製巢狀感測器資料並修改內層 List，不影響來源，通常選？",
+      "options": [
+        "copy.deepcopy(data)",
+        "data.copy()",
+        "data[:]",
+        "new=data"
+      ],
+      "answer": "copy.deepcopy(data)",
+      "explanation": "內建巢狀可變物件需深拷貝；原有共享關係仍保留。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-5-q2",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程整合：資料清理與統計",
+      "type": "single_choice",
+      "question": "資料 [1,'bad',3]，只接受 int 並取平均，結果？",
+      "options": [
+        "2.0",
+        "4.0",
+        "1.333",
+        "TypeError"
+      ],
+      "answer": "2.0",
+      "explanation": "合法數值 1、3，總和4除以2。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-5-q3",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程整合：資料清理與統計",
+      "type": "single_choice",
+      "question": "空資料平均的本課契約是 None，應何時判斷？",
+      "options": [
+        "除法前檢查 count",
+        "除法後",
+        "將分母固定為1",
+        "忽略空資料"
+      ],
+      "answer": "除法前檢查 count",
+      "explanation": "避免除零且遵守契約。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-5-q4",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程整合：資料清理與統計",
+      "type": "single_choice",
+      "question": "輸入可能是單次 Generator，要同時計算 count、sum、max，適合？",
+      "options": [
+        "一次迴圈更新三項",
+        "分別呼叫三次走訪",
+        "先耗盡再計算",
+        "假定可重設"
+      ],
+      "answer": "一次迴圈更新三項",
+      "explanation": "一次走訪維持固定狀態。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-5-q5",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程整合：資料清理與統計",
+      "type": "single_choice",
+      "question": "分組感測器資料並避免各組共享 List，適合？",
+      "options": [
+        "groups.setdefault(sensor, []).append(value)",
+        "共用 default=[] 後 setdefault",
+        "dict.fromkeys(keys,[])",
+        "所有值綁定同一 List"
+      ],
+      "answer": "groups.setdefault(sensor, []).append(value)",
+      "explanation": "每個新鍵取得新的 List。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-5-q6",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程整合：資料清理與統計",
+      "type": "single_choice",
+      "question": "ML 標準化器的 fit 應使用哪些資料？",
+      "options": [
+        "僅訓練集",
+        "全部資料",
+        "僅測試集",
+        "僅驗證集"
+      ],
+      "answer": "僅訓練集",
+      "explanation": "避免資料洩漏。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-5-q7",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程整合：資料清理與統計",
+      "type": "single_choice",
+      "question": "為保留原始統計精度，四位小數應何時處理？",
+      "options": [
+        "輸出格式化時",
+        "每次累加時",
+        "輸入時全部 round",
+        "轉字串再計算"
+      ],
+      "answer": "輸出格式化時",
+      "explanation": "分離數值運算與呈現。",
+      "stage": "review"
+    },
+    {
+      "id": "python-2-5-q8",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程整合：資料清理與統計",
+      "type": "single_choice",
+      "question": "若輸入 List 包含同一個 row 三次，而輸出要求三列獨立，適合？",
+      "options": [
+        "[copy.deepcopy(row) for row in data]",
+        "copy.deepcopy(data)",
+        "data.copy()",
+        "data"
+      ],
+      "answer": "[copy.deepcopy(row) for row in data]",
+      "explanation": "各列獨立複製，避免保留跨列共享。",
+      "stage": "review"
     }
   ]
 }
