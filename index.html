@@ -16,12 +16,13 @@
       <h1>AI Learning Hub</h1><p>每天幾分鐘，透過短題強化記憶。</p></header>
     <p id="status" role="status">載入題庫中…</p>
     <section id="home" hidden>
+      <article><label for="subject">練習主題</label><select id="subject"><option value="cpp">C++</option><option value="python">Python</option><option value="ai">AI（課前預習）</option></select></article>
       <div class="stats">
         <div><small>題庫</small><strong id="total">0</strong></div>
         <div><small>正確率</small><strong id="accuracy">—</strong></div>
         <div><small>待補強</small><strong id="wrong">0</strong></div>
       </div>
-      <article><span class="eyebrow">LEARNING PATH</span><h2>C++ 學習闖關</h2><p>每關 5 題，章末 10 題，80% 通關。優先新題，保留部分錯題。</p><div id="path"></div></article>
+      <article><span class="eyebrow">LEARNING PATH</span><h2 id="pathTitle">C++ 學習闖關</h2><p>每關 5 題，章末 10 題，80% 通關。優先新題，保留部分錯題。</p><div id="path"></div></article>
       <article><span class="eyebrow">DAILY SESSION</span><h2>今日複習</h2>
         <p>優先到期題目，穿插新題與已學知識。</p>
         <button id="daily" class="primary">開始 10 題</button>
@@ -68,7 +69,7 @@
       </article>
     </section>
     <section id="result" hidden><article><h2>本次練習完成</h2><p id="score" class="score"></p><p id="resultNote"></p><p id="resultSyncStatus" role="status" aria-live="polite"></p><button id="back" class="primary">返回首頁</button><button id="retry">練習本次錯題</button></article></section>
-    <footer>v0.4.2 · 無 AI API · 本機儲存 · C++17</footer>
+    <footer>v0.5.0 · 無 AI API · 本機儲存 · C++ / Python / AI</footer>
   </main>
   <script type="module" src="./js/app.mjs"></script>
 </body>

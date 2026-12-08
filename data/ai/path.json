@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "ai-1",
+      "title": "機器學習基礎預習"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ai-1-1",
+      "section": "1.1",
+      "title": "ML 基本問題",
+      "lesson": "監督學習使用標註目標；分類預測類別，迴歸預測連續數值。非監督學習探索無標註資料結構。",
+      "code": "features → model → prediction",
+      "chapter": "ai-1",
+      "lesson_id": "W01D01P3"
+    },
+    {
+      "id": "ai-1-2",
+      "section": "1.2",
+      "title": "資料切分與泛化",
+      "lesson": "訓練集估計模型參數，驗證集調整模型與超參數，測試集評估最終泛化；避免資料洩漏。",
+      "code": "train → validation → final test",
+      "chapter": "ai-1",
+      "lesson_id": "W01D01P3"
+    },
+    {
+      "id": "ai-1-3",
+      "section": "1.3",
+      "title": "模型評估與訓練",
+      "lesson": "分類需考慮類別失衡與錯誤成本；loss 是訓練目標，metric 衡量表現；梯度下降更新參數。",
+      "code": "weights = weights - learning_rate * gradient",
+      "chapter": "ai-1",
+      "lesson_id": "W01D01P3"
+    }
+  ]
+}

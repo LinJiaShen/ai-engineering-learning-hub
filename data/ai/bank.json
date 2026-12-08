@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "id": "ai-1-1-q1",
+      "lesson_id": "W01D01P3",
+      "section": "1.1",
+      "unit_id": "ai-1-1",
+      "topic": "ML 基本問題",
+      "type": "single_choice",
+      "question": "用已標註正常/異常的 IMU 資料預測異常類別，屬於？",
+      "options": [
+        "監督式分類",
+        "監督式迴歸",
+        "非監督分群",
+        "強化學習"
+      ],
+      "answer": "監督式分類",
+      "explanation": "標註為離散類別。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-1-q2",
+      "lesson_id": "W01D01P3",
+      "section": "1.1",
+      "unit_id": "ai-1-1",
+      "topic": "ML 基本問題",
+      "type": "single_choice",
+      "question": "用歷史感測器資料預測連續速度，屬於？",
+      "options": [
+        "迴歸",
+        "分類",
+        "分群",
+        "排序必然"
+      ],
+      "answer": "迴歸",
+      "explanation": "目標是連續數值。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-1-q3",
+      "lesson_id": "W01D01P3",
+      "section": "1.1",
+      "unit_id": "ai-1-1",
+      "topic": "ML 基本問題",
+      "type": "single_choice",
+      "question": "無標註資料，依相似性分組，典型方法是？",
+      "options": [
+        "分群",
+        "分類",
+        "迴歸",
+        "監督式微調"
+      ],
+      "answer": "分群",
+      "explanation": "分群尋找資料結構。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-1-q4",
+      "lesson_id": "W01D01P3",
+      "section": "1.1",
+      "unit_id": "ai-1-1",
+      "topic": "ML 基本問題",
+      "type": "single_choice",
+      "question": "Feature 指的是？",
+      "options": [
+        "模型輸入的特徵",
+        "永遠是答案",
+        "模型評分",
+        "測試集本身"
+      ],
+      "answer": "模型輸入的特徵",
+      "explanation": "特徵是供模型使用的輸入資訊。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-1-q5",
+      "lesson_id": "W01D01P3",
+      "section": "1.1",
+      "unit_id": "ai-1-1",
+      "topic": "ML 基本問題",
+      "type": "single_choice",
+      "question": "Label 在監督學習通常是？",
+      "options": [
+        "訓練目標",
+        "學習率",
+        "模型參數",
+        "特徵數量"
+      ],
+      "answer": "訓練目標",
+      "explanation": "標註表示期望預測目標。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-1-q6",
+      "lesson_id": "W01D01P3",
+      "section": "1.1",
+      "unit_id": "ai-1-1",
+      "topic": "ML 基本問題",
+      "type": "single_choice",
+      "question": "強化學習的典型回饋為？",
+      "options": [
+        "獎勵訊號",
+        "每筆必有正確類別",
+        "所有資料必無互動",
+        "固定測試答案"
+      ],
+      "answer": "獎勵訊號",
+      "explanation": "代理人依互動獎勵學習。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-1-q7",
+      "lesson_id": "W01D01P3",
+      "section": "1.1",
+      "unit_id": "ai-1-1",
+      "topic": "ML 基本問題",
+      "type": "single_choice",
+      "question": "規則 ax > 10 判為異常，未從資料學習參數，是否必然是 ML？",
+      "options": [
+        "否",
+        "是",
+        "只有 Python 才是",
+        "只有 C++ 才是"
+      ],
+      "answer": "否",
+      "explanation": "手寫規則不等於從資料學習。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-1-q8",
+      "lesson_id": "W01D01P3",
+      "section": "1.1",
+      "unit_id": "ai-1-1",
+      "topic": "ML 基本問題",
+      "type": "single_choice",
+      "question": "預測一張照片為貓或狗，目標型態？",
+      "options": [
+        "離散類別",
+        "連續實數",
+        "無標註分群必然",
+        "獎勵序列"
+      ],
+      "answer": "離散類別",
+      "explanation": "這是二元分類。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-2-q1",
+      "lesson_id": "W01D01P3",
+      "section": "1.2",
+      "unit_id": "ai-1-2",
+      "topic": "資料切分與泛化",
+      "type": "single_choice",
+      "question": "訓練集主要用途？",
+      "options": [
+        "估計模型參數",
+        "最終獨立評估",
+        "只用來展示",
+        "禁止模型讀取"
+      ],
+      "answer": "估計模型參數",
+      "explanation": "訓練資料用於擬合。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-2-q2",
+      "lesson_id": "W01D01P3",
+      "section": "1.2",
+      "unit_id": "ai-1-2",
+      "topic": "資料切分與泛化",
+      "type": "single_choice",
+      "question": "驗證集主要用途？",
+      "options": [
+        "模型選擇與超參數調整",
+        "每次重複當最終測試",
+        "訓練所有權重必然",
+        "只儲存答案"
+      ],
+      "answer": "模型選擇與超參數調整",
+      "explanation": "驗證集支援開發決策。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-2-q3",
+      "lesson_id": "W01D01P3",
+      "section": "1.2",
+      "unit_id": "ai-1-2",
+      "topic": "資料切分與泛化",
+      "type": "single_choice",
+      "question": "測試集應主要用於？",
+      "options": [
+        "最終獨立評估",
+        "反覆調整直到分數高",
+        "訓練模型",
+        "生成訓練標註"
+      ],
+      "answer": "最終獨立評估",
+      "explanation": "反覆調整會破壞測試獨立性。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-2-q4",
+      "lesson_id": "W01D01P3",
+      "section": "1.2",
+      "unit_id": "ai-1-2",
+      "topic": "資料切分與泛化",
+      "type": "single_choice",
+      "question": "訓練表現極佳，未見資料表現很差，常見問題？",
+      "options": [
+        "過度擬合",
+        "一定欠擬合",
+        "必定資料完美",
+        "無法有任何問題"
+      ],
+      "answer": "過度擬合",
+      "explanation": "泛化能力不足是過度擬合警訊。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-2-q5",
+      "lesson_id": "W01D01P3",
+      "section": "1.2",
+      "unit_id": "ai-1-2",
+      "topic": "資料切分與泛化",
+      "type": "single_choice",
+      "question": "訓練與驗證表現皆很差，可能原因？",
+      "options": [
+        "欠擬合",
+        "必然過度擬合",
+        "測試集必然洩漏",
+        "模型必然已最佳"
+      ],
+      "answer": "欠擬合",
+      "explanation": "模型可能無法掌握有效結構。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-2-q6",
+      "lesson_id": "W01D01P3",
+      "section": "1.2",
+      "unit_id": "ai-1-2",
+      "topic": "資料切分與泛化",
+      "type": "single_choice",
+      "question": "以全部資料先估計標準化平均及標準差，再切分，風險是？",
+      "options": [
+        "資料洩漏",
+        "必然提升泛化",
+        "沒有風險",
+        "會刪除所有資料"
+      ],
+      "answer": "資料洩漏",
+      "explanation": "測試資訊進入訓練前處理。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-2-q7",
+      "lesson_id": "W01D01P3",
+      "section": "1.2",
+      "unit_id": "ai-1-2",
+      "topic": "資料切分與泛化",
+      "type": "single_choice",
+      "question": "時間序列資料評估未來預測能力，較合理的切分？",
+      "options": [
+        "依時間先後切分",
+        "任意打散相鄰片段必然最佳",
+        "測試資料用來訓練",
+        "只挑容易資料"
+      ],
+      "answer": "依時間先後切分",
+      "explanation": "時間切分可避免未來資訊洩漏。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-2-q8",
+      "lesson_id": "W01D01P3",
+      "section": "1.2",
+      "unit_id": "ai-1-2",
+      "topic": "資料切分與泛化",
+      "type": "single_choice",
+      "question": "模型泛化指的是？",
+      "options": [
+        "在未見資料上維持表現",
+        "背熟訓練資料",
+        "訓練時間最短",
+        "參數最多"
+      ],
+      "answer": "在未見資料上維持表現",
+      "explanation": "泛化關注未見資料。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-3-q1",
+      "lesson_id": "W01D01P3",
+      "section": "1.3",
+      "unit_id": "ai-1-3",
+      "topic": "模型評估與訓練",
+      "type": "single_choice",
+      "question": "100 筆中 95 筆正常，全部預測正常，accuracy？",
+      "options": [
+        "95%",
+        "5%",
+        "50%",
+        "0%"
+      ],
+      "answer": "95%",
+      "explanation": "95 筆預測正確。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-3-q2",
+      "lesson_id": "W01D01P3",
+      "section": "1.3",
+      "unit_id": "ai-1-3",
+      "topic": "模型評估與訓練",
+      "type": "single_choice",
+      "question": "若非常在意漏掉異常，應關注異常類別哪個指標？",
+      "options": [
+        "Recall",
+        "模型大小",
+        "訓練筆數",
+        "推論框架名稱"
+      ],
+      "answer": "Recall",
+      "explanation": "Recall 衡量真陽性被找出的比例。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-3-q3",
+      "lesson_id": "W01D01P3",
+      "section": "1.3",
+      "unit_id": "ai-1-3",
+      "topic": "模型評估與訓練",
+      "type": "single_choice",
+      "question": "Precision 的分母是？",
+      "options": [
+        "預測為陽性的數量",
+        "實際陽性數量",
+        "全部樣本數",
+        "實際陰性數量"
+      ],
+      "answer": "預測為陽性的數量",
+      "explanation": "Precision = TP/(TP+FP)。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-3-q4",
+      "lesson_id": "W01D01P3",
+      "section": "1.3",
+      "unit_id": "ai-1-3",
+      "topic": "模型評估與訓練",
+      "type": "single_choice",
+      "question": "Recall 的分母是？",
+      "options": [
+        "實際陽性的數量",
+        "預測為陽性的數量",
+        "全部樣本數",
+        "實際陰性數量"
+      ],
+      "answer": "實際陽性的數量",
+      "explanation": "Recall = TP/(TP+FN)。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-3-q5",
+      "lesson_id": "W01D01P3",
+      "section": "1.3",
+      "unit_id": "ai-1-3",
+      "topic": "模型評估與訓練",
+      "type": "single_choice",
+      "question": "迴歸模型的 MAE 衡量？",
+      "options": [
+        "平均絕對預測誤差",
+        "分類正確比例",
+        "參數數量",
+        "梯度平方必然"
+      ],
+      "answer": "平均絕對預測誤差",
+      "explanation": "MAE 對絕對誤差取平均。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-3-q6",
+      "lesson_id": "W01D01P3",
+      "section": "1.3",
+      "unit_id": "ai-1-3",
+      "topic": "模型評估與訓練",
+      "type": "single_choice",
+      "question": "梯度下降中 learning rate 控制？",
+      "options": [
+        "更新步長",
+        "資料筆數",
+        "類別數",
+        "測試集比例"
+      ],
+      "answer": "更新步長",
+      "explanation": "學習率縮放參數更新量。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-3-q7",
+      "lesson_id": "W01D01P3",
+      "section": "1.3",
+      "unit_id": "ai-1-3",
+      "topic": "模型評估與訓練",
+      "type": "single_choice",
+      "question": "Loss 與評估 metric 是否必須相同？",
+      "options": [
+        "否",
+        "是",
+        "只要是分類就必須",
+        "只有迴歸才必須"
+      ],
+      "answer": "否",
+      "explanation": "訓練目標與評估指標可以不同。",
+      "stage": "preview"
+    },
+    {
+      "id": "ai-1-3-q8",
+      "lesson_id": "W01D01P3",
+      "section": "1.3",
+      "unit_id": "ai-1-3",
+      "topic": "模型評估與訓練",
+      "type": "single_choice",
+      "question": "超參數的典型例子？",
+      "options": [
+        "Learning rate",
+        "訓練後的單一權重",
+        "每筆 label",
+        "模型預測值"
+      ],
+      "answer": "Learning rate",
+      "explanation": "學習率通常由訓練設定決定。",
+      "stage": "preview"
+    }
+  ]
+}

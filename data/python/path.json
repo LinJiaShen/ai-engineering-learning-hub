@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "python-1",
+      "title": "基礎資料處理與迭代器"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "python-1-1",
+      "section": "1.1",
+      "title": "資料驗證與函式",
+      "lesson": "先檢查必要欄位及型別，再運算。空輸入應依契約回傳 None；不要把顯示格式混入計算。",
+      "code": "if not data:\n    return None",
+      "chapter": "python-1",
+      "lesson_id": "W01D01P2"
+    },
+    {
+      "id": "python-1-2",
+      "section": "1.2",
+      "title": "短路與延遲求值",
+      "lesson": "all 遇 False 停止；any 遇 True 停止。List comprehension 先建立完整串列，generator expression 按需產生。",
+      "code": "all(x > 0 for x in values)",
+      "chapter": "python-1",
+      "lesson_id": "W01D01P2"
+    },
+    {
+      "id": "python-1-3",
+      "section": "1.3",
+      "title": "迭代器與生成器",
+      "lesson": "Iterator 保留走訪位置，iter(iterator) 回傳自身。yield 暫停並保留狀態；耗盡後無法直接重走。",
+      "code": "g = (x for x in [1, 2, 3])\nnext(g)",
+      "chapter": "python-1",
+      "lesson_id": "W01D01P2"
+    },
+    {
+      "id": "python-1-4",
+      "section": "1.4",
+      "title": "資料管線與單次走訪",
+      "lesson": "生成器管線由下游拉取；單次走訪可累加 count、sum、max 與首尾時間。累積平均與移動平均不同。",
+      "code": "for sample in filtered:\n    total += sample",
+      "chapter": "python-1",
+      "lesson_id": "W01D01P2"
+    }
+  ]
+}

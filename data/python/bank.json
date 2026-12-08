@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "id": "python-1-1-q1",
+      "lesson_id": "W01D01P2",
+      "section": "1.1",
+      "unit_id": "python-1-1",
+      "topic": "資料驗證與函式",
+      "type": "single_choice",
+      "question": "空串列在統計函式中應依本課契約回傳？",
+      "options": [
+        "None",
+        "0",
+        "空字典",
+        "空串列"
+      ],
+      "answer": "None",
+      "explanation": "先以 Guard Clause 處理空輸入。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-1-q2",
+      "lesson_id": "W01D01P2",
+      "section": "1.1",
+      "unit_id": "python-1-1",
+      "topic": "資料驗證與函式",
+      "type": "single_choice",
+      "question": "isinstance(3, (int, float)) 的結果？",
+      "options": [
+        "True",
+        "False",
+        "TypeError",
+        "None"
+      ],
+      "answer": "True",
+      "explanation": "3 是 int。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-1-q3",
+      "lesson_id": "W01D01P2",
+      "section": "1.1",
+      "unit_id": "python-1-1",
+      "topic": "資料驗證與函式",
+      "type": "single_choice",
+      "question": "dict.get('missing') 未指定預設值時回傳？",
+      "options": [
+        "None",
+        "0",
+        "KeyError",
+        "False"
+      ],
+      "answer": "None",
+      "explanation": "get 在鍵不存在時預設回傳 None。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-1-q4",
+      "lesson_id": "W01D01P2",
+      "section": "1.1",
+      "unit_id": "python-1-1",
+      "topic": "資料驗證與函式",
+      "type": "single_choice",
+      "question": "要保留數值精度並顯示四位小數，應如何處理？",
+      "options": [
+        "回傳原值，輸出時使用 .4f",
+        "每次加總都 round",
+        "先轉整數",
+        "將結果存為字串"
+      ],
+      "answer": "回傳原值，輸出時使用 .4f",
+      "explanation": "計算與顯示應分離。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-1-q5",
+      "lesson_id": "W01D01P2",
+      "section": "1.1",
+      "unit_id": "python-1-1",
+      "topic": "資料驗證與函式",
+      "type": "single_choice",
+      "question": "空 List 的 for 迴圈本體執行幾次？",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "不確定"
+      ],
+      "answer": "0",
+      "explanation": "空 iterable 不會進入迴圈。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-1-q6",
+      "lesson_id": "W01D01P2",
+      "section": "1.1",
+      "unit_id": "python-1-1",
+      "topic": "資料驗證與函式",
+      "type": "single_choice",
+      "question": "下列哪個命名適合存放過濾後的合法資料？",
+      "options": [
+        "valid_samples",
+        "invalid_samples",
+        "error_count",
+        "timestamp"
+      ],
+      "answer": "valid_samples",
+      "explanation": "變數名稱應反映資料語意。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-1-q7",
+      "lesson_id": "W01D01P2",
+      "section": "1.1",
+      "unit_id": "python-1-1",
+      "topic": "資料驗證與函式",
+      "type": "single_choice",
+      "question": "isinstance(True, int) 的結果？",
+      "options": [
+        "True",
+        "False",
+        "TypeError",
+        "None"
+      ],
+      "answer": "True",
+      "explanation": "bool 是 int 的子類別。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-1-q8",
+      "lesson_id": "W01D01P2",
+      "section": "1.1",
+      "unit_id": "python-1-1",
+      "topic": "資料驗證與函式",
+      "type": "single_choice",
+      "question": "要排除 NaN 與無限值，適合哪個函式？",
+      "options": [
+        "math.isfinite",
+        "abs",
+        "len",
+        "round"
+      ],
+      "answer": "math.isfinite",
+      "explanation": "isfinite 可判斷有限數值。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-2-q1",
+      "lesson_id": "W01D01P2",
+      "section": "1.2",
+      "unit_id": "python-1-2",
+      "topic": "短路與延遲求值",
+      "type": "single_choice",
+      "question": "all([True, False, True]) 的結果？",
+      "options": [
+        "False",
+        "True",
+        "None",
+        "TypeError"
+      ],
+      "answer": "False",
+      "explanation": "all 要求全部為真。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-2-q2",
+      "lesson_id": "W01D01P2",
+      "section": "1.2",
+      "unit_id": "python-1-2",
+      "topic": "短路與延遲求值",
+      "type": "single_choice",
+      "question": "any([False, True, False]) 的結果？",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "TypeError"
+      ],
+      "answer": "True",
+      "explanation": "any 只需要一個真值。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-2-q3",
+      "lesson_id": "W01D01P2",
+      "section": "1.2",
+      "unit_id": "python-1-2",
+      "topic": "短路與延遲求值",
+      "type": "single_choice",
+      "question": "all([]) 的結果？",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "ValueError"
+      ],
+      "answer": "True",
+      "explanation": "空集合沒有反例。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-2-q4",
+      "lesson_id": "W01D01P2",
+      "section": "1.2",
+      "unit_id": "python-1-2",
+      "topic": "短路與延遲求值",
+      "type": "single_choice",
+      "question": "any([]) 的結果？",
+      "options": [
+        "False",
+        "True",
+        "None",
+        "ValueError"
+      ],
+      "answer": "False",
+      "explanation": "空集合沒有真值。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-2-q5",
+      "lesson_id": "W01D01P2",
+      "section": "1.2",
+      "unit_id": "python-1-2",
+      "topic": "短路與延遲求值",
+      "type": "single_choice",
+      "question": "all(f(x) for x in [1, 2, 3]) 若 f(1) 為 False，f 呼叫幾次？",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": "1",
+      "explanation": "generator 搭配 all 可短路。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-2-q6",
+      "lesson_id": "W01D01P2",
+      "section": "1.2",
+      "unit_id": "python-1-2",
+      "topic": "短路與延遲求值",
+      "type": "single_choice",
+      "question": "all([f(x) for x in [1, 2, 3]]) 若 f(1) 為 False，f 呼叫幾次？",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": "3",
+      "explanation": "List comprehension 在 all 呼叫前完成。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-2-q7",
+      "lesson_id": "W01D01P2",
+      "section": "1.2",
+      "unit_id": "python-1-2",
+      "topic": "短路與延遲求值",
+      "type": "single_choice",
+      "question": "any(f(x) for x in [1, 2, 3]) 若 f(1) 為 False、f(2) 為 True，f 呼叫幾次？",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": "2",
+      "explanation": "any 遇到第一個 True 停止。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-2-q8",
+      "lesson_id": "W01D01P2",
+      "section": "1.2",
+      "unit_id": "python-1-2",
+      "topic": "短路與延遲求值",
+      "type": "single_choice",
+      "question": "max(x*x for x in data) 相較 max([x*x for x in data]) 的主要優點？",
+      "options": [
+        "不需建立完整中間 List",
+        "保證執行更快",
+        "不走訪全部資料",
+        "能對空資料自動回傳 0"
+      ],
+      "answer": "不需建立完整中間 List",
+      "explanation": "generator 減少額外中間儲存。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-3-q1",
+      "lesson_id": "W01D01P2",
+      "section": "1.3",
+      "unit_id": "python-1-3",
+      "topic": "迭代器與生成器",
+      "type": "single_choice",
+      "question": "g = iter([1,2,3]); next(g); sum(g) 的回傳值？",
+      "options": [
+        "5",
+        "6",
+        "3",
+        "0"
+      ],
+      "answer": "5",
+      "explanation": "第一筆已消耗，剩 2、3。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-3-q2",
+      "lesson_id": "W01D01P2",
+      "section": "1.3",
+      "unit_id": "python-1-3",
+      "topic": "迭代器與生成器",
+      "type": "single_choice",
+      "question": "g = iter([1,2]); sum(g); sum(g) 第二次結果？",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "StopIteration"
+      ],
+      "answer": "0",
+      "explanation": "sum 空迭代器回傳 0。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-3-q3",
+      "lesson_id": "W01D01P2",
+      "section": "1.3",
+      "unit_id": "python-1-3",
+      "topic": "迭代器與生成器",
+      "type": "single_choice",
+      "question": "a = iter([1,2]); b = iter(a); a is b 的結果？",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "TypeError"
+      ],
+      "answer": "True",
+      "explanation": "迭代器的 iter 回傳自身。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-3-q4",
+      "lesson_id": "W01D01P2",
+      "section": "1.3",
+      "unit_id": "python-1-3",
+      "topic": "迭代器與生成器",
+      "type": "single_choice",
+      "question": "同一個 List 呼叫 iter 兩次，兩個迭代器的進度？",
+      "options": [
+        "各自獨立",
+        "必然共用",
+        "第二個無法使用",
+        "第一個被重設"
+      ],
+      "answer": "各自獨立",
+      "explanation": "List 可產生獨立迭代器。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-3-q5",
+      "lesson_id": "W01D01P2",
+      "section": "1.3",
+      "unit_id": "python-1-3",
+      "topic": "迭代器與生成器",
+      "type": "single_choice",
+      "question": "對已耗盡的 Generator 呼叫 next(g) 且未提供預設值？",
+      "options": [
+        "StopIteration",
+        "None",
+        "0",
+        "ValueError"
+      ],
+      "answer": "StopIteration",
+      "explanation": "next 在耗盡時引發 StopIteration。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-3-q6",
+      "lesson_id": "W01D01P2",
+      "section": "1.3",
+      "unit_id": "python-1-3",
+      "topic": "迭代器與生成器",
+      "type": "single_choice",
+      "question": "呼叫含 yield 的一般生成器函式時？",
+      "options": [
+        "建立生成器，尚未執行函式本體",
+        "立即執行到最後",
+        "立即執行第一個 yield",
+        "回傳完整 List"
+      ],
+      "answer": "建立生成器，尚未執行函式本體",
+      "explanation": "第一次 next 才開始執行本體。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-3-q7",
+      "lesson_id": "W01D01P2",
+      "section": "1.3",
+      "unit_id": "python-1-3",
+      "topic": "迭代器與生成器",
+      "type": "single_choice",
+      "question": "yield 後再次 next，區域變數如何？",
+      "options": [
+        "從暫停處延續",
+        "全部重新初始化",
+        "自動清零",
+        "不能再存取"
+      ],
+      "answer": "從暫停處延續",
+      "explanation": "生成器保留執行狀態。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-3-q8",
+      "lesson_id": "W01D01P2",
+      "section": "1.3",
+      "unit_id": "python-1-3",
+      "topic": "迭代器與生成器",
+      "type": "single_choice",
+      "question": "g = (x for x in [1,2]); a = g; next(a); next(g) 最後回傳？",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "StopIteration"
+      ],
+      "answer": "2",
+      "explanation": "兩個名稱共用同一生成器。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-4-q1",
+      "lesson_id": "W01D01P2",
+      "section": "1.4",
+      "unit_id": "python-1-4",
+      "topic": "資料管線與單次走訪",
+      "type": "single_choice",
+      "question": "Generator pipeline 的下一筆資料通常由誰觸發？",
+      "options": [
+        "下游 consumer",
+        "所有上游同時執行完畢",
+        "Python GC",
+        "作業系統定時器"
+      ],
+      "answer": "下游 consumer",
+      "explanation": "同步生成器採拉取式迭代。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-4-q2",
+      "lesson_id": "W01D01P2",
+      "section": "1.4",
+      "unit_id": "python-1-4",
+      "topic": "資料管線與單次走訪",
+      "type": "single_choice",
+      "question": "過濾器遇到不合法資料時，一次下游 next 可能如何？",
+      "options": [
+        "走訪多筆上游資料",
+        "只能走訪一筆",
+        "必然立即停止",
+        "必然回傳 None"
+      ],
+      "answer": "走訪多筆上游資料",
+      "explanation": "必須找到下一筆合法資料才能 yield。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-4-q3",
+      "lesson_id": "W01D01P2",
+      "section": "1.4",
+      "unit_id": "python-1-4",
+      "topic": "資料管線與單次走訪",
+      "type": "single_choice",
+      "question": "單次走訪計算平均值需要保存哪些狀態？",
+      "options": [
+        "總和與筆數",
+        "所有歷史資料",
+        "只有最大值",
+        "只有第一筆"
+      ],
+      "answer": "總和與筆數",
+      "explanation": "總和除以筆數。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-4-q4",
+      "lesson_id": "W01D01P2",
+      "section": "1.4",
+      "unit_id": "python-1-4",
+      "topic": "資料管線與單次走訪",
+      "type": "single_choice",
+      "question": "計算首尾時間戳差，單次走訪至少需保留？",
+      "options": [
+        "第一筆與最新時間戳",
+        "所有時間戳",
+        "只有筆數",
+        "只有最大加速度"
+      ],
+      "answer": "第一筆與最新時間戳",
+      "explanation": "首尾差只需兩個時間值。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-4-q5",
+      "lesson_id": "W01D01P2",
+      "section": "1.4",
+      "unit_id": "python-1-4",
+      "topic": "資料管線與單次走訪",
+      "type": "single_choice",
+      "question": "累積平均與固定視窗移動平均是否相同？",
+      "options": [
+        "一般不相同",
+        "永遠相同",
+        "只要用 yield 就相同",
+        "只要資料非空就相同"
+      ],
+      "answer": "一般不相同",
+      "explanation": "累積平均使用所有已讀資料。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-4-q6",
+      "lesson_id": "W01D01P2",
+      "section": "1.4",
+      "unit_id": "python-1-4",
+      "topic": "資料管線與單次走訪",
+      "type": "single_choice",
+      "question": "Generator 是否保證比 List 執行更快？",
+      "options": [
+        "否，需量測",
+        "是，永遠更快",
+        "是，因為不使用 CPU",
+        "否，永遠更慢"
+      ],
+      "answer": "否，需量測",
+      "explanation": "記憶體與速度需分開評估。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-4-q7",
+      "lesson_id": "W01D01P2",
+      "section": "1.4",
+      "unit_id": "python-1-4",
+      "topic": "資料管線與單次走訪",
+      "type": "single_choice",
+      "question": "需要對同一批資料多次隨機索引時，通常選？",
+      "options": [
+        "List",
+        "已耗盡的 Generator",
+        "next(None)",
+        "單一 Iterator"
+      ],
+      "answer": "List",
+      "explanation": "List 支援索引與重複走訪。",
+      "stage": "review"
+    },
+    {
+      "id": "python-1-4-q8",
+      "lesson_id": "W01D01P2",
+      "section": "1.4",
+      "unit_id": "python-1-4",
+      "topic": "資料管線與單次走訪",
+      "type": "single_choice",
+      "question": "逐筆過濾後不保存歷史、每筆只做固定工作，額外空間可達？",
+      "options": [
+        "O(1)",
+        "O(N²)",
+        "O(N log N)",
+        "必為 O(N)"
+      ],
+      "answer": "O(1)",
+      "explanation": "固定狀態的串流可使用常數額外空間。",
+      "stage": "review"
+    }
+  ]
+}

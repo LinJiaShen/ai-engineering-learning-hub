@@ -4,6 +4,9 @@ import {loadState, openDatabase, saveState, validateBackup} from './storage.mjs'
 import {unitQuestions, pathQuestions, alternative, passed, unlocked, mastery, recordPass} from './path-engine.mjs';
 
 let curriculum;
+const subjects = {cpp: {label: 'C++', bank: 'w01d01p1.json'}, python: {label: 'Python', bank: 'bank.json'}, ai: {label: 'AI', bank: 'bank.json'}};
+const catalogs = {};
+let subject = 'cpp';
 let allQuestions = [];
 let activeUnit = null;
 let activeChapter = null;
@@ -111,7 +114,7 @@ function renderPath() {
     title.textContent = 'Chapter ' + chapter.id + ' · ' + chapter.title;
     panel.append(title);
     for (const unit of units) {
-      const open = unlocked(unit, curriculum, state.path);
+      const open = subject !== 'ai' && unlocked(unit, curriculum, state.path);
       const level = mastery(state.path[unit.id], state.reviews, unitQuestions(allQuestions, unit));
       const button = document.createElement('button');
       button.className = 'path-step ' + (level >= 2 ? 'done' : open ? '' : 'locked');
@@ -132,7 +135,7 @@ function renderPath() {
     exam.className = 'primary';
     exam.textContent = (state.path['chapter-' + chapter.id]?.passed ? '✓ ' : '') +
         'Chapter ' + chapter.id + ' 總練習';
-    exam.disabled = !units.every(unit => state.path[unit.id]?.passed);
+    exam.disabled = subject === 'ai' || !units.every(unit => state.path[unit.id]?.passed);
     exam.onclick = () => startChapter(chapter.id);
     panel.append(exam);
     $('path').append(panel);
@@ -176,6 +179,27 @@ function startChapter(chapter, retryIds = []) {
 
 $('learnBack').onclick = renderHome;
 
+function selectSubject(id) {
+  if (!catalogs[id] || saving || !$('quiz').hidden || !$('learn').hidden) return;
+  subject = id;
+  const catalog = catalogs[id];
+  curriculum = catalog.curriculum;
+  allQuestions = catalog.questions;
+  bank = allQuestions.filter(q => q.stage !== 'preview');
+  previewBank = allQuestions.filter(q => q.stage === 'preview');
+  $('subject').value = id;
+  $('pathTitle').textContent = subjects[id].label + ' 學習闖關';
+  $('lesson').replaceChildren(new Option('全部已授課內容', 'all'));
+  for (const section of new Set(bank.map(q => q.section))) {
+    $('lesson').append(new Option('Section ' + section, section));
+  }
+  $('daily').disabled = !bank.length;
+  $('practice').disabled = !bank.length;
+  $('all').disabled = !bank.length;
+  $('preview').disabled = !previewBank.length;
+  renderHome();
+}
+
 function renderHome() {
   updateSyncStatus();
   renderPath();
@@ -183,13 +207,13 @@ function renderHome() {
   const attempts = records.reduce((sum, r) => sum + r.attempts, 0);
   const correct = records.reduce((sum, r) => sum + r.correct, 0);
   const wrong = records.filter(r => !r.lastCorrect).length;
-  $('total').textContent = bank.length;
+  $('total').textContent = allQuestions.length;
   $('previewCount').textContent = previewBank.length;
   $('accuracy').textContent = attempts ? Math.round(correct / attempts * 100) + '%' : '—';
   $('wrong').textContent = wrong;
   $('mistakes').disabled = !wrong;
   $('history').textContent = '累計作答 ' + attempts + ' 題次，完成 ' +
-      state.history.length + ' 次測驗。';
+      state.history.filter(item => (item.subject ?? 'cpp') === subject).length + ' 次測驗。';
   $('topics').replaceChildren();
   for (const topic of new Set(bank.map(q => q.topic))) {
     const items = bank.filter(q => q.topic === topic);
@@ -362,7 +386,7 @@ $('next').addEventListener('click', async () => {
   $('next').disabled = true;
   $('exit').disabled = true;
   const updated = {...state, history: [...state.history,
-    {at: Date.now(), total: queue.length, correct: correctCount}]};
+    {at: Date.now(), total: queue.length, correct: correctCount, subject}]};
   const key = activeUnit?.id ?? (activeChapter ? 'chapter-' + activeChapter : null);
   if (key && !pathPreview) {
     updated.path = {...state.path, [key]: recordPass(state.path?.[key],
@@ -436,7 +460,7 @@ $('import').onchange = async event => {
   if (!file) return;
   try {
     const backup = validateBackup(JSON.parse(await file.text()),
-        new Set(allQuestions.map(q => q.id)), new Set([...curriculum.lessons.map(unit => unit.id), ...curriculum.chapters.map(ch => 'chapter-' + ch.id)]));
+        new Set(Object.values(catalogs).flatMap(c => c.questions.map(q => q.id))), new Set(Object.values(catalogs).flatMap(c => [...c.curriculum.lessons.map(unit => unit.id), ...c.curriculum.chapters.map(ch => 'chapter-' + ch.id)])));
     if (saving || syncBusy) throw new Error('請待同步或儲存結束再匯入');
     if (!confirm('此操作將取代本機學習紀錄及待傳事件，確定匯入？')) return;
     saving = true;
@@ -457,15 +481,15 @@ $('import').onchange = async event => {
 
 async function init() {
   try {
-    const response = await fetch('./data/cpp/w01d01p1.json');
-    if (!response.ok) throw new Error('題庫讀取失敗');
-    const questions = validateBank(await response.json());
-    allQuestions = questions;
-    const pathResponse = await fetch('./data/cpp/path.json');
-    if (!pathResponse.ok) throw new Error('學習路線讀取失敗');
-    curriculum = await pathResponse.json();
-    bank = questions.filter(q => q.stage !== 'preview');
-    previewBank = questions.filter(q => q.stage === 'preview');
+    await Promise.all(Object.entries(subjects).map(async ([id, spec]) => {
+      const [response, pathResponse] = await Promise.all([
+        fetch('./data/' + id + '/' + spec.bank),
+        fetch('./data/' + id + '/path.json'),
+      ]);
+      if (!response.ok || !pathResponse.ok) throw new Error('題庫讀取失敗：' + id);
+      catalogs[id] = {questions: validateBank(await response.json()),
+        curriculum: await pathResponse.json()};
+    }));
     db = await openDatabase();
     state = initializeSync(await loadState(db));
     await saveState(db, state);
@@ -474,14 +498,9 @@ async function init() {
     $('syncToken').value = syncConfig?.token ?? '';
     state.path ??= {};
     state.seen ??= {};
-    for (const section of new Set(bank.map(q => q.section))) {
-      const option = document.createElement('option');
-      option.value = section;
-      option.textContent = 'W01D01P1 · Section ' + section;
-      $('lesson').append(option);
-    }
+    $('subject').onchange = () => selectSubject($('subject').value);
     $('status').textContent = '';
-    renderHome();
+    selectSubject('cpp');
     void flushSync();
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./service-worker.js').catch(() => {
