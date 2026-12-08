@@ -8,7 +8,7 @@
       "unit_id": "python-1-1",
       "topic": "資料驗證與函式",
       "type": "single_choice",
-      "question": "空串列在統計函式中應依本課契約回傳？",
+      "question": "統計函式規格：無有效資料時回傳 None。輸入為空 List 時應回傳什麼？",
       "options": [
         "None",
         "0",
@@ -16,8 +16,10 @@
         "空串列"
       ],
       "answer": "None",
-      "explanation": "先以 Guard Clause 處理空輸入。",
-      "stage": "review"
+      "explanation": "先檢查空輸入，遵守函式契約並避免除零。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-1-q2",
@@ -35,7 +37,9 @@
       ],
       "answer": "True",
       "explanation": "3 是 int。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-1-q3",
@@ -44,7 +48,7 @@
       "unit_id": "python-1-1",
       "topic": "資料驗證與函式",
       "type": "single_choice",
-      "question": "dict.get('missing') 未指定預設值時回傳？",
+      "question": "字典 d 不含 'missing' 鍵，d.get('missing') 未指定預設值時回傳？",
       "options": [
         "None",
         "0",
@@ -52,8 +56,10 @@
         "False"
       ],
       "answer": "None",
-      "explanation": "get 在鍵不存在時預設回傳 None。",
-      "stage": "review"
+      "explanation": "get 遇到不存在的鍵時預設回傳 None，不會新增鍵。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-1-1-q4",
@@ -71,7 +77,9 @@
       ],
       "answer": "回傳原值，輸出時使用 .4f",
       "explanation": "計算與顯示應分離。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-1-q5",
@@ -89,7 +97,9 @@
       ],
       "answer": "0",
       "explanation": "空 iterable 不會進入迴圈。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "python-1-1-q6",
@@ -107,7 +117,9 @@
       ],
       "answer": "valid_samples",
       "explanation": "變數名稱應反映資料語意。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-1-1-q7",
@@ -125,7 +137,9 @@
       ],
       "answer": "True",
       "explanation": "bool 是 int 的子類別。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-1-1-q8",
@@ -143,7 +157,9 @@
       ],
       "answer": "math.isfinite",
       "explanation": "isfinite 可判斷有限數值。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-1-2-q1",
@@ -161,7 +177,9 @@
       ],
       "answer": "False",
       "explanation": "all 要求全部為真。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-2-q2",
@@ -179,7 +197,9 @@
       ],
       "answer": "True",
       "explanation": "any 只需要一個真值。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-2-q3",
@@ -197,7 +217,9 @@
       ],
       "answer": "True",
       "explanation": "空集合沒有反例。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "python-1-2-q4",
@@ -215,7 +237,9 @@
       ],
       "answer": "False",
       "explanation": "空集合沒有真值。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "python-1-2-q5",
@@ -233,7 +257,9 @@
       ],
       "answer": "1",
       "explanation": "generator 搭配 all 可短路。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-2-q6",
@@ -251,7 +277,9 @@
       ],
       "answer": "3",
       "explanation": "List comprehension 在 all 呼叫前完成。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-2-q7",
@@ -269,7 +297,9 @@
       ],
       "answer": "2",
       "explanation": "any 遇到第一個 True 停止。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-1-2-q8",
@@ -278,7 +308,7 @@
       "unit_id": "python-1-2",
       "topic": "短路與延遲求值",
       "type": "single_choice",
-      "question": "max(x*x for x in data) 相較 max([x*x for x in data]) 的主要優點？",
+      "question": "對非空數字 iterable 計算平方最大值時，max(x*x for x in data) 相較建立中間 List 的優點？",
       "options": [
         "不需建立完整中間 List",
         "保證執行更快",
@@ -286,8 +316,10 @@
         "能對空資料自動回傳 0"
       ],
       "answer": "不需建立完整中間 List",
-      "explanation": "generator 減少額外中間儲存。",
-      "stage": "review"
+      "explanation": "生成器逐筆產生資料，不需要保存完整中間 List。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-1-3-q1",
@@ -305,7 +337,9 @@
       ],
       "answer": "5",
       "explanation": "第一筆已消耗，剩 2、3。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-1-3-q2",
@@ -323,7 +357,9 @@
       ],
       "answer": "0",
       "explanation": "sum 空迭代器回傳 0。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-3-q3",
@@ -341,7 +377,9 @@
       ],
       "answer": "True",
       "explanation": "迭代器的 iter 回傳自身。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-1-3-q4",
@@ -359,7 +397,9 @@
       ],
       "answer": "各自獨立",
       "explanation": "List 可產生獨立迭代器。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-3-q5",
@@ -377,7 +417,9 @@
       ],
       "answer": "StopIteration",
       "explanation": "next 在耗盡時引發 StopIteration。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-1-3-q6",
@@ -395,7 +437,9 @@
       ],
       "answer": "建立生成器，尚未執行函式本體",
       "explanation": "第一次 next 才開始執行本體。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-1-3-q7",
@@ -413,7 +457,9 @@
       ],
       "answer": "從暫停處延續",
       "explanation": "生成器保留執行狀態。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-1-3-q8",
@@ -431,7 +477,9 @@
       ],
       "answer": "2",
       "explanation": "兩個名稱共用同一生成器。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-1-4-q1",
@@ -449,7 +497,9 @@
       ],
       "answer": "下游 consumer",
       "explanation": "同步生成器採拉取式迭代。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-1-4-q2",
@@ -467,7 +517,9 @@
       ],
       "answer": "走訪多筆上游資料",
       "explanation": "必須找到下一筆合法資料才能 yield。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-4-q3",
@@ -485,7 +537,9 @@
       ],
       "answer": "總和與筆數",
       "explanation": "總和除以筆數。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-1-4-q4",
@@ -503,7 +557,9 @@
       ],
       "answer": "第一筆與最新時間戳",
       "explanation": "首尾差只需兩個時間值。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-1-4-q5",
@@ -521,7 +577,9 @@
       ],
       "answer": "一般不相同",
       "explanation": "累積平均使用所有已讀資料。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-4-q6",
@@ -539,7 +597,9 @@
       ],
       "answer": "否，需量測",
       "explanation": "記憶體與速度需分開評估。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-4-q7",
@@ -557,7 +617,9 @@
       ],
       "answer": "List",
       "explanation": "List 支援索引與重複走訪。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-1-4-q8",
@@ -575,7 +637,9 @@
       ],
       "answer": "O(1)",
       "explanation": "固定狀態的串流可使用常數額外空間。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-2-1-q1",
@@ -584,7 +648,7 @@
       "unit_id": "python-2-1",
       "topic": "延遲驗收與資料管線",
       "type": "single_choice",
-      "question": "next(transform(filter_data(raw))) 若上游依序印 F 且略過負數、下游印 T 並乘十，raw=[-1,2,-3,4]，輸出？",
+      "question": "生成器管線每次只取一筆結果。上游依序檢查 −1、2、−3、4（印 F 與數值），略過負數；下游印 T 與數值後乘 10。第一次取值並印出結果，順序？",
       "options": [
         "F -1；F 2；T 2；20",
         "F 2；T 2；20",
@@ -592,8 +656,10 @@
         "F -1；T -1；-10"
       ],
       "answer": "F -1；F 2；T 2；20",
-      "explanation": "下游只拉取第一個有效結果。",
-      "stage": "review"
+      "explanation": "先檢查 −1 再檢查 2，2 通過篩選才交給下游；後兩筆尚未讀取。",
+      "stage": "review",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "python-2-1-q2",
@@ -611,7 +677,9 @@
       ],
       "answer": "[20,30,40]；[]；[10,20,30,40]",
       "explanation": "Iterator 耗盡不會刪除來源。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "python-2-1-q3",
@@ -629,7 +697,9 @@
       ],
       "answer": "0.5、-2.0、15.0",
       "explanation": "第一個 False 停止。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-1-q4",
@@ -647,7 +717,9 @@
       ],
       "answer": "it 本身",
       "explanation": "Iterator 的 iter 回傳自身。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-2-1-q5",
@@ -665,7 +737,9 @@
       ],
       "answer": "True、False",
       "explanation": "空集合沒有反例也沒有真值。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-2-1-q6",
@@ -683,7 +757,9 @@
       ],
       "answer": "2、4",
       "explanation": "每次 next 推進。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-2-1-q7",
@@ -701,7 +777,9 @@
       ],
       "answer": "isinstance(x,(int,float)) and abs(x)<=10",
       "explanation": "and 先判斷左側。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-1-q8",
@@ -719,7 +797,9 @@
       ],
       "answer": "同一個迴圈累加",
       "explanation": "單次走訪避免耗盡。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "python-2-2-q1",
@@ -728,7 +808,7 @@
       "unit_id": "python-2-2",
       "topic": "List、物件參考與拷貝",
       "type": "single_choice",
-      "question": "a=[10,20,30]；b=a；b.append(40)；b=[100,200]；b.append(300)。a、b、a is b？",
+      "question": "執行以下 Python 程式後，a、b 與 a is b 的結果？",
       "options": [
         "[10,20,30,40]；[100,200,300]；False",
         "[10,20,30]；[100,200,300]；False",
@@ -736,8 +816,11 @@
         "[10,20,30,40]；[100,200,300]；True"
       ],
       "answer": "[10,20,30,40]；[100,200,300]；False",
-      "explanation": "先修改共享 List，再重新綁定 b。",
-      "stage": "review"
+      "explanation": "append 修改共同物件；重新指定 b 後，b 與 a 不再共享外層 List。",
+      "stage": "review",
+      "code": "a = [10, 20, 30]\nb = a\nb.append(40)\nb = [100, 200]\nb.append(300)",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-2-q2",
@@ -746,7 +829,7 @@
       "unit_id": "python-2-2",
       "topic": "List、物件參考與拷貝",
       "type": "single_choice",
-      "question": "a=[[1,2],[3,4]]；b=a.copy()；b[0].append(99)；b.append([5,6])。a is b 與 a[0] is b[0]？",
+      "question": "執行以下程式後，a is b 與 a[0] is b[0] 的結果？",
       "options": [
         "False、True",
         "False、False",
@@ -754,8 +837,11 @@
         "True、False"
       ],
       "answer": "False、True",
-      "explanation": "外層獨立，內層共享。",
-      "stage": "review"
+      "explanation": "淺拷貝只複製外層 List，內層 List 仍共享。",
+      "stage": "review",
+      "code": "a = [[1, 2], [3, 4]]\nb = a.copy()",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-2-q3",
@@ -773,7 +859,9 @@
       ],
       "answer": "a、b 各三列 [7,0]；c 三列 [0,9]",
       "explanation": "deepcopy 保留同一來源內部的共享結構，但隔離原始可變 List。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "python-2-2-q4",
@@ -782,7 +870,7 @@
       "unit_id": "python-2-2",
       "topic": "List、物件參考與拷貝",
       "type": "single_choice",
-      "question": "a=[[1,2]]*2；b=copy.deepcopy(a)；b[0].append(3)。b[0] is b[1]？",
+      "question": "以下程式中，b[0] is b[1] 的結果？",
       "options": [
         "True",
         "False",
@@ -790,8 +878,11 @@
         "TypeError"
       ],
       "answer": "True",
-      "explanation": "兩個位置指向同一個複製後的 List。",
-      "stage": "review"
+      "explanation": "deepcopy 建立新的內層 List，但保留同一來源的共享參考。",
+      "stage": "review",
+      "code": "import copy\na = [[1, 2]] * 2\nb = copy.deepcopy(a)",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "python-2-2-q5",
@@ -800,7 +891,7 @@
       "unit_id": "python-2-2",
       "topic": "List、物件參考與拷貝",
       "type": "single_choice",
-      "question": "a=[[1],[2]]；b=a.copy()；b[0]=[99]。a？",
+      "question": "執行以下程式後，a 的內容？",
       "options": [
         "[[1],[2]]",
         "[[99],[2]]",
@@ -808,8 +899,11 @@
         "[]"
       ],
       "answer": "[[1],[2]]",
-      "explanation": "替換 b 外層的參考，不修改原內層物件。",
-      "stage": "review"
+      "explanation": "替換 b 的元素參考，不會修改 a 的內層物件。",
+      "stage": "review",
+      "code": "a = [[1], [2]]\nb = a.copy()\nb[0] = [99]",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "python-2-2-q6",
@@ -827,7 +921,9 @@
       ],
       "answer": "[[0,0] for _ in range(3)]",
       "explanation": "每次 comprehension 建立新 List。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "python-2-2-q7",
@@ -836,7 +932,7 @@
       "unit_id": "python-2-2",
       "topic": "List、物件參考與拷貝",
       "type": "single_choice",
-      "question": "a=[[1]]*2；b=[copy.deepcopy(row) for row in a]。b[0] is b[1]？",
+      "question": "執行以下程式後，b[0] is b[1] 的結果？",
       "options": [
         "False",
         "True",
@@ -844,8 +940,11 @@
         "TypeError"
       ],
       "answer": "False",
-      "explanation": "各次 deepcopy 使用獨立 memo。",
-      "stage": "review"
+      "explanation": "每次獨立呼叫 deepcopy 都有自己的 memo，因此建立不同的內層 List。",
+      "stage": "review",
+      "code": "import copy\na = [[1]] * 2\nb = [copy.deepcopy(row) for row in a]",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-2-q8",
@@ -863,7 +962,9 @@
       ],
       "answer": "[1,2]",
       "explanation": "切片建立新外層 List。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-2-2-q9",
@@ -881,7 +982,9 @@
       ],
       "answer": "is 判斷物件身分；== 判斷相等",
       "explanation": "物件身分與值相等不同。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-2-2-q10",
@@ -890,7 +993,7 @@
       "unit_id": "python-2-2",
       "topic": "List、物件參考與拷貝",
       "type": "single_choice",
-      "question": "a=[[1],[2]]；b=copy.deepcopy(a)；b[0].append(8)。a？",
+      "question": "執行以下程式後，a 的內容？",
       "options": [
         "[[1],[2]]",
         "[[1,8],[2]]",
@@ -898,8 +1001,11 @@
         "[]"
       ],
       "answer": "[[1],[2]]",
-      "explanation": "本例內層 List 已獨立複製。",
-      "stage": "review"
+      "explanation": "本例 deepcopy 已將內層可變 List 與來源隔離。",
+      "stage": "review",
+      "code": "import copy\na = [[1], [2]]\nb = copy.deepcopy(a)\nb[0].append(8)",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-2-q11",
@@ -917,7 +1023,9 @@
       ],
       "answer": "[[5],[5],[5]]",
       "explanation": "三個元素共享同一個空 List。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-2-2-q12",
@@ -935,7 +1043,9 @@
       ],
       "answer": "記錄已複製物件，保留共享並處理循環",
       "explanation": "相同來源物件可重用複製結果。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-2-3-q1",
@@ -944,7 +1054,7 @@
       "unit_id": "python-2-3",
       "topic": "Dictionary 與資料分組",
       "type": "single_choice",
-      "question": "data=['imu','gps','imu','camera','imu','gps']；counts[s]=counts.get(s,0)+1。get('imu')、get('lidar',0)、'lidar' in counts、len(counts)？",
+      "question": "執行以下程式後，counts.get('imu')、counts.get('lidar', 0)、'lidar' in counts、len(counts) 分別為何？",
       "options": [
         "3；0；False；3",
         "3；0；True；4",
@@ -952,8 +1062,11 @@
         "3；0；False；6"
       ],
       "answer": "3；0；False；3",
-      "explanation": "get 不插入鍵，len 計算鍵數。",
-      "stage": "review"
+      "explanation": "imu 出現三次；get 不新增缺鍵；字典共有三個鍵。",
+      "stage": "review",
+      "code": "data = ['imu', 'gps', 'imu', 'camera', 'imu', 'gps']\ncounts = {}\nfor sensor in data:\n    counts[sensor] = counts.get(sensor, 0) + 1",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "python-2-3-q2",
@@ -962,7 +1075,7 @@
       "unit_id": "python-2-3",
       "topic": "Dictionary 與資料分組",
       "type": "single_choice",
-      "question": "groups={}；default=[]；groups.setdefault('imu',default).append(10)；groups.setdefault('gps',default).append(20)；groups.setdefault('imu',[]).append(30)。兩組內容及 is？",
+      "question": "執行以下程式後，groups['imu']、groups['gps'] 與兩者 is 比較結果？",
       "options": [
         "[10,20,30]；[10,20,30]；True",
         "[10,30]；[20]；False",
@@ -970,8 +1083,11 @@
         "[10,30]；[10,20]；True"
       ],
       "answer": "[10,20,30]；[10,20,30]；True",
-      "explanation": "兩個鍵共享 default；既有鍵不被新預設值覆蓋。",
-      "stage": "review"
+      "explanation": "兩個鍵共享 default；第三次 setdefault 使用原有 List。",
+      "stage": "review",
+      "code": "groups = {}\ndefault = []\ngroups.setdefault('imu', default).append(10)\ngroups.setdefault('gps', default).append(20)\ngroups.setdefault('imu', []).append(30)",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "python-2-3-q3",
@@ -989,7 +1105,9 @@
       ],
       "answer": "None",
       "explanation": "鍵存在時回傳既有值。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-2-3-q4",
@@ -1007,7 +1125,9 @@
       ],
       "answer": "{'x':[1],'y':[2]}",
       "explanation": "每次 [] 建立獨立物件。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-3-q5",
@@ -1025,7 +1145,9 @@
       ],
       "answer": "3",
       "explanation": "既有鍵不覆蓋。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-2-3-q6",
@@ -1043,7 +1165,9 @@
       ],
       "answer": "是",
       "explanation": "fromkeys 使用同一個指定物件。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-2-3-q7",
@@ -1061,7 +1185,9 @@
       ],
       "answer": "{key: [] for key in keys}",
       "explanation": "每次迭代建立新 List。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-3-q8",
@@ -1079,7 +1205,9 @@
       ],
       "answer": "sum(counts.values())",
       "explanation": "values 取得計數值。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "python-2-4-q1",
@@ -1088,7 +1216,7 @@
       "unit_id": "python-2-4",
       "topic": "Function、參數與作用域",
       "type": "single_choice",
-      "question": "def f(x): x.append(3)；a=[1,2]；f(a)。a？",
+      "question": "執行以下 Python 程式後，呼叫端 a 的內容？",
       "options": [
         "[1,2,3]",
         "[1,2]",
@@ -1097,7 +1225,10 @@
       ],
       "answer": "[1,2,3]",
       "explanation": "修改傳入的 List。",
-      "stage": "review"
+      "stage": "review",
+      "code": "def f(x):\n    x.append(3)\n\na = [1, 2]\nf(a)",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "python-2-4-q2",
@@ -1106,7 +1237,7 @@
       "unit_id": "python-2-4",
       "topic": "Function、參數與作用域",
       "type": "single_choice",
-      "question": "def f(x): x=[9]；a=[1,2]；f(a)。a？",
+      "question": "執行以下 Python 程式後，呼叫端 a 的內容？",
       "options": [
         "[1,2]",
         "[9]",
@@ -1115,7 +1246,10 @@
       ],
       "answer": "[1,2]",
       "explanation": "區域名稱重新綁定不影響呼叫端。",
-      "stage": "review"
+      "stage": "review",
+      "code": "def f(x):\n    x = [9]\n\na = [1, 2]\nf(a)",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "python-2-4-q3",
@@ -1124,7 +1258,7 @@
       "unit_id": "python-2-4",
       "topic": "Function、參數與作用域",
       "type": "single_choice",
-      "question": "def f(x, items=[]): items.append(x); return items；依序 print(f(1))、print(f(2))？",
+      "question": "依序執行以下兩次 print，輸出為何？",
       "options": [
         "[1]；[1,2]",
         "[1]；[2]",
@@ -1132,8 +1266,11 @@
         "TypeError"
       ],
       "answer": "[1]；[1,2]",
-      "explanation": "預設 List 在定義時建立，跨呼叫共享。",
-      "stage": "review"
+      "explanation": "預設 List 在定義函式時建立一次，兩次呼叫共享。",
+      "stage": "review",
+      "code": "def f(x, items=[]):\n    items.append(x)\n    return items\n\nprint(f(1))\nprint(f(2))",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-4-q4",
@@ -1151,7 +1288,9 @@
       ],
       "answer": "預設 None，函式內建立 List",
       "explanation": "None sentinel 避免共享。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-2-4-q5",
@@ -1169,7 +1308,9 @@
       ],
       "answer": "None",
       "explanation": "隱含回傳 None。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "python-2-4-q6",
@@ -1178,7 +1319,7 @@
       "unit_id": "python-2-4",
       "topic": "Function、參數與作用域",
       "type": "single_choice",
-      "question": "x=10；def f(): x=20; return x；f() 後全域 x？",
+      "question": "執行以下程式後，全域 x 的值？",
       "options": [
         "10",
         "20",
@@ -1186,8 +1327,11 @@
         "NameError"
       ],
       "answer": "10",
-      "explanation": "區域名稱不改變全域綁定。",
-      "stage": "review"
+      "explanation": "函式內的 x 是區域名稱，不會改變全域 x。",
+      "stage": "review",
+      "code": "x = 10\ndef f():\n    x = 20\n    return x\n\nf()",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "python-2-4-q7",
@@ -1196,7 +1340,7 @@
       "unit_id": "python-2-4",
       "topic": "Function、參數與作用域",
       "type": "single_choice",
-      "question": "def f(x): x += [3]；a=[1,2]；f(a)。a？",
+      "question": "執行以下 Python 程式後，呼叫端 a 的內容？",
       "options": [
         "[1,2,3]",
         "[1,2]",
@@ -1205,7 +1349,10 @@
       ],
       "answer": "[1,2,3]",
       "explanation": "內建 List 的 += 原地擴充。",
-      "stage": "review"
+      "stage": "review",
+      "code": "def f(x):\n    x += [3]\n\na = [1, 2]\nf(a)",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "python-2-4-q8",
@@ -1214,7 +1361,7 @@
       "unit_id": "python-2-4",
       "topic": "Function、參數與作用域",
       "type": "single_choice",
-      "question": "def f(x): x = x + [3]；a=[1,2]；f(a)。a？",
+      "question": "執行以下 Python 程式後，呼叫端 a 的內容？",
       "options": [
         "[1,2]",
         "[1,2,3]",
@@ -1223,7 +1370,10 @@
       ],
       "answer": "[1,2]",
       "explanation": "+ 建立新 List，再綁定區域名稱。",
-      "stage": "review"
+      "stage": "review",
+      "code": "def f(x):\n    x = x + [3]\n\na = [1, 2]\nf(a)",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "python-2-5-q1",
@@ -1241,7 +1391,9 @@
       ],
       "answer": "copy.deepcopy(data)",
       "explanation": "內建巢狀可變物件需深拷貝；原有共享關係仍保留。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "python-2-5-q2",
@@ -1259,7 +1411,9 @@
       ],
       "answer": "2.0",
       "explanation": "合法數值 1、3，總和4除以2。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "python-2-5-q3",
@@ -1268,7 +1422,7 @@
       "unit_id": "python-2-5",
       "topic": "工程整合：資料清理與統計",
       "type": "single_choice",
-      "question": "空資料平均的本課契約是 None，應何時判斷？",
+      "question": "統計函式規格：沒有有效資料時回傳 None。計算平均值應何時檢查有效筆數 count？",
       "options": [
         "除法前檢查 count",
         "除法後",
@@ -1276,8 +1430,10 @@
         "忽略空資料"
       ],
       "answer": "除法前檢查 count",
-      "explanation": "避免除零且遵守契約。",
-      "stage": "review"
+      "explanation": "先檢查 count，再執行除法，避免除零。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-2-5-q4",
@@ -1295,7 +1451,9 @@
       ],
       "answer": "一次迴圈更新三項",
       "explanation": "一次走訪維持固定狀態。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "python-2-5-q5",
@@ -1313,7 +1471,9 @@
       ],
       "answer": "groups.setdefault(sensor, []).append(value)",
       "explanation": "每個新鍵取得新的 List。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "python-2-5-q6",
@@ -1331,7 +1491,9 @@
       ],
       "answer": "僅訓練集",
       "explanation": "避免資料洩漏。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-2-5-q7",
@@ -1349,7 +1511,9 @@
       ],
       "answer": "輸出格式化時",
       "explanation": "分離數值運算與呈現。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "python-2-5-q8",
@@ -1367,7 +1531,89 @@
       ],
       "answer": "[copy.deepcopy(row) for row in data]",
       "explanation": "各列獨立複製，避免保留跨列共享。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
+    },
+    {
+      "id": "python-mobile-v060-1",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.2",
+      "unit_id": "python-2-2",
+      "topic": "工程情境",
+      "type": "single_choice",
+      "question": "建立感測器設定快照後，修改快照內的巢狀 List 卻改到原設定。最可能原因？",
+      "options": [
+        "只做了淺拷貝",
+        "使用了獨立的深拷貝",
+        "List 不可修改",
+        "Python 自動還原物件"
+      ],
+      "answer": "只做了淺拷貝",
+      "explanation": "淺拷貝外層容器後，內層可變物件仍可能共享。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
+    },
+    {
+      "id": "python-mobile-v060-2",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.3",
+      "unit_id": "python-2-3",
+      "topic": "工程情境",
+      "type": "single_choice",
+      "question": "IMU 與 GPS 分組後，新增 IMU 資料卻出現在 GPS。最應檢查？",
+      "options": [
+        "兩個鍵是否參考同一個 List",
+        "鍵名稱長度是否相同",
+        "Dictionary 是否排序",
+        "數值是否為 float"
+      ],
+      "answer": "兩個鍵是否參考同一個 List",
+      "explanation": "不同鍵可指向同一個可變物件，修改時兩組都看得到。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
+    },
+    {
+      "id": "python-mobile-v060-3",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.4",
+      "unit_id": "python-2-4",
+      "topic": "工程情境",
+      "type": "single_choice",
+      "question": "函式每次呼叫應建立獨立結果，卻意外保留前一次資料。最應檢查？",
+      "options": [
+        "是否用了可變預設參數",
+        "是否用了 return",
+        "函式名稱是否小寫",
+        "是否傳入 int"
+      ],
+      "answer": "是否用了可變預設參數",
+      "explanation": "預設 List 在定義時建立一次，可能跨呼叫共享。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
+    },
+    {
+      "id": "python-mobile-v060-4",
+      "lesson_id": "PYTHON-W01D02",
+      "section": "2.5",
+      "unit_id": "python-2-5",
+      "topic": "工程情境",
+      "type": "single_choice",
+      "question": "串流資料只能走訪一次，需要平均值。應如何處理？",
+      "options": [
+        "同一迴圈累積總和與筆數",
+        "先 sum 再走訪計數",
+        "假定 Generator 自動重設",
+        "每筆資料先轉字串"
+      ],
+      "answer": "同一迴圈累積總和與筆數",
+      "explanation": "一次走訪同時保存兩項統計狀態，空資料先檢查筆數。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     }
   ]
 }

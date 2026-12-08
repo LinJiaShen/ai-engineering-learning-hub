@@ -41,3 +41,8 @@ footer { font-size: 12px; color: #aebbd0; text-align: center; margin-top: 24px; 
 .path-step small { display: block; font-weight: 400; }
 .path-step:nth-child(3n) { margin-left: 12px; width: calc(100% - 12px); }
 .path-step:nth-child(3n + 1) { margin-left: 24px; width: calc(100% - 24px); }
+
+#question, #feedback, #desktopList p { white-space: pre-wrap; }
+#question { font-size: 18px; line-height: 1.55; }
+#desktopList details { margin: 10px 0; }
+#desktopList summary { cursor: pointer; color: #93c5fd; padding: 8px 0; }

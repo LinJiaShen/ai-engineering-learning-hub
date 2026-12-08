@@ -57,7 +57,9 @@ export function validateBank(bank) {
     if (!q.id || ids.has(q.id) || !types.includes(q.type) ||
         !q.question || !q.explanation || !q.lesson_id || !q.section ||
         !q.topic || (q.stage !== undefined &&
-        !['review', 'preview'].includes(q.stage))) throw new Error('Invalid question: ' + q.id);
+        !['review', 'preview'].includes(q.stage)) ||
+        (q.practice_mode !== undefined && !['mobile', 'desktop'].includes(q.practice_mode)) ||
+        (q.estimated_seconds !== undefined && (!Number.isInteger(q.estimated_seconds) || q.estimated_seconds < 1))) throw new Error('Invalid question: ' + q.id);
     ids.add(q.id);
     if (q.type === 'multiple_choice' || q.type === 'single_choice') {
       const answers = Array.isArray(q.answer) ? q.answer : [q.answer];

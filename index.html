@@ -16,24 +16,25 @@
       <h1>AI Learning Hub</h1><p>每天幾分鐘，透過短題強化記憶。</p></header>
     <p id="status" role="status">載入題庫中…</p>
     <section id="home" hidden>
-      <article><label for="subject">練習主題</label><select id="subject"><option value="cpp">C++</option><option value="python">Python</option><option value="ai">AI（課前預習）</option><option value="english">Technical English</option></select></article>
+      <article><label for="subject">練習主題</label><select id="subject"><option value="cpp">C++</option><option value="python">Python</option><option value="ai">AI / ML</option><option value="english">Technical English</option></select></article>
       <div class="stats">
         <div><small>題庫</small><strong id="total">0</strong></div>
         <div><small>正確率</small><strong id="accuracy">—</strong></div>
         <div><small>待補強</small><strong id="wrong">0</strong></div>
       </div>
-      <article><span class="eyebrow">LEARNING PATH</span><h2 id="pathTitle">C++ 學習闖關</h2><p>每關 5 題，章末 10 題，80% 通關。優先新題，保留部分錯題。</p><div id="path"></div></article>
+      <article><span class="eyebrow">LEARNING PATH</span><h2 id="pathTitle">C++ 學習闖關</h2><p>每關 5 題，章末 10 題，80% 通關；每次最多 2 道額外補強題。</p><div id="path"></div></article>
       <article><span class="eyebrow">DAILY SESSION</span><h2>今日複習</h2>
         <p>優先到期題目，穿插新題與已學知識。</p>
-        <button id="daily" class="primary">開始 10 題</button>
+        <button id="daily" class="primary">開始 5 題</button>
         <button id="mistakes">錯題練習</button>
       </article>
-      <article><span class="eyebrow">PREVIEW</span><h2>課前預習</h2><p>先認識接下來的觀念，不計入正式複習成績。共 <span id="previewCount">0</span> 題。</p><button id="preview">開始預習 10 題</button></article>
+      <article><span class="eyebrow">PREVIEW</span><h2>課前預習</h2><p>先認識接下來的觀念，不計入正式複習成績。共 <span id="previewCount">0</span> 題。</p><button id="preview">開始預習 5 題</button></article>
       <article><h2>課程題庫</h2>
         <label for="lesson">選擇章節</label><select id="lesson"><option value="all">全部已授課內容</option></select>
-        <button id="practice">章節練習（最多 10 題）</button>
-        <button id="all">完整題庫練習</button>
+        <button id="practice">章節練習（最多 5 題）</button>
+        <button id="all">全題庫抽練（最多 10 題）</button>
       </article>
+      <article><h2>電腦實作與推導</h2><p>較長或多步題目已從手機抽題池分流。共 <span id="desktopCount">0</span> 題；原有作答紀錄保留，這裡只閱讀、不計分。</p><div id="desktopList"></div></article>
       <article><h2>私人雲端同步</h2>
         <p id="syncStatus" role="status">尚未設定</p>
         <p>設定後，每次完成練習會自動同步所有待傳批次。未確認事件會留在本機，恢復網路後自動重試。</p>
@@ -69,7 +70,7 @@
       </article>
     </section>
     <section id="result" hidden><article><h2>本次練習完成</h2><p id="score" class="score"></p><p id="resultNote"></p><p id="resultSyncStatus" role="status" aria-live="polite"></p><button id="back" class="primary">返回首頁</button><button id="retry">練習本次錯題</button></article></section>
-    <footer>v0.5.3 · 無 AI API · 本機儲存 · C++ / Python / AI / English</footer>
+    <footer>v0.6.0 · 無 AI API · 本機儲存 · C++ / Python / AI / English</footer>
   </main>
   <script type="module" src="./js/app.mjs"></script>
 </body>

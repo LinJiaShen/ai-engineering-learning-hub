@@ -85,6 +85,8 @@ async function flushSync() {
 const $ = id => document.getElementById(id);
 let bank = [];
 let previewBank = [];
+let mobileBank = [];
+let desktopBank = [];
 let previewSession = false;
 let db;
 let state;
@@ -101,7 +103,7 @@ function show(view) {
 }
 
 function reviewPool() {
-  return allQuestions.filter(q => q.stage !== 'preview' || state.reviews[q.id]);
+  return mobileBank.filter(q => q.stage !== 'preview' || state.reviews[q.id]);
 }
 
 function renderPath() {
@@ -115,7 +117,7 @@ function renderPath() {
     panel.append(title);
     for (const unit of units) {
       const open = unlocked(unit, curriculum, state.path);
-      const level = mastery(state.path[unit.id], state.reviews, unitQuestions(allQuestions, unit));
+      const level = mastery(state.path[unit.id], state.reviews, unitQuestions(mobileBank, unit));
       const button = document.createElement('button');
       button.className = 'path-step ' + (level >= 2 ? 'done' : open ? '' : 'locked');
       const node = document.createElement('span');
@@ -160,7 +162,7 @@ function openLesson(unit, freePreview, retryIds = []) {
         await saveState(db, updated);
         state = updated;
       }
-      start(pathQuestions(subject === 'ai' && !freePreview ? bank : allQuestions, [unit], Math.random, state.reviews,
+      start(pathQuestions(subject === 'ai' && !freePreview ? bank : mobileBank, [unit], Math.random, state.reviews,
           state.seen, retryIds), unit, null, freePreview);
     } catch (error) {
       $('status').textContent = '儲存失敗：' + error.message;
@@ -173,7 +175,7 @@ function openLesson(unit, freePreview, retryIds = []) {
 function startChapter(chapter, retryIds = []) {
   const units = curriculum.lessons.filter(unit => String(unit.chapter) === String(chapter));
   if (!units.every(unit => state.path[unit.id]?.passed)) return;
-  start(pathQuestions(subject === 'ai' ? bank : allQuestions, units, Math.random, state.reviews,
+  start(pathQuestions(subject === 'ai' ? bank : mobileBank, units, Math.random, state.reviews,
       state.seen, retryIds), null, chapter);
 }
 
@@ -185,8 +187,10 @@ function selectSubject(id) {
   const catalog = catalogs[id];
   curriculum = catalog.curriculum;
   allQuestions = catalog.questions;
-  bank = allQuestions.filter(q => q.stage !== 'preview');
-  previewBank = allQuestions.filter(q => q.stage === 'preview');
+  mobileBank = allQuestions.filter(q => q.practice_mode !== 'desktop');
+  desktopBank = allQuestions.filter(q => q.practice_mode === 'desktop');
+  bank = mobileBank.filter(q => q.stage !== 'preview');
+  previewBank = mobileBank.filter(q => q.stage === 'preview');
   $('subject').value = id;
   $('pathTitle').textContent = subjects[id].label + ' 學習闖關';
   $('lesson').replaceChildren(new Option('全部已授課內容', 'all'));
@@ -207,11 +211,34 @@ function renderHome() {
   const attempts = records.reduce((sum, r) => sum + r.attempts, 0);
   const correct = records.reduce((sum, r) => sum + r.correct, 0);
   const wrong = records.filter(r => !r.lastCorrect).length;
-  $('total').textContent = allQuestions.length;
+  $('total').textContent = mobileBank.length;
+  $('desktopCount').textContent = desktopBank.length;
+  $('desktopList').replaceChildren();
+  for (const q of desktopBank) {
+    const detail = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = q.topic + ' · ' + q.id;
+    const prompt = document.createElement('p');
+    prompt.textContent = q.question;
+    detail.append(summary, prompt);
+    if (q.code) {
+      const code = document.createElement('pre');
+      code.textContent = q.code;
+      detail.append(code);
+    }
+    const solution = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = '完成紙筆推導或程式實驗後查看解析';
+    const answer = document.createElement('p');
+    answer.textContent = '答案：' + (Array.isArray(q.answer) ? q.answer.join('、') : q.answer) + '\n' + q.explanation;
+    solution.append(label, answer);
+    detail.append(solution);
+    $('desktopList').append(detail);
+  }
   $('previewCount').textContent = previewBank.length;
   $('accuracy').textContent = attempts ? Math.round(correct / attempts * 100) + '%' : '—';
   $('wrong').textContent = wrong;
-  $('mistakes').disabled = !wrong;
+  $('mistakes').disabled = !reviewPool().some(q => state.reviews[q.id]?.lastCorrect === false);
   $('history').textContent = '累計作答 ' + attempts + ' 題次，完成 ' +
       state.history.filter(item => (item.subject ?? 'cpp') === subject).length + ' 次測驗。';
   $('topics').replaceChildren();
@@ -348,10 +375,10 @@ $('answerForm').addEventListener('submit', async event => {
     if (!repairIds.has(q.id)) ++baseCorrect;
   } else {
     missed.push(q);
-    if ((activeUnit || activeChapter) && !repairIds.has(q.id)) {
+    if ((activeUnit || activeChapter) && !repairIds.has(q.id) && repairIds.size < 2) {
       const unit = activeUnit ?? curriculum.lessons.find(item =>
           unitQuestions(allQuestions, item).some(candidate => candidate.id === q.id));
-      const variation = unit && alternative(allQuestions, q, usedIds, unit, Math.random,
+      const variation = unit && alternative(subject === 'ai' && !pathPreview ? bank : mobileBank, q, usedIds, unit, Math.random,
           state.reviews, state.seen);
       if (variation) {
         queue.push(variation);
@@ -365,7 +392,10 @@ $('answerForm').addEventListener('submit', async event => {
       q.type === 'true_false' ? (q.answer === 'true' ? '正確' : '錯誤') : q.answer;
   $('feedback').className = correct ? 'correct' : 'incorrect';
   $('feedback').textContent = (correct ? '答對了。' : '答錯了。正確答案：' + answer + '。') +
-      ' ' + q.explanation + (!correct && (activeUnit || activeChapter) ? ' 補救：' + (activeUnit ?? curriculum.lessons.find(item => unitQuestions(allQuestions, item).some(candidate => candidate.id === q.id)))?.lesson : '');
+      '\n\n' + q.explanation;
+  if (!correct && (activeUnit || activeChapter)) {
+    $('feedback').textContent += '\n\n需要更多說明？回首頁開啟對應單元教材。';
+  }
   $('feedback').hidden = false;
   $('submit').hidden = true;
   $('next').hidden = false;
@@ -427,14 +457,14 @@ $('next').addEventListener('click', async () => {
   }
 });
 
-$('daily').onclick = () => start(chooseQuestions(reviewPool(), state.reviews), null, null, false, 'daily');
-$('preview').onclick = () => start(chooseQuestions(previewBank, {}, 'daily', 10));
-$('mistakes').onclick = () => start(chooseQuestions(reviewPool(), state.reviews, 'wrong'), null, null, false, 'wrong');
-$('all').onclick = () => start(chooseQuestions(bank, state.reviews, 'all'), null, null, false, 'all');
+$('daily').onclick = () => start(chooseQuestions(reviewPool(), state.reviews, 'daily', 5), null, null, false, 'daily');
+$('preview').onclick = () => start(chooseQuestions(previewBank, {}, 'daily', 5));
+$('mistakes').onclick = () => start(chooseQuestions(reviewPool(), state.reviews, 'wrong', 5), null, null, false, 'wrong');
+$('all').onclick = () => start(chooseQuestions(bank, state.reviews, 'daily', 10), null, null, false, 'all');
 $('practice').onclick = () => {
   const selected = $('lesson').value;
   const items = selected === 'all' ? bank : bank.filter(q => q.section === selected);
-  start(chooseQuestions(items, state.reviews));
+  start(chooseQuestions(items, state.reviews, 'daily', 5));
 };
 $('exit').onclick = () => {
   if (!saving && confirm('結束本次練習？正式複習已回答的題目仍會保留，預習不計入正式紀錄。')) renderHome();

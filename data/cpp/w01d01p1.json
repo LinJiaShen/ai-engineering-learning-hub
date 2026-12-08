@@ -16,7 +16,9 @@
         "8",
         "16"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-002",
@@ -33,7 +35,9 @@
         "2",
         "4",
         "16"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-003",
@@ -41,9 +45,9 @@
       "section": "1.1",
       "topic": "指標",
       "type": "single_choice",
-      "question": "在 LP64 Linux 環境中，sizeof(ptr) 的數值是多少？",
+      "question": "在指標為 8 bytes 的 64-bit Linux 環境，以下 sizeof(ptr) 的結果？",
       "answer": "8",
-      "explanation": "指標本身儲存位址，不等於指向物件的大小。",
+      "explanation": "sizeof(ptr) 衡量指標自身，不是 float 的大小。",
       "code": "float weight = 0.5f;\nfloat* ptr = &weight;\nstd::cout << sizeof(ptr);",
       "stage": "review",
       "options": [
@@ -51,7 +55,9 @@
         "2",
         "4",
         "16"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-004",
@@ -59,9 +65,9 @@
       "section": "1.1",
       "topic": "指標",
       "type": "single_choice",
-      "question": "在 LP64 Linux 環境中，輸出為何？",
+      "question": "假設 float 為 4 bytes，以下輸出為何？",
       "answer": "4",
-      "explanation": "sizeof(*ptr) 取 float 型別大小，不執行解參考。",
+      "explanation": "sizeof(*ptr) 衡量 float 型別大小，不會實際讀取物件。",
       "code": "float weight = 0.5f;\nfloat* ptr = &weight;\nstd::cout << sizeof(*ptr);",
       "stage": "review",
       "options": [
@@ -69,7 +75,9 @@
         "1",
         "8",
         "16"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-005",
@@ -87,7 +95,9 @@
         "10",
         "20",
         "80"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-006",
@@ -104,7 +114,9 @@
         "std::int32_t",
         "std::int64_t"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-007",
@@ -115,7 +127,9 @@
       "question": "float 能表示約 10¹⁸ 的數值，所以能精確儲存此量級的每一個整數。",
       "answer": "false",
       "explanation": "可表示的數值範圍與有效位數是不同概念。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-008",
@@ -132,7 +146,9 @@
         "std::int16_t",
         "float"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-009",
@@ -149,7 +165,9 @@
         "先整數相減，再將時間差轉為 double",
         "先各自除以整數 1000000000 再相減"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-010",
@@ -166,7 +184,9 @@
         "127",
         "256",
         "128"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-011",
@@ -183,7 +203,9 @@
         "14",
         "20",
         "26"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-012",
@@ -200,7 +222,9 @@
         "127",
         "128",
         "130"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-013",
@@ -217,7 +241,9 @@
         "192",
         "227",
         "240"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-014",
@@ -234,7 +260,9 @@
         "-8",
         "-32",
         "-112"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-015",
@@ -251,7 +279,9 @@
         "-6",
         "-126",
         "122"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-016",
@@ -268,7 +298,9 @@
         "128",
         "-127",
         "-256"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-017",
@@ -285,7 +317,9 @@
         "10011001",
         "11100110",
         "11111001"
-      ]
+      ],
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-018",
@@ -302,7 +336,9 @@
         "10010010",
         "11101101",
         "11110010"
-      ]
+      ],
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-019",
@@ -319,7 +355,9 @@
         "正數比負數多一個",
         "二補數有兩種零"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-020",
@@ -337,7 +375,9 @@
         "128",
         "127",
         "255"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-021",
@@ -345,10 +385,12 @@
       "section": "1.2",
       "topic": "函式回傳",
       "type": "true_false",
-      "question": "C++17 中，一般回傳 int 的函式執行到結尾而沒有 return，具有未定義行為。",
+      "question": "C++17 中，非 main、非 coroutine 的一般 int 回傳函式，若執行到結尾未回傳，是否為未定義行為？",
       "answer": "true",
-      "explanation": "非 main 的普通非 void 函式流出結尾且未回傳數值，屬於 UB。",
-      "stage": "review"
+      "explanation": "非 void 的一般函式執行到結尾未回傳會造成 UB；main 是例外。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-022",
@@ -365,7 +407,9 @@
         "-128",
         "-1"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-023",
@@ -383,7 +427,9 @@
         "Direct-list Initialization"
       ],
       "code": "int count = 5;",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-024",
@@ -401,7 +447,9 @@
         "Default Initialization"
       ],
       "code": "int index{5};",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-025",
@@ -419,7 +467,9 @@
         "Definition"
       ],
       "code": "int index{5};\nindex = 10;",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-026",
@@ -427,10 +477,12 @@
       "section": "1.3",
       "topic": "初始化",
       "type": "true_false",
-      "question": "C++17 中，在函式內單純宣告 int count; 就會造成未定義行為。",
+      "question": "C++17 中，在函式內單純宣告未初始化的區域 int count; 是否立即造成 UB？",
       "answer": "false",
-      "explanation": "宣告本身合法；在賦予確定數值前讀取其不確定數值才有問題。",
-      "stage": "review"
+      "explanation": "宣告本身合法；讀取不確定的 int 值才會造成 UB。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-027",
@@ -448,7 +500,9 @@
         "沒有，區域 int 一律預設為零"
       ],
       "code": "int GetCount() {\n  int count;\n  count = 20;\n  return count;\n}",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-028",
@@ -466,7 +520,9 @@
         "1",
         "未定義",
         "無法編譯"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-029",
@@ -484,7 +540,9 @@
         "執行時才會出現 UB"
       ],
       "code": "int value{10.5};",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-030",
@@ -502,7 +560,9 @@
         "4",
         "3.9",
         "無法編譯"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-031",
@@ -510,16 +570,18 @@
       "section": "1.4",
       "topic": "無號回繞",
       "type": "single_choice",
-      "question": "32-bit unsigned int 的 0U - 1 結果？",
+      "question": "32-bit unsigned int 的 0U - 1 結果？（範圍 0～4294967295）",
       "answer": "4294967295",
-      "explanation": "無號算術採模 2³²，−1 對應 4294967295。",
+      "explanation": "無號算術依模 2^32 回繞，0 減 1 得到最大值。",
       "stage": "review",
       "options": [
         "4294967295",
         "0",
         "1",
         "2147483647"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-032",
@@ -527,16 +589,18 @@
       "section": "1.4",
       "topic": "無號回繞",
       "type": "single_choice",
-      "question": "32-bit unsigned int 的 3U - 5 結果？",
+      "question": "32-bit unsigned int 的 3U - 5 結果？（最大值 4294967295）",
       "answer": "4294967294",
-      "explanation": "−2 mod 2³² = 4294967294。",
+      "explanation": "數學結果 −2 依模 2^32 回繞為最大值減 1。",
       "stage": "review",
       "options": [
         "4294967294",
         "0",
         "2",
         "4294967295"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-033",
@@ -544,16 +608,18 @@
       "section": "1.4",
       "topic": "無號回繞",
       "type": "single_choice",
-      "question": "32-bit unsigned int 的 4294967295U + 3 結果？",
+      "question": "32-bit unsigned int 最大值為 4294967295，最大值加 3 的結果？",
       "answer": "2",
-      "explanation": "4294967298 mod 4294967296 = 2。",
+      "explanation": "最大值加 1 回到 0，再加 2 得 2。",
       "stage": "review",
       "options": [
         "2",
         "0",
         "1",
         "3"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-034",
@@ -564,7 +630,9 @@
       "question": "C++17 保證 32-bit int 的 INT_MAX + 1 回繞為 INT_MIN。",
       "answer": "false",
       "explanation": "有號算術溢位為未定義行為，不可依賴硬體的二補數回繞。",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-035",
@@ -582,7 +650,9 @@
         "由標準保證擲出例外"
       ],
       "code": "int value = -2147483647 - 1;\nvalue = value - 1;",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-036",
@@ -600,7 +670,9 @@
         "double"
       ],
       "code": "std::uint8_t a = 180, b = 90;\nauto result = a + b;",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-037",
@@ -618,7 +690,9 @@
         "44",
         "255",
         "0"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-038",
@@ -636,7 +710,9 @@
         "300",
         "255",
         "0"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-039",
@@ -654,7 +730,9 @@
         "-50",
         "0",
         "50"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-040",
@@ -671,7 +749,9 @@
         "最小正次正常數",
         "0"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-041",
@@ -688,7 +768,9 @@
         "1.0 × 10⁻⁴⁸",
         "2.2 × 10⁻³⁰⁸"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-042",
@@ -705,7 +787,9 @@
         "300",
         "0"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-043",
@@ -713,9 +797,9 @@
       "section": "1.4",
       "topic": "飽和運算",
       "type": "single_choice",
-      "question": "亮度調整需要先以 int 計算。選擇正確運算子。",
+      "question": "在 32-bit int 環境，pixel 為 uint8_t，offset 為 −255～255 的 int。亮度調整缺少哪個運算子？",
       "answer": "+",
-      "explanation": "offset 已包含正負號，因此應使用 pixel + offset。",
+      "explanation": "offset 已含正負方向，直接相加即可。",
       "code": "const int result = pixel ____ offset;",
       "stage": "review",
       "options": [
@@ -723,7 +807,9 @@
         "-",
         "*",
         "/"
-      ]
+      ],
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-044",
@@ -731,9 +817,9 @@
       "section": "1.4",
       "topic": "飽和運算",
       "type": "single_choice",
-      "question": "以下亮度調整程式哪個敘述是主要邏輯錯誤？",
+      "question": "在 32-bit int 環境，pixel 為 uint8_t，offset 為 −255～255 的 int。下列飽和亮度調整有何邏輯錯誤？",
       "answer": "下限判斷使用減法，而非同一個 result",
-      "explanation": "應先算 pixel + offset，再針對同一個 int 結果檢查上下限。",
+      "explanation": "上下限應檢查同一個 pixel + offset；減法會反轉 offset 的作用。",
       "options": [
         "offset 使用 int",
         "上限設定為 255",
@@ -741,7 +827,9 @@
         "回傳型別為 uint8_t"
       ],
       "code": "if (pixel + offset > 255) return 255;\nif (pixel - offset < 0) return 0;\nreturn pixel + offset;",
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-045",
@@ -749,16 +837,18 @@
       "section": "1.4",
       "topic": "飽和運算",
       "type": "single_choice",
-      "question": "亮度調整中，為什麼中間結果應使用 int 而非 uint8_t？",
+      "question": "pixel 為 uint8_t、offset 為 −255～255 的 int；為何以 32-bit int 保存亮度中間結果？",
       "answer": "保留負值與大於 255 的結果，才能先檢查上下限",
-      "explanation": "過早轉為 uint8_t 會失去原始數值，無法可靠地進行飽和判斷。",
+      "explanation": "先保留負數與超過 255 的值，才能限制上下限再轉回 uint8_t。",
       "options": [
         "uint8_t 無法參與加法",
         "int 永遠比 uint8_t 快",
         "保留負值與大於 255 的結果，才能先檢查上下限",
         "uint8_t 會自動將負數變成 0"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-046",
@@ -766,20 +856,22 @@
       "section": "1.4",
       "topic": "飽和運算",
       "type": "multiple_choice",
-      "question": "若要正確實作 8-bit 像素飽和亮度調整，應具備哪些步驟？",
+      "question": "32-bit int 環境，uint8_t 像素加上 −255～255 的 int offset。哪些步驟可安全實作飽和亮度調整？",
       "answer": [
         "以 int 計算 pixel + offset",
         "先檢查結果是否小於 0 或大於 255",
         "範圍安全後才轉回 uint8_t"
       ],
-      "explanation": "先保留完整結果，再限制上下界，最後轉換。",
+      "explanation": "先以 int 計算，再限制至 0～255，最後轉回 uint8_t。",
       "options": [
         "以 int 計算 pixel + offset",
         "先檢查結果是否小於 0 或大於 255",
         "先轉成 uint8_t 再檢查範圍",
         "範圍安全後才轉回 uint8_t"
       ],
-      "stage": "review"
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-047",
@@ -796,7 +888,9 @@
         "float 是 double 的兩倍",
         "取決於數值大小"
       ],
-      "explanation": "float 通常 4 bytes，double 8 bytes。"
+      "explanation": "float 通常 4 bytes，double 8 bytes。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-048",
@@ -813,7 +907,9 @@
         "int 4、float 8 bytes",
         "int 8、float 4 bytes"
       ],
-      "explanation": "兩者常占 4 bytes，但位元解讀方式不同。"
+      "explanation": "兩者常占 4 bytes，但位元解讀方式不同。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "cpp-w01d01p1-049",
@@ -830,7 +926,9 @@
         "分別 4 和 8",
         "都是 4 bytes"
       ],
-      "explanation": "此環境中指標大小相同，與指向型別大小不同。"
+      "explanation": "此環境中指標大小相同，與指向型別大小不同。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-050",
@@ -847,7 +945,9 @@
         "sizeof(&ptr)",
         "sizeof(void*)"
       ],
-      "explanation": "sizeof(*ptr) 依解參考運算式的型別決定大小。"
+      "explanation": "sizeof(*ptr) 依解參考運算式的型別決定大小。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-051",
@@ -864,7 +964,9 @@
         "4",
         "16"
       ],
-      "explanation": "double 通常為 8 bytes。"
+      "explanation": "double 通常為 8 bytes。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-052",
@@ -881,7 +983,9 @@
         "4",
         "16"
       ],
-      "explanation": "陣列大小為元素個數乘元素大小。"
+      "explanation": "陣列大小為元素個數乘元素大小。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-053",
@@ -898,7 +1002,9 @@
         "數值範圍只到 255",
         "只能儲存小數"
       ],
-      "explanation": "可表示範圍大不代表每個整數都能精確表示。"
+      "explanation": "可表示範圍大不代表每個整數都能精確表示。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-054",
@@ -915,7 +1021,9 @@
         "Universal",
         "Unit"
       ],
-      "explanation": "u 表示無號整數。"
+      "explanation": "u 表示無號整數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-055",
@@ -932,7 +1040,9 @@
         "最大值 64",
         "64 個有效十進位數字"
       ],
-      "explanation": "固定寬度整數型別名稱中的數字代表位元數。"
+      "explanation": "固定寬度整數型別名稱中的數字代表位元數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-056",
@@ -949,7 +1059,9 @@
         "<cmath>",
         "<string>"
       ],
-      "explanation": "std::int64_t、std::uint8_t 等定義於 <cstdint>。"
+      "explanation": "std::int64_t、std::uint8_t 等定義於 <cstdint>。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-057",
@@ -966,7 +1078,9 @@
         "10000000",
         "01111111"
       ],
-      "explanation": "255 − 256 = −1。"
+      "explanation": "255 − 256 = −1。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-058",
@@ -983,7 +1097,9 @@
         "00000000",
         "01111111"
       ],
-      "explanation": "最高位元權重為 −128，其餘為零。"
+      "explanation": "最高位元權重為 −128，其餘為零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-059",
@@ -1000,7 +1116,9 @@
         "10000000",
         "11111110"
       ],
-      "explanation": "最高位元為零，其餘七位為一，值為 127。"
+      "explanation": "最高位元為零，其餘七位為一，值為 127。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-060",
@@ -1017,7 +1135,9 @@
         "其餘位元直接表示絕對值",
         "一定為 -128"
       ],
-      "explanation": "最高位元具有負權重，不能把其餘位元直接當絕對值。"
+      "explanation": "最高位元具有負權重，不能把其餘位元直接當絕對值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-061",
@@ -1034,7 +1154,9 @@
         "3 種",
         "取決於正負號"
       ],
-      "explanation": "二補數只有一個零，沒有負零。"
+      "explanation": "二補數只有一個零，沒有負零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-062",
@@ -1051,7 +1173,9 @@
         "Unsigned 一定是 Signed 的兩倍",
         "Signed 一定為負"
       ],
-      "explanation": "最高位元為零時，兩種權重公式相同。"
+      "explanation": "最高位元為零時，兩種權重公式相同。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "cpp-w01d01p1-063",
@@ -1068,7 +1192,9 @@
         "2",
         "128"
       ],
-      "explanation": "最右側為 2⁰。"
+      "explanation": "最右側為 2⁰。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-064",
@@ -1085,7 +1211,9 @@
         "-U",
         "U + 256"
       ],
-      "explanation": "最高位元為一時，二補數解讀等於 U − 2⁸。"
+      "explanation": "最高位元為一時，二補數解讀等於 U − 2⁸。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-065",
@@ -1102,7 +1230,9 @@
         "int x{5};",
         "x = 5;"
       ],
-      "explanation": "以圓括號初始化新 int 物件。"
+      "explanation": "以圓括號初始化新 int 物件。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-066",
@@ -1119,7 +1249,9 @@
         "int x(5);",
         "x = 5;"
       ],
-      "explanation": "等號加大括號是複製串列初始化。"
+      "explanation": "等號加大括號是複製串列初始化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-067",
@@ -1136,7 +1268,9 @@
         "是否使用整數",
         "是否使用分號"
       ],
-      "explanation": "初始化設定新物件的初始狀態，賦值修改既有物件。"
+      "explanation": "初始化設定新物件的初始狀態，賦值修改既有物件。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-068",
@@ -1154,7 +1288,9 @@
         "Default Initialization"
       ],
       "explanation": "y 已存在，即使右側使用大括號仍為賦值。",
-      "code": "int y{1};\ny = {2};"
+      "code": "int y{1};\ny = {2};",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-w01d01p1-069",
@@ -1171,7 +1307,9 @@
         "宣告 x",
         "取得 sizeof(x)"
       ],
-      "explanation": "讀取未初始化的普通區域 int 值會造成 UB。"
+      "explanation": "讀取未初始化的普通區域 int 值會造成 UB。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-070",
@@ -1188,7 +1326,9 @@
         "1",
         "取決於先前記憶體"
       ],
-      "explanation": "空串列初始化 int 為零。"
+      "explanation": "空串列初始化 int 為零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-071",
@@ -1205,7 +1345,9 @@
         "int x(2.5);",
         "int x = static_cast<int>(2.5);"
       ],
-      "explanation": "串列初始化禁止浮點到整數窄化。"
+      "explanation": "串列初始化禁止浮點到整數窄化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "cpp-w01d01p1-072",
@@ -1222,7 +1364,9 @@
         "UINT_MAX",
         "負數"
       ],
-      "explanation": "無號算術依模 2^N 回繞。"
+      "explanation": "無號算術依模 2^N 回繞。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-073",
@@ -1239,7 +1383,9 @@
         "-1（有號整數）",
         "Undefined Behavior"
       ],
-      "explanation": "無號整數從零減一回繞至最大值。"
+      "explanation": "無號整數從零減一回繞至最大值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-074",
@@ -1256,7 +1402,9 @@
         "N",
         "2^(N-1)"
       ],
-      "explanation": "可表示值有 2^N 種。"
+      "explanation": "可表示值有 2^N 種。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-075",
@@ -1273,7 +1421,9 @@
         "保證 0",
         "保證擲出例外"
       ],
-      "explanation": "有號算術超出其運算型別範圍屬於 UB。"
+      "explanation": "有號算術超出其運算型別範圍屬於 UB。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-076",
@@ -1290,7 +1440,9 @@
         "回傳之後",
         "不必檢查"
       ],
-      "explanation": "先避免 UB，不能依靠已溢位結果判斷。"
+      "explanation": "先避免 UB，不能依靠已溢位結果判斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-077",
@@ -1307,7 +1459,9 @@
         "unsigned int",
         "int8_t"
       ],
-      "explanation": "兩個運算元先提升至 int。"
+      "explanation": "兩個運算元先提升至 int。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-078",
@@ -1324,7 +1478,9 @@
         "uint16_t",
         "unsigned int"
       ],
-      "explanation": "auto 推導運算式型別，而不是原始變數型別。"
+      "explanation": "auto 推導運算式型別，而不是原始變數型別。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "cpp-w01d01p1-079",
@@ -1341,7 +1497,9 @@
         "-1",
         "128"
       ],
-      "explanation": "無號目的型別依模 256 轉換。"
+      "explanation": "無號目的型別依模 256 轉換。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-080",
@@ -1358,7 +1516,9 @@
         "256",
         "Undefined Behavior"
       ],
-      "explanation": "256 mod 256 = 0。"
+      "explanation": "256 mod 256 = 0。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-081",
@@ -1375,7 +1535,9 @@
         "只有在 32-bit 系統才相同",
         "由編譯器隨機決定"
       ],
-      "explanation": "無號轉換是模數運算，飽和限制需要明確實作。"
+      "explanation": "無號轉換是模數運算，飽和限制需要明確實作。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-082",
@@ -1392,7 +1554,9 @@
         "pixel * offset",
         "abs(offset)"
       ],
-      "explanation": "加上有號 offset 即可同時處理增亮與減暗。"
+      "explanation": "加上有號 offset 即可同時處理增亮與減暗。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-083",
@@ -1409,7 +1573,9 @@
         "計算 → 轉換 → 檢查",
         "只檢查上限"
       ],
-      "explanation": "過早轉為 uint8_t 可能失去原始結果。"
+      "explanation": "過早轉為 uint8_t 可能失去原始結果。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-084",
@@ -1426,7 +1592,9 @@
         "整數變成負數",
         "所有浮點除法"
       ],
-      "explanation": "過小的數值可能進入次正常區域或捨入成零。"
+      "explanation": "過小的數值可能進入次正常區域或捨入成零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-085",
@@ -1443,7 +1611,9 @@
         "否，必定變成無限大",
         "是，必定產生 UB"
       ],
-      "explanation": "支援 gradual underflow 時仍有次正常數。"
+      "explanation": "支援 gradual underflow 時仍有次正常數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-086",
@@ -1460,7 +1630,9 @@
         "讓機率必定等於一",
         "消除所有浮點誤差"
       ],
-      "explanation": "對數域運算可避免直接計算極小乘積。"
+      "explanation": "對數域運算可避免直接計算極小乘積。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-087",
@@ -1477,7 +1649,9 @@
         "改變變數名稱",
         "重新配置記憶體"
       ],
-      "explanation": "隱式轉型不需要明寫轉型運算子。"
+      "explanation": "隱式轉型不需要明寫轉型運算子。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-088",
@@ -1495,7 +1669,9 @@
         "沒有轉換"
       ],
       "explanation": "整數常值 5 隱式轉為 double。",
-      "code": "double x = 5;"
+      "code": "double x = 5;",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-089",
@@ -1512,7 +1688,9 @@
         "int",
         "long double"
       ],
-      "explanation": "f 後綴指定 float。"
+      "explanation": "f 後綴指定 float。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-090",
@@ -1529,7 +1707,9 @@
         "int",
         "long double"
       ],
-      "explanation": "一般十進位浮點常值預設為 double。"
+      "explanation": "一般十進位浮點常值預設為 double。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-091",
@@ -1546,7 +1726,9 @@
         "3",
         "-3.8"
       ],
-      "explanation": "可表示的浮點轉整數會朝零截斷。"
+      "explanation": "可表示的浮點轉整數會朝零截斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-092",
@@ -1563,7 +1745,9 @@
         "float",
         "unsigned int"
       ],
-      "explanation": "一般算術轉換將 int 轉為 double。"
+      "explanation": "一般算術轉換將 int 轉為 double。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-093",
@@ -1580,7 +1764,9 @@
         "Undefined Behavior",
         "編譯錯誤"
       ],
-      "explanation": "同等級 signed 與 unsigned 混合比較時，int 轉為 unsigned int。"
+      "explanation": "同等級 signed 與 unsigned 混合比較時，int 轉為 unsigned int。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-094",
@@ -1597,7 +1783,9 @@
         "value = 3;",
         "sizeof(value)"
       ],
-      "explanation": "static_cast 明確表達型別轉換意圖。"
+      "explanation": "static_cast 明確表達型別轉換意圖。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-095",
@@ -1614,7 +1802,9 @@
         "3.9",
         "Undefined Behavior"
       ],
-      "explanation": "浮點轉整數朝零截斷，且本例結果可表示。"
+      "explanation": "浮點轉整數朝零截斷，且本例結果可表示。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-096",
@@ -1631,7 +1821,9 @@
         "一定擲出例外",
         "一定編譯失敗"
       ],
-      "explanation": "明確轉型不等於範圍檢查；無號轉換仍依模 256。"
+      "explanation": "明確轉型不等於範圍檢查；無號轉換仍依模 256。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-097",
@@ -1648,7 +1840,9 @@
         "符合，因為 int 會提升",
         "執行時才判斷"
       ],
-      "explanation": "串列初始化禁止浮點到整數，即使數值恰為整數。"
+      "explanation": "串列初始化禁止浮點到整數，即使數值恰為整數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-w01d01p1-098",
@@ -1665,7 +1859,9 @@
         "不符合，255 為有號常值",
         "只在執行期判斷"
       ],
-      "explanation": "整數常值運算式若可由目的型別精確表示，適用窄化例外。"
+      "explanation": "整數常值運算式若可由目的型別精確表示，適用窄化例外。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "cpp-w01d01p1-099",
@@ -1682,7 +1878,9 @@
         "符合，並飽和為 255",
         "執行時才發生 UB"
       ],
-      "explanation": "串列初始化禁止此窄化轉換。"
+      "explanation": "串列初始化禁止此窄化轉換。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-100",
@@ -1699,7 +1897,9 @@
         "數值是偶數",
         "sizeof(int) 等於 sizeof(uint8_t)"
       ],
-      "explanation": "只有範圍內整數能保留原數值。"
+      "explanation": "只有範圍內整數能保留原數值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-101",
@@ -1716,7 +1916,9 @@
         "static_cast 保證沒有資訊損失",
         "安全轉型不需要檢查"
       ],
-      "explanation": "轉型語法本身不保證無資訊損失。"
+      "explanation": "轉型語法本身不保證無資訊損失。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-w01d01p1-102",
@@ -1733,7 +1935,9 @@
         "bool",
         "int8_t"
       ],
-      "explanation": "總和最多 510，int 可保留中間結果。"
+      "explanation": "總和最多 510，int 可保留中間結果。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-103",
@@ -1751,7 +1955,9 @@
         "陣列長度"
       ],
       "explanation": "陣列索引從零開始。",
-      "unit_id": "2-1"
+      "unit_id": "2-1",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-104",
@@ -1769,7 +1975,9 @@
         "-1"
       ],
       "explanation": "合法索引為 0～4。",
-      "unit_id": "2-2"
+      "unit_id": "2-2",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-w01d01p1-105",
@@ -1787,7 +1995,9 @@
         "i == N"
       ],
       "explanation": "i < N 避免存取索引 N。",
-      "unit_id": "2-4"
+      "unit_id": "2-4",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-106",
@@ -1805,7 +2015,9 @@
         "自動擴充陣列"
       ],
       "explanation": "內建陣列不提供自動範圍檢查。",
-      "unit_id": "2-2"
+      "unit_id": "2-2",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-w01d01p1-107",
@@ -1823,7 +2035,9 @@
         "跳出迴圈"
       ],
       "explanation": "前置遞增將變數增加一。",
-      "unit_id": "2-3"
+      "unit_id": "2-3",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-108",
@@ -1841,7 +2055,9 @@
         "結束整個程式"
       ],
       "explanation": "break 結束最近一層適用的迴圈。",
-      "unit_id": "2-3"
+      "unit_id": "2-3",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-w01d01p1-109",
@@ -1858,7 +2074,9 @@
         "只能儲存整數",
         "只能使用字串索引"
       ],
-      "explanation": "list 是可變的序列。"
+      "explanation": "list 是可變的序列。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-110",
@@ -1875,7 +2093,9 @@
         "記憶體位址",
         "函式名稱"
       ],
-      "explanation": "dict 儲存鍵值對。"
+      "explanation": "dict 儲存鍵值對。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-111",
@@ -1892,7 +2112,9 @@
         "將 x 放到索引 0",
         "將 list 轉為 tuple"
       ],
-      "explanation": "append 修改原本的 list。"
+      "explanation": "append 修改原本的 list。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-112",
@@ -1909,7 +2131,9 @@
         "function",
         "define"
       ],
-      "explanation": "def 用來定義函式。"
+      "explanation": "def 用來定義函式。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-113",
@@ -1926,7 +2150,9 @@
         "False",
         "空字串"
       ],
-      "explanation": "執行到函式結尾會回傳 None。"
+      "explanation": "執行到函式結尾會回傳 None。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-114",
@@ -1943,7 +2169,9 @@
         "只有模型參數",
         "只有測試結果"
       ],
-      "explanation": "監督式學習利用輸入與目標之間的關係訓練模型。"
+      "explanation": "監督式學習利用輸入與目標之間的關係訓練模型。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-115",
@@ -1960,7 +2188,9 @@
         "Clustering",
         "Dimensionality Reduction"
       ],
-      "explanation": "房價通常是連續數值預測。"
+      "explanation": "房價通常是連續數值預測。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-116",
@@ -1977,7 +2207,9 @@
         "Clustering",
         "PCA"
       ],
-      "explanation": "目標為兩個離散類別。"
+      "explanation": "目標為兩個離散類別。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-117",
@@ -1994,7 +2226,9 @@
         "直接增加資料筆數",
         "指定硬體記憶體"
       ],
-      "explanation": "損失提供模型最佳化的目標。"
+      "explanation": "損失提供模型最佳化的目標。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-w01d01p1-118",
@@ -2011,7 +2245,9 @@
         "直接取代訓練集",
         "反覆調整模型直到測試滿分"
       ],
-      "explanation": "測試資料應保持獨立，避免評估偏差。"
+      "explanation": "測試資料應保持獨立，避免評估偏差。",
+      "practice_mode": "desktop",
+      "estimated_seconds": 90
     },
     {
       "id": "cpp-path-1-5-001",
@@ -2029,7 +2265,9 @@
         "double x = 7.0;",
         "int x{7};"
       ],
-      "explanation": "整數 7 隱式轉成 double。"
+      "explanation": "整數 7 隱式轉成 double。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-path-1-7-002",
@@ -2047,7 +2285,9 @@
         "-1",
         "1"
       ],
-      "explanation": "飽和運算將負數限制至下限 0。"
+      "explanation": "飽和運算將負數限制至下限 0。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-path-1-7-003",
@@ -2065,7 +2305,9 @@
         "256",
         "1"
       ],
-      "explanation": "飽和運算將超出上限的數值限制為 255。"
+      "explanation": "飽和運算將超出上限的數值限制為 255。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-path-1-7-004",
@@ -2083,7 +2325,9 @@
         "一律回傳 0",
         "先減去 256"
       ],
-      "explanation": "範圍內不需要飽和修正。"
+      "explanation": "範圍內不需要飽和修正。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-path-1-7-005",
@@ -2101,7 +2345,9 @@
         "bool result",
         "int8_t result"
       ],
-      "explanation": "int 可保留負值與超過 255 的值。"
+      "explanation": "int 可保留負值與超過 255 的值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-path-1-7-006",
@@ -2119,7 +2365,9 @@
         "強迫編譯器使用 SIMD",
         "讓 int 變成 8 bits"
       ],
-      "explanation": "先轉型可能回繞，讓後續判斷失效。"
+      "explanation": "先轉型可能回繞，讓後續判斷失效。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-path-2-1-007",
@@ -2137,7 +2385,9 @@
         "連續但各元素型別任意",
         "只儲存指標"
       ],
-      "explanation": "內建陣列包含連續的同型別元素。"
+      "explanation": "內建陣列包含連續的同型別元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-path-2-1-008",
@@ -2155,7 +2405,9 @@
         "5",
         "0"
       ],
-      "explanation": "方括號中的 4 是元素數。"
+      "explanation": "方括號中的 4 是元素數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-path-2-1-009",
@@ -2173,7 +2425,9 @@
         "2",
         "3"
       ],
-      "explanation": "第一個元素索引為零。"
+      "explanation": "第一個元素索引為零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-path-2-1-010",
@@ -2191,7 +2445,9 @@
         "第一個為 3",
         "全部不確定"
       ],
-      "explanation": "空串列初始化使 int 元素為零。"
+      "explanation": "空串列初始化使 int 元素為零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-path-2-1-011",
@@ -2209,7 +2465,9 @@
         "可以，使用 a.append",
         "可以，索引越界即可"
       ],
-      "explanation": "內建陣列大小固定。"
+      "explanation": "內建陣列大小固定。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-path-2-2-012",
@@ -2227,7 +2485,9 @@
         "-1",
         "5"
       ],
-      "explanation": "合法索引為 0～3。"
+      "explanation": "合法索引為 0～3。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-path-2-2-013",
@@ -2245,7 +2505,9 @@
         "保證回傳 0",
         "保證回到第一個元素"
       ],
-      "explanation": "內建陣列沒有自動邊界檢查。"
+      "explanation": "內建陣列沒有自動邊界檢查。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-path-2-2-014",
@@ -2263,7 +2525,9 @@
         "4",
         "8"
       ],
-      "explanation": "3 個 int 共 12 bytes。"
+      "explanation": "3 個 int 共 12 bytes。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-path-2-2-015",
@@ -2281,7 +2545,9 @@
         "4 與 4",
         "16 與 16"
       ],
-      "explanation": "陣列包含四個 int；指標通常為 8 bytes。"
+      "explanation": "陣列包含四個 int；指標通常為 8 bytes。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-path-2-2-016",
@@ -2299,7 +2565,9 @@
         "是，索引包含 5",
         "否，最後一個是 a[6]"
       ],
-      "explanation": "索引從零開始。"
+      "explanation": "索引從零開始。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-path-2-3-017",
@@ -2317,7 +2585,9 @@
         "離開最近一層迴圈",
         "重設所有變數"
       ],
-      "explanation": "continue 略過目前迭代剩餘部分。"
+      "explanation": "continue 略過目前迭代剩餘部分。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-path-2-3-018",
@@ -2335,7 +2605,9 @@
         "只在程式結束時",
         "永遠不判斷"
       ],
-      "explanation": "while 是前測式迴圈。"
+      "explanation": "while 是前測式迴圈。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-path-2-3-019",
@@ -2354,7 +2626,9 @@
         "4"
       ],
       "explanation": "i 依序為 0、1、2。",
-      "code": "for (int i = 0; i < 3; ++i) {}"
+      "code": "for (int i = 0; i < 3; ++i) {}",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-path-2-3-020",
@@ -2372,7 +2646,9 @@
         "i < 5",
         "for"
       ],
-      "explanation": "第三個子句是每次迭代的更新式。"
+      "explanation": "第三個子句是每次迭代的更新式。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-path-2-4-021",
@@ -2390,7 +2666,9 @@
         "必定無法編譯",
         "必定只執行一次"
       ],
-      "explanation": "合法索引止於 N-1。"
+      "explanation": "合法索引止於 N-1。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-path-2-4-022",
@@ -2408,7 +2686,9 @@
         "-1",
         "不初始化"
       ],
-      "explanation": "加法的單位元是零。"
+      "explanation": "加法的單位元是零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-path-2-4-023",
@@ -2426,7 +2706,9 @@
         "無限迴圈",
         "必定 UB"
       ],
-      "explanation": "初始條件為 false。"
+      "explanation": "初始條件為 false。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-path-2-4-024",
@@ -2444,7 +2726,9 @@
         "不初始化計數器",
         "直接回傳陣列大小"
       ],
-      "explanation": "只對符合條件的元素計數。"
+      "explanation": "只對符合條件的元素計數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-path-2-4-025",
@@ -2462,7 +2746,9 @@
         "1 <= i 且 i <= N",
         "-1 <= i 且 i < N"
       ],
-      "explanation": "零起始索引的上界不包含 N。"
+      "explanation": "零起始索引的上界不包含 N。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-1-1-001",
@@ -2480,7 +2766,9 @@
         "sizeof 回傳有效位數",
         "sizeof 回傳目前數值"
       ],
-      "explanation": "sizeof 的單位為 byte。"
+      "explanation": "sizeof 的單位為 byte。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-1-002",
@@ -2498,7 +2786,9 @@
         "8",
         "依字元內容而異"
       ],
-      "explanation": "一個 char 的大小依定義為 1 byte。"
+      "explanation": "一個 char 的大小依定義為 1 byte。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-1-003",
@@ -2516,7 +2806,9 @@
         "是，永遠 16 bits",
         "由字串長度決定"
       ],
-      "explanation": "CHAR_BIT 至少為 8；常見平台為 8。"
+      "explanation": "CHAR_BIT 至少為 8；常見平台為 8。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-1-004",
@@ -2534,7 +2826,9 @@
         "會，依目標數值而變",
         "只有非空指標才有大小"
       ],
-      "explanation": "指標型別固定，sizeof 不取決於目前儲存的位址。"
+      "explanation": "指標型別固定，sizeof 不取決於目前儲存的位址。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-1-005",
@@ -2544,7 +2838,7 @@
       "topic": "指標",
       "type": "single_choice",
       "stage": "review",
-      "question": "sizeof(*p) 的 p 為空指標時，普通非 VLA C++17 運算式會實際解參考嗎？",
+      "question": "C++17 中，p 是有效宣告的 int* 空指標。sizeof(*p) 會實際解參考 p 嗎？",
       "answer": "不會",
       "options": [
         "不會",
@@ -2552,7 +2846,9 @@
         "會，回傳 0",
         "會，自動配置記憶體"
       ],
-      "explanation": "sizeof 的運算元通常不求值。"
+      "explanation": "sizeof 的運算元不求值，這裡只取得 int 的大小。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-1-006",
@@ -2570,7 +2866,9 @@
         "bool",
         "unsigned char"
       ],
-      "explanation": "差值可能為負，int 可保存。"
+      "explanation": "差值可能為負，int 可保存。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-1-007",
@@ -2588,7 +2886,9 @@
         "int64_t",
         "char*"
       ],
-      "explanation": "布林值直接表達真假。"
+      "explanation": "布林值直接表達真假。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-1-008",
@@ -2606,7 +2906,9 @@
         "兩者必定相同",
         "取決於變數名稱"
       ],
-      "explanation": "binary64 有較多有效二進位位元。"
+      "explanation": "binary64 有較多有效二進位位元。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-1-009",
@@ -2624,7 +2926,9 @@
         "能，因為 8 bytes",
         "只有負數不能"
       ],
-      "explanation": "浮點有效位數有限。"
+      "explanation": "浮點有效位數有限。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-1-010",
@@ -2642,7 +2946,9 @@
         "4",
         "8"
       ],
-      "explanation": "陣列共有三個 int。"
+      "explanation": "陣列共有三個 int。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-1-011",
@@ -2660,7 +2966,9 @@
         "只有正數相同",
         "只有零不相同"
       ],
-      "explanation": "位元編碼規則不同。"
+      "explanation": "位元編碼規則不同。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-1-012",
@@ -2678,7 +2986,9 @@
         "十進位有效位數",
         "最大整數值"
       ],
-      "explanation": "固定寬度整數名稱使用 bits。"
+      "explanation": "固定寬度整數名稱使用 bits。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-2-013",
@@ -2696,7 +3006,9 @@
         "16",
         "10"
       ],
-      "explanation": "只有權重 8 的位元為一。"
+      "explanation": "只有權重 8 的位元為一。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-2-014",
@@ -2714,7 +3026,9 @@
         "4",
         "11"
       ],
-      "explanation": "2+1=3。"
+      "explanation": "2+1=3。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-2-015",
@@ -2732,7 +3046,9 @@
         "除以 2",
         "乘以 10"
       ],
-      "explanation": "每個位元權重加倍。"
+      "explanation": "每個位元權重加倍。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-2-016",
@@ -2750,7 +3066,9 @@
         "-126",
         "254"
       ],
-      "explanation": "254-256=-2。"
+      "explanation": "254-256=-2。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-2-017",
@@ -2768,7 +3086,9 @@
         "130",
         "-128"
       ],
-      "explanation": "130-256=-126。"
+      "explanation": "130-256=-126。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-2-018",
@@ -2786,7 +3106,9 @@
         "127",
         "254"
       ],
-      "explanation": "最高位為零，64+32+16+8+4+2=126。"
+      "explanation": "最高位為零，64+32+16+8+4+2=126。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-2-019",
@@ -2804,7 +3126,9 @@
         "-128",
         "0"
       ],
-      "explanation": "最大正數為 127。"
+      "explanation": "最大正數為 127。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-2-020",
@@ -2822,7 +3146,9 @@
         "可以，-128",
         "可以，0"
       ],
-      "explanation": "正數範圍止於 127。此處指數學值表示範圍。"
+      "explanation": "正數範圍止於 127。此處指數學值表示範圍。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-2-021",
@@ -2840,7 +3166,9 @@
         "10000000",
         "00000001"
       ],
-      "explanation": "低 8 位的和為零。"
+      "explanation": "低 8 位的和為零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-1-2-022",
@@ -2858,7 +3186,9 @@
         "10000001",
         "00000001"
       ],
-      "explanation": "反轉為 11111110，再加一。"
+      "explanation": "反轉為 11111110，再加一。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-2-023",
@@ -2876,7 +3206,9 @@
         "11111101",
         "00000010"
       ],
-      "explanation": "+2 反轉再加一。"
+      "explanation": "+2 反轉再加一。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-2-024",
@@ -2894,7 +3226,9 @@
         "只有 -1 是",
         "只有 -128 是"
       ],
-      "explanation": "最高位有負權重。"
+      "explanation": "最高位有負權重。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-3-025",
@@ -2912,7 +3246,9 @@
         "Copy Initialization",
         "Default Initialization"
       ],
-      "explanation": "圓括號直接初始化。"
+      "explanation": "圓括號直接初始化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "cpp-recall-1-3-026",
@@ -2930,7 +3266,9 @@
         "Direct Initialization",
         "Default Initialization"
       ],
-      "explanation": "等號搭配大括號為 copy-list initialization。"
+      "explanation": "等號搭配大括號為 copy-list initialization。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-recall-1-3-027",
@@ -2948,7 +3286,9 @@
         "宣告但未定義",
         "讀取未初始化值"
       ],
-      "explanation": "空串列初始化 int 為零。"
+      "explanation": "空串列初始化 int 為零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-3-028",
@@ -2967,7 +3307,9 @@
         "Definition"
       ],
       "explanation": "n 已存在。",
-      "code": "int n = 3;\nn = 8;"
+      "code": "int n = 3;\nn = 8;",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-3-029",
@@ -2986,7 +3328,9 @@
         "Direct-list Initialization"
       ],
       "explanation": "m 是新建立的物件。",
-      "code": "int n = 3;\nint m = n;"
+      "code": "int n = 3;\nint m = n;",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-recall-1-3-030",
@@ -3004,7 +3348,9 @@
         "賦值即 UB",
         "永遠不合法"
       ],
-      "explanation": "先賦值後讀取。"
+      "explanation": "先賦值後讀取。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-3-031",
@@ -3022,7 +3368,9 @@
         "自動回傳 0",
         "保證回傳上次數值"
       ],
-      "explanation": "未初始化普通 int 的讀取為 UB。"
+      "explanation": "未初始化普通 int 的讀取為 UB。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-3-032",
@@ -3040,7 +3388,9 @@
         "int* n;",
         "int n(5);"
       ],
-      "explanation": "空大括號使 int 初始化為零。"
+      "explanation": "空大括號使 int 初始化為零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-3-033",
@@ -3058,7 +3408,9 @@
         "++n;",
         "n += 9;"
       ],
-      "explanation": "新物件的初值屬初始化。"
+      "explanation": "新物件的初值屬初始化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-3-034",
@@ -3076,7 +3428,9 @@
         "n 為 2",
         "執行時必定 UB"
       ],
-      "explanation": "串列初始化禁止浮點到整數。"
+      "explanation": "串列初始化禁止浮點到整數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-3-035",
@@ -3094,7 +3448,9 @@
         "2",
         "-2.8"
       ],
-      "explanation": "朝零截斷。"
+      "explanation": "朝零截斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-3-036",
@@ -3112,7 +3468,9 @@
         "2.9",
         "編譯錯誤"
       ],
-      "explanation": "圓括號初始化允許這項可表示的轉換。"
+      "explanation": "圓括號初始化允許這項可表示的轉換。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-3-037",
@@ -3130,7 +3488,9 @@
         "++local;",
         "extern int global;"
       ],
-      "explanation": "普通區域 int 宣告同時定義物件。"
+      "explanation": "普通區域 int 宣告同時定義物件。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-3-038",
@@ -3148,7 +3508,9 @@
         "1",
         "取決於上次呼叫"
       ],
-      "explanation": "靜態儲存期物件會先零初始化。"
+      "explanation": "靜態儲存期物件會先零初始化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-3-039",
@@ -3166,7 +3528,9 @@
         "否，前者為 1",
         "依編譯器隨機"
       ],
-      "explanation": "兩種語法都可得到零。"
+      "explanation": "兩種語法都可得到零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-4-040",
@@ -3184,7 +3548,9 @@
         "只有加法是",
         "只有減法是"
       ],
-      "explanation": "無號算術具有模數語意。"
+      "explanation": "無號算術具有模數語意。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-4-041",
@@ -3202,7 +3568,9 @@
         "只有負數安全",
         "只有乘法安全"
       ],
-      "explanation": "較寬型別仍可能溢位。"
+      "explanation": "較寬型別仍可能溢位。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-4-042",
@@ -3220,7 +3588,9 @@
         "uint16_t",
         "bool"
       ],
-      "explanation": "小整數先提升。"
+      "explanation": "小整數先提升。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-4-043",
@@ -3238,7 +3608,9 @@
         "255",
         "-2"
       ],
-      "explanation": "模 256 轉換。"
+      "explanation": "模 256 轉換。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-4-044",
@@ -3256,7 +3628,9 @@
         "260",
         "0"
       ],
-      "explanation": "完整結果超出上限。"
+      "explanation": "完整結果超出上限。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-4-045",
@@ -3274,7 +3648,9 @@
         "只在 float 是",
         "只在 double 是"
       ],
-      "explanation": "下溢描述極小非零數值。"
+      "explanation": "下溢描述極小非零數值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-5-046",
@@ -3292,7 +3668,9 @@
         "改變記憶體位址",
         "改變變數名稱"
       ],
-      "explanation": "隱式轉型不需明寫 cast。"
+      "explanation": "隱式轉型不需明寫 cast。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-5-047",
@@ -3311,7 +3689,9 @@
         "無轉型"
       ],
       "explanation": "整數常值轉為 float。",
-      "code": "float gain = 2;"
+      "code": "float gain = 2;",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-5-048",
@@ -3330,7 +3710,9 @@
         "是，double 轉 int"
       ],
       "explanation": "右側 int 轉為左側 double。",
-      "code": "double gain = 0.0;\ngain = 5;"
+      "code": "double gain = 0.0;\ngain = 5;",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-1-5-049",
@@ -3348,7 +3730,9 @@
         "無條件進位",
         "取絕對值"
       ],
-      "explanation": "正負小數皆朝零。"
+      "explanation": "正負小數皆朝零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-5-050",
@@ -3366,7 +3750,9 @@
         "-1",
         "0.9"
       ],
-      "explanation": "朝零截斷。"
+      "explanation": "朝零截斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-5-051",
@@ -3384,7 +3770,9 @@
         "1",
         "-0.9"
       ],
-      "explanation": "朝零截斷。"
+      "explanation": "朝零截斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-5-052",
@@ -3402,7 +3790,9 @@
         "要求四捨五入",
         "指定 64 bits"
       ],
-      "explanation": "浮點常值後綴。"
+      "explanation": "浮點常值後綴。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-5-053",
@@ -3420,7 +3810,9 @@
         "double",
         "unsigned int"
       ],
-      "explanation": "一般算術轉換將 int 轉為 float。"
+      "explanation": "一般算術轉換將 int 轉為 float。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-5-054",
@@ -3438,7 +3830,9 @@
         "int",
         "long long"
       ],
-      "explanation": "float 轉為 double。"
+      "explanation": "float 轉為 double。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-5-055",
@@ -3456,7 +3850,9 @@
         "1",
         "2"
       ],
-      "explanation": "整數除法朝零截斷。"
+      "explanation": "整數除法朝零截斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-5-056",
@@ -3474,7 +3870,9 @@
         "1",
         "2"
       ],
-      "explanation": "double 運算元使另一運算元轉為 double。"
+      "explanation": "double 運算元使另一運算元轉為 double。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-5-057",
@@ -3492,7 +3890,9 @@
         "1.0",
         "編譯錯誤"
       ],
-      "explanation": "先整數除法，才轉 double。"
+      "explanation": "先整數除法，才轉 double。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-5-058",
@@ -3510,7 +3910,9 @@
         "將結果存入 int",
         "將兩者改成 bool"
       ],
-      "explanation": "必須在運算前轉型。"
+      "explanation": "必須在運算前轉型。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-1-5-059",
@@ -3528,7 +3930,9 @@
         "UB",
         "編譯錯誤"
       ],
-      "explanation": "int -1 轉 unsigned int 為最大值。"
+      "explanation": "int -1 轉 unsigned int 為最大值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-5-060",
@@ -3546,7 +3950,9 @@
         "比較必定無法編譯",
         "比較會修改索引"
       ],
-      "explanation": "混合型別可能觸發無號轉換。"
+      "explanation": "混合型別可能觸發無號轉換。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-5-061",
@@ -3564,7 +3970,9 @@
         "5",
         "編譯錯誤"
       ],
-      "explanation": "非零算術值轉 bool 為 true。"
+      "explanation": "非零算術值轉 bool 為 true。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-5-062",
@@ -3582,7 +3990,9 @@
         "0.5",
         "UB"
       ],
-      "explanation": "零轉 bool 為 false。"
+      "explanation": "零轉 bool 為 false。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-5-063",
@@ -3600,7 +4010,9 @@
         "只要正數就一定",
         "只要是 32-bit 就一定"
       ],
-      "explanation": "浮點有效位數有限。"
+      "explanation": "浮點有效位數有限。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-5-064",
@@ -3618,7 +4030,9 @@
         "int",
         "bool"
       ],
-      "explanation": "auto 依初始化運算式推導。"
+      "explanation": "auto 依初始化運算式推導。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-5-065",
@@ -3636,7 +4050,9 @@
         "int",
         "bool"
       ],
-      "explanation": "f 後綴指定 float。"
+      "explanation": "f 後綴指定 float。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-5-066",
@@ -3654,7 +4070,9 @@
         "保證零",
         "保證模數回繞"
       ],
-      "explanation": "截斷後無法由目的整數型別表示則為 UB。"
+      "explanation": "截斷後無法由目的整數型別表示則為 UB。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-5-067",
@@ -3672,7 +4090,9 @@
         "3",
         "0"
       ],
-      "explanation": "整數除法朝零截斷。"
+      "explanation": "整數除法朝零截斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-6-068",
@@ -3690,7 +4110,9 @@
         "檢查所有執行期錯誤",
         "避免所有資訊損失"
       ],
-      "explanation": "明確轉型不是自動安全檢查。"
+      "explanation": "明確轉型不是自動安全檢查。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-6-069",
@@ -3708,7 +4130,9 @@
         "float",
         "unsigned int"
       ],
-      "explanation": "目的型別由尖括號指定。"
+      "explanation": "目的型別由尖括號指定。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-6-070",
@@ -3726,7 +4150,9 @@
         "4",
         "-4.7"
       ],
-      "explanation": "朝零截斷。"
+      "explanation": "朝零截斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-6-071",
@@ -3744,7 +4170,9 @@
         "0.8",
         "UB"
       ],
-      "explanation": "朝零截斷且可表示。"
+      "explanation": "朝零截斷且可表示。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-6-072",
@@ -3762,7 +4190,9 @@
         "1",
         "-0.8"
       ],
-      "explanation": "朝零截斷。"
+      "explanation": "朝零截斷。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-6-073",
@@ -3780,7 +4210,9 @@
         "double x;",
         "x == 0"
       ],
-      "explanation": "明確指定目的型別。"
+      "explanation": "明確指定目的型別。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-6-074",
@@ -3798,7 +4230,9 @@
         "會，必定清零",
         "會，移除 x"
       ],
-      "explanation": "純量值轉換不修改原物件。"
+      "explanation": "純量值轉換不修改原物件。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-6-075",
@@ -3816,7 +4250,9 @@
         "int 不能初始化",
         "大括號只能用於陣列"
       ],
-      "explanation": "即便數值為整數也禁止。"
+      "explanation": "即便數值為整數也禁止。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-1-6-076",
@@ -3834,7 +4270,9 @@
         "合法，x 為 double",
         "必定 UB"
       ],
-      "explanation": "複製初始化允許可表示的轉換。"
+      "explanation": "複製初始化允許可表示的轉換。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-6-077",
@@ -3852,7 +4290,9 @@
         "只有 static int 合法",
         "必定 UB"
       ],
-      "explanation": "圓括號初始化允許此轉換。"
+      "explanation": "圓括號初始化允許此轉換。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-6-078",
@@ -3870,7 +4310,9 @@
         "只有負數合法",
         "必定 UB"
       ],
-      "explanation": "常值 0 可表示。"
+      "explanation": "常值 0 可表示。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-6-079",
@@ -3888,7 +4330,9 @@
         "合法且為 0",
         "必定執行時 UB"
       ],
-      "explanation": "負常值無法由 uint8_t 表示。"
+      "explanation": "負常值無法由 uint8_t 表示。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-6-080",
@@ -3906,7 +4350,9 @@
         "只有 255 合法",
         "執行時才合法"
       ],
-      "explanation": "整數常值 100 可表示。"
+      "explanation": "整數常值 100 可表示。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-6-081",
@@ -3925,7 +4371,9 @@
         "會變成 float"
       ],
       "explanation": "整數轉較窄型別的例外要求常值運算式。",
-      "code": "int x = 5;\nuint8_t y{x};"
+      "code": "int x = 5;\nuint8_t y{x};",
+      "practice_mode": "mobile",
+      "estimated_seconds": 40
     },
     {
       "id": "cpp-recall-1-6-082",
@@ -3944,7 +4392,9 @@
         "執行時才判斷"
       ],
       "explanation": "constexpr 的 5 可由 uint8_t 表示。",
-      "code": "constexpr int x = 5;\nuint8_t y{x};"
+      "code": "constexpr int x = 5;\nuint8_t y{x};",
+      "practice_mode": "mobile",
+      "estimated_seconds": 45
     },
     {
       "id": "cpp-recall-1-6-083",
@@ -3962,7 +4412,9 @@
         "-1",
         "編譯錯誤"
       ],
-      "explanation": "轉無號整數依模 256。"
+      "explanation": "轉無號整數依模 256。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-6-084",
@@ -3980,7 +4432,9 @@
         "256",
         "UB"
       ],
-      "explanation": "模 256。"
+      "explanation": "模 256。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-6-085",
@@ -3998,7 +4452,9 @@
         "-1",
         "UB"
       ],
-      "explanation": "255 在有效範圍。"
+      "explanation": "255 在有效範圍。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-6-086",
@@ -4008,7 +4464,7 @@
       "topic": "安全轉型",
       "type": "single_choice",
       "stage": "preview",
-      "question": "若 static_cast<int>(浮點值) 的截斷結果超出 int 範圍，標準保證？",
+      "question": "C++17 中，若浮點數朝零截斷後仍超出 int 可表示範圍，static_cast<int> 的行為？",
       "answer": "不保證有效結果，屬 UB",
       "options": [
         "不保證有效結果，屬 UB",
@@ -4016,7 +4472,9 @@
         "回繞",
         "回傳 0"
       ],
-      "explanation": "明確轉型不消除超出範圍的 UB。"
+      "explanation": "浮點轉整數超出可表示範圍是 UB，不是飽和或模數回繞。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-1-6-087",
@@ -4034,7 +4492,9 @@
         "先取絕對值",
         "先加 256"
       ],
-      "explanation": "檢查目的型別可表示範圍。"
+      "explanation": "檢查目的型別可表示範圍。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-6-088",
@@ -4052,7 +4512,9 @@
         "必定 UB",
         "一定變為 double"
       ],
-      "explanation": "串列初始化的窄化限制不等於所有 cast 都禁止。"
+      "explanation": "串列初始化的窄化限制不等於所有 cast 都禁止。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-6-089",
@@ -4062,7 +4524,7 @@
       "topic": "窄化轉換",
       "type": "single_choice",
       "stage": "preview",
-      "question": "哪種初始化語法最直接阻止這類浮點轉整數窄化？",
+      "question": "哪種初始化語法會直接禁止浮點轉 int 的窄化轉換？",
       "answer": "大括號串列初始化",
       "options": [
         "大括號串列初始化",
@@ -4070,7 +4532,9 @@
         "圓括號初始化",
         "先 static_cast 再初始化"
       ],
-      "explanation": "串列初始化有窄化限制。"
+      "explanation": "大括號串列初始化禁止此類窄化，即使數值剛好是整數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-6-090",
@@ -4088,7 +4552,9 @@
         "只在 int 成立",
         "只在 float 成立"
       ],
-      "explanation": "飽和需明確限制上下限。"
+      "explanation": "飽和需明確限制上下限。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-7-091",
@@ -4106,7 +4572,9 @@
         "x <= 255 即可",
         "x >= 0 即可"
       ],
-      "explanation": "上下界都需檢查。"
+      "explanation": "上下界都需檢查。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-7-092",
@@ -4124,7 +4592,9 @@
         "1 和 256",
         "-128 和 127"
       ],
-      "explanation": "uint8_t 的範圍為 0～255。"
+      "explanation": "uint8_t 的範圍為 0～255。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-7-093",
@@ -4134,7 +4604,7 @@
       "topic": "安全轉型",
       "type": "single_choice",
       "stage": "preview",
-      "question": "像素值 0 減 1，飽和輸出？",
+      "question": "像素值 0 減 1，限制在 0～255 的飽和輸出？",
       "answer": "0",
       "options": [
         "0",
@@ -4142,7 +4612,9 @@
         "-1",
         "1"
       ],
-      "explanation": "飽和至下限。"
+      "explanation": "飽和至下限。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-7-094",
@@ -4152,7 +4624,7 @@
       "topic": "安全轉型",
       "type": "single_choice",
       "stage": "preview",
-      "question": "像素值 255 加 1，飽和輸出？",
+      "question": "像素值 255 加 1，限制在 0～255 的飽和輸出？",
       "answer": "255",
       "options": [
         "255",
@@ -4160,7 +4632,9 @@
         "256",
         "1"
       ],
-      "explanation": "飽和至上限。"
+      "explanation": "飽和至上限。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-7-095",
@@ -4178,7 +4652,9 @@
         "0",
         "255"
       ],
-      "explanation": "有號 offset 直接相加。"
+      "explanation": "有號 offset 直接相加。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-7-096",
@@ -4196,7 +4672,9 @@
         "255",
         "1"
       ],
-      "explanation": "零偏移不改變亮度。"
+      "explanation": "零偏移不改變亮度。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-1-7-097",
@@ -4206,7 +4684,7 @@
       "topic": "安全轉型",
       "type": "single_choice",
       "stage": "preview",
-      "question": "像素值 250 加 offset=10，飽和輸出？",
+      "question": "像素值 250 加 offset=10，限制在 0～255 的飽和輸出？",
       "answer": "255",
       "options": [
         "255",
@@ -4214,7 +4692,9 @@
         "260",
         "240"
       ],
-      "explanation": "上限限制。"
+      "explanation": "上限限制。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-7-098",
@@ -4224,7 +4704,7 @@
       "topic": "安全轉型",
       "type": "single_choice",
       "stage": "preview",
-      "question": "像素值 5 加 offset=-10，飽和輸出？",
+      "question": "像素值 5 加 offset=-10，限制在 0～255 的飽和輸出？",
       "answer": "0",
       "options": [
         "0",
@@ -4232,7 +4712,9 @@
         "-5",
         "15"
       ],
-      "explanation": "下限限制。"
+      "explanation": "下限限制。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-7-099",
@@ -4250,7 +4732,9 @@
         "先檢查上下界",
         "最後轉 uint8_t"
       ],
-      "explanation": "先轉型會遺失超界資訊。"
+      "explanation": "先轉型會遺失超界資訊。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-7-100",
@@ -4268,7 +4752,9 @@
         "result == 255",
         "result > 255"
       ],
-      "explanation": "負值低於下限。"
+      "explanation": "負值低於下限。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-7-101",
@@ -4286,7 +4772,9 @@
         "result < 0",
         "result == 0"
       ],
-      "explanation": "超過最大像素。"
+      "explanation": "超過最大像素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-7-102",
@@ -4304,7 +4792,9 @@
         "應轉為 254",
         "應轉為 -1"
       ],
-      "explanation": "255 是合法值。"
+      "explanation": "255 是合法值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-7-103",
@@ -4322,7 +4812,9 @@
         "是，上限溢位",
         "取決於 offset 正負"
       ],
-      "explanation": "零是合法值。"
+      "explanation": "零是合法值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-7-104",
@@ -4340,7 +4832,9 @@
         "bool",
         "int8_t"
       ],
-      "explanation": "先保留總和避免回繞。"
+      "explanation": "先保留總和避免回繞。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-7-105",
@@ -4358,7 +4852,9 @@
         "只改變變數名稱",
         "不影響數值"
       ],
-      "explanation": "回繞會破壞原始數學值。"
+      "explanation": "回繞會破壞原始數學值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-7-106",
@@ -4376,7 +4872,9 @@
         "讓所有像素變亮",
         "使負值變成 255"
       ],
-      "explanation": "限制於合法範圍。"
+      "explanation": "限制於合法範圍。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-1-7-107",
@@ -4394,7 +4892,9 @@
         "只測正偏移",
         "只測 128"
       ],
-      "explanation": "邊界和超界案例能檢查飽和。"
+      "explanation": "邊界和超界案例能檢查飽和。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-7-108",
@@ -4412,7 +4912,9 @@
         "bool",
         "unsigned int"
       ],
-      "explanation": "有號整數適合負偏移。"
+      "explanation": "有號整數適合負偏移。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-7-109",
@@ -4430,7 +4932,9 @@
         "將所有值轉成 float",
         "配置記憶體"
       ],
-      "explanation": "clamp 將數值限制於區間。"
+      "explanation": "clamp 將數值限制於區間。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-1-7-110",
@@ -4448,7 +4952,9 @@
         "<cstdint>",
         "<vector>"
       ],
-      "explanation": "標準演算法標頭。"
+      "explanation": "標準演算法標頭。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-1-7-111",
@@ -4466,7 +4972,9 @@
         "只有 offset 正數才足夠",
         "一定溢位"
       ],
-      "explanation": "結果介於 -255～510。"
+      "explanation": "結果介於 -255～510。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-1-7-112",
@@ -4476,7 +4984,7 @@
       "topic": "安全轉型",
       "type": "single_choice",
       "stage": "preview",
-      "question": "下列何者最重要？",
+      "question": "亮度調整要避免上下限判斷不一致，下列何者最重要？",
       "answer": "同一個中間結果用於上下界檢查及回傳",
       "options": [
         "同一個中間結果用於上下界檢查及回傳",
@@ -4484,7 +4992,9 @@
         "先回傳再檢查",
         "每次轉回 uint8_t"
       ],
-      "explanation": "一致的數學運算避免邏輯錯誤。"
+      "explanation": "使用同一個足夠寬的中間結果檢查上下限及產生回傳值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-1-7-113",
@@ -4502,7 +5012,9 @@
         "兩者都不用",
         "只檢查變數名稱"
       ],
-      "explanation": "轉換可能已遺失資訊。"
+      "explanation": "轉換可能已遺失資訊。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-1-114",
@@ -4520,7 +5032,9 @@
         "double",
         "bool"
       ],
-      "explanation": "元素同型別。"
+      "explanation": "元素同型別。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-1-115",
@@ -4538,7 +5052,9 @@
         "4",
         "不確定"
       ],
-      "explanation": "空串列初始化全部元素。"
+      "explanation": "空串列初始化全部元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-116",
@@ -4556,7 +5072,9 @@
         "不確定",
         "編譯錯誤"
       ],
-      "explanation": "未指定的剩餘元素零初始化。"
+      "explanation": "未指定的剩餘元素零初始化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-117",
@@ -4574,7 +5092,9 @@
         "4",
         "6"
       ],
-      "explanation": "編譯器從初始化列表推導大小。"
+      "explanation": "編譯器從初始化列表推導大小。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-118",
@@ -4592,7 +5112,9 @@
         "符合，自動增長",
         "符合，覆寫第一個元素"
       ],
-      "explanation": "內建陣列容量固定。"
+      "explanation": "內建陣列容量固定。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-1-119",
@@ -4610,7 +5132,9 @@
         "只有 int 可以",
         "只有長度為 1 可以"
       ],
-      "explanation": "內建陣列不支援直接整體賦值。"
+      "explanation": "內建陣列不支援直接整體賦值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-1-120",
@@ -4628,7 +5152,9 @@
         "2",
         "3"
       ],
-      "explanation": "元素可透過索引修改。"
+      "explanation": "元素可透過索引修改。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-1-121",
@@ -4646,7 +5172,9 @@
         "2",
         "0"
       ],
-      "explanation": "索引從零開始。"
+      "explanation": "索引從零開始。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-122",
@@ -4664,7 +5192,9 @@
         "只有第一個為零",
         "只有最後一個為零"
       ],
-      "explanation": "普通區域 int 元素不一定有確定值。"
+      "explanation": "普通區域 int 元素不一定有確定值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-1-123",
@@ -4682,7 +5212,9 @@
         "只要寫越界就可以",
         "只要 ++a 就可以"
       ],
-      "explanation": "固定陣列不能改變容量。"
+      "explanation": "固定陣列不能改變容量。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-1-124",
@@ -4700,7 +5232,9 @@
         "1",
         "4"
       ],
-      "explanation": "長度為兩個元素。"
+      "explanation": "長度為兩個元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-125",
@@ -4718,7 +5252,9 @@
         "浮點數",
         "字串"
       ],
-      "explanation": "標準內建陣列不使用一般 VLA。"
+      "explanation": "標準內建陣列不使用一般 VLA。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-1-126",
@@ -4736,7 +5272,9 @@
         "b 是 a 兩倍",
         "由 sizeof 決定元素數"
       ],
-      "explanation": "元素數都為 3，但位元組大小可能不同。"
+      "explanation": "元素數都為 3，但位元組大小可能不同。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-1-127",
@@ -4754,7 +5292,9 @@
         "只要索引不同就可以",
         "只要長度大於 1 就可以"
       ],
-      "explanation": "內建陣列同型別。"
+      "explanation": "內建陣列同型別。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-1-128",
@@ -4772,7 +5312,9 @@
         "4",
         "不確定"
       ],
-      "explanation": "其餘元素零初始化。"
+      "explanation": "其餘元素零初始化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-129",
@@ -4790,7 +5332,9 @@
         "0 和 1",
         "-1"
       ],
-      "explanation": "只有一個元素。"
+      "explanation": "只有一個元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-130",
@@ -4808,7 +5352,9 @@
         "a.i",
         "a->i"
       ],
-      "explanation": "方括號索引。"
+      "explanation": "方括號索引。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-131",
@@ -4826,7 +5372,9 @@
         "所有元素永遠相同",
         "取決於 sizeof(int)"
       ],
-      "explanation": "每個元素是獨立物件。"
+      "explanation": "每個元素是獨立物件。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-1-132",
@@ -4844,7 +5392,9 @@
         "只有第一個可以",
         "只有最後一個可以"
       ],
-      "explanation": "const 元素不可直接賦值。"
+      "explanation": "const 元素不可直接賦值。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-1-133",
@@ -4862,7 +5412,9 @@
         "全部不確定",
         "只有第一個 0"
       ],
-      "explanation": "空串列初始化。"
+      "explanation": "空串列初始化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-1-134",
@@ -4880,7 +5432,9 @@
         "double* a;",
         "int a[5];"
       ],
-      "explanation": "元素型別與長度都由宣告指定。"
+      "explanation": "元素型別與長度都由宣告指定。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-1-135",
@@ -4898,7 +5452,9 @@
         "零元素不占空間",
         "負值縮短陣列"
       ],
-      "explanation": "容量由宣告決定。"
+      "explanation": "容量由宣告決定。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-1-136",
@@ -4916,7 +5472,9 @@
         "0",
         "2"
       ],
-      "explanation": "第一個元素為 5。"
+      "explanation": "第一個元素為 5。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-1-137",
@@ -4934,7 +5492,9 @@
         "只有最後一個",
         "沒有"
       ],
-      "explanation": "剩餘元素也零初始化。"
+      "explanation": "剩餘元素也零初始化。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-138",
@@ -4952,7 +5512,9 @@
         "11",
         "0"
       ],
-      "explanation": "最後為 N-1。"
+      "explanation": "最後為 N-1。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-2-139",
@@ -4970,7 +5532,9 @@
         "0、2",
         "-1、0"
       ],
-      "explanation": "零起始。"
+      "explanation": "零起始。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-2-140",
@@ -4988,7 +5552,9 @@
         "自動回傳零",
         "保證例外"
       ],
-      "explanation": "負索引越界。"
+      "explanation": "負索引越界。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-2-141",
@@ -5006,7 +5572,9 @@
         "自動擴容",
         "保證例外"
       ],
-      "explanation": "索引 N 越界。"
+      "explanation": "索引 N 越界。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-2-142",
@@ -5024,7 +5592,9 @@
         "只有讀取代表",
         "只有寫入代表"
       ],
-      "explanation": "UB 不保證可見錯誤。"
+      "explanation": "UB 不保證可見錯誤。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-2-143",
@@ -5042,7 +5612,9 @@
         "取決於值",
         "一定讀到零"
       ],
-      "explanation": "空序列沒有合法索引。"
+      "explanation": "空序列沒有合法索引。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-144",
@@ -5060,7 +5632,9 @@
         "4",
         "16"
       ],
-      "explanation": "2 個 int。"
+      "explanation": "2 個 int。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-2-145",
@@ -5078,7 +5652,9 @@
         "4",
         "8"
       ],
-      "explanation": "sizeof(char)=1。"
+      "explanation": "sizeof(char)=1。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-2-146",
@@ -5096,7 +5672,9 @@
         "最後一個索引",
         "指標位址"
       ],
-      "explanation": "陣列總大小除元素大小。"
+      "explanation": "陣列總大小除元素大小。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-2-147",
@@ -5114,7 +5692,9 @@
         "只要非空就可以",
         "只有 int* 可以"
       ],
-      "explanation": "指標不保存陣列大小。"
+      "explanation": "指標不保存陣列大小。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-2-148",
@@ -5132,7 +5712,9 @@
         "只有 char 連續",
         "只有正值元素連續"
       ],
-      "explanation": "內建陣列元素連續。"
+      "explanation": "內建陣列元素連續。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-149",
@@ -5150,7 +5732,9 @@
         "4 與 4",
         "1 與 8"
       ],
-      "explanation": "陣列大小由元素數決定。"
+      "explanation": "陣列大小由元素數決定。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-2-150",
@@ -5168,7 +5752,9 @@
         "陣列長度",
         "第三個元素"
       ],
-      "explanation": "索引 1 是第二個元素。"
+      "explanation": "索引 1 是第二個元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-151",
@@ -5186,7 +5772,9 @@
         "i 不等於 0",
         "i 為正且大於 N"
       ],
-      "explanation": "範圍檢查須包含零。"
+      "explanation": "範圍檢查須包含零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-152",
@@ -5196,7 +5784,7 @@
       "topic": "索引",
       "type": "single_choice",
       "stage": "preview",
-      "question": "若索引是 signed int，僅檢查 i < N 夠嗎？",
+      "question": "索引 i 與長度 N 都是 signed int，僅檢查 i < N 是否足以保證索引合法？",
       "answer": "不夠，也需確認 i >= 0",
       "options": [
         "不夠，也需確認 i >= 0",
@@ -5204,7 +5792,9 @@
         "只需檢查 i != 0",
         "只需檢查 i > N"
       ],
-      "explanation": "負索引也越界。"
+      "explanation": "負索引也可能小於 N；應同時確認 i >= 0。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 35
     },
     {
       "id": "cpp-recall-2-2-153",
@@ -5222,7 +5812,9 @@
         "只在元素為零會",
         "只有負值會"
       ],
-      "explanation": "大小由型別決定。"
+      "explanation": "大小由型別決定。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-154",
@@ -5240,7 +5832,9 @@
         "只有 int* 必然",
         "只要陣列非空就必然"
       ],
-      "explanation": "位址與元素是不同物件。"
+      "explanation": "位址與元素是不同物件。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-155",
@@ -5258,7 +5852,9 @@
         "N < 0",
         "N 為偶數"
       ],
-      "explanation": "非空陣列才有最後元素。"
+      "explanation": "非空陣列才有最後元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-156",
@@ -5276,7 +5872,9 @@
         "能，只要沒有 crash",
         "能，只要是零"
       ],
-      "explanation": "UB 的結果無保證。"
+      "explanation": "UB 的結果無保證。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-2-157",
@@ -5294,7 +5892,9 @@
         "4",
         "8"
       ],
-      "explanation": "兩個 double。"
+      "explanation": "兩個 double。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-2-158",
@@ -5312,7 +5912,9 @@
         "只有 debug 模式標準保證",
         "只有 int 陣列保證"
       ],
-      "explanation": "內建陣列不自動檢查。"
+      "explanation": "內建陣列不自動檢查。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-2-159",
@@ -5330,7 +5932,9 @@
         "第一個與越界位置",
         "最後與第一個"
       ],
-      "explanation": "零起始索引。"
+      "explanation": "零起始索引。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-2-160",
@@ -5348,7 +5952,9 @@
         "只在長度大於一時會",
         "只在陣列未初始化會"
       ],
-      "explanation": "sizeof 不進行一般的陣列轉指標轉換。"
+      "explanation": "sizeof 不進行一般的陣列轉指標轉換。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-3-161",
@@ -5366,7 +5972,9 @@
         "更新",
         "回傳"
       ],
-      "explanation": "通常用於初始化迴圈變數。"
+      "explanation": "通常用於初始化迴圈變數。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-3-162",
@@ -5384,7 +5992,9 @@
         "更新",
         "印出答案"
       ],
-      "explanation": "條件為真才進入本體。"
+      "explanation": "條件為真才進入本體。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-3-163",
@@ -5394,7 +6004,7 @@
       "topic": "迴圈",
       "type": "single_choice",
       "stage": "preview",
-      "question": "for 的第三個子句通常何時執行？",
+      "question": "for 迴圈正常完成一輪本體或遇到 continue 時，第三個子句何時執行？",
       "answer": "每次迭代本體結束後",
       "options": [
         "每次迭代本體結束後",
@@ -5402,7 +6012,9 @@
         "只有第一次",
         "條件失敗後"
       ],
-      "explanation": "一般迭代完成後更新。"
+      "explanation": "更新式先執行，再判斷條件；break 或 return 則不執行更新式。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-3-164",
@@ -5420,7 +6032,9 @@
         "2",
         "無限次"
       ],
-      "explanation": "while 為前測式迴圈。"
+      "explanation": "while 為前測式迴圈。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-3-165",
@@ -5438,7 +6052,9 @@
         "兩者都必定零次",
         "do-while 沒有條件"
       ],
-      "explanation": "do-while 為後測式迴圈。"
+      "explanation": "do-while 為後測式迴圈。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-3-166",
@@ -5456,7 +6072,9 @@
         "0、1、2",
         "2、1"
       ],
-      "explanation": "不含上界 2。"
+      "explanation": "不含上界 2。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-167",
@@ -5474,7 +6092,9 @@
         "4",
         "0"
       ],
-      "explanation": "i 為 1、2、3。"
+      "explanation": "i 為 1、2、3。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-3-168",
@@ -5492,7 +6112,9 @@
         "2",
         "無限次"
       ],
-      "explanation": "條件初始即為 false。"
+      "explanation": "條件初始即為 false。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-3-169",
@@ -5510,7 +6132,9 @@
         "最外層",
         "整個程式"
       ],
-      "explanation": "break 離開最近適用的迴圈或 switch。"
+      "explanation": "break 離開最近適用的迴圈或 switch。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-3-170",
@@ -5528,7 +6152,9 @@
         "只在 for 是",
         "只在 while 是"
       ],
-      "explanation": "跳過目前迭代剩餘部分。"
+      "explanation": "跳過目前迭代剩餘部分。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-171",
@@ -5546,7 +6172,9 @@
         "重新初始化 i",
         "離開所有迴圈"
       ],
-      "explanation": "for 的 continue 會進入更新階段。"
+      "explanation": "for 的 continue 會進入更新階段。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-3-172",
@@ -5564,7 +6192,9 @@
         "自動更新",
         "保證執行一次"
       ],
-      "explanation": "若條件持續成立，迴圈可能不終止。"
+      "explanation": "若條件持續成立，迴圈可能不終止。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-173",
@@ -5582,7 +6212,9 @@
         "後者不改變",
         "前者減一"
       ],
-      "explanation": "兩者都遞增一次。"
+      "explanation": "兩者都遞增一次。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-3-174",
@@ -5600,7 +6232,9 @@
         "編譯錯誤",
         "固定執行一次"
       ],
-      "explanation": "省略條件視為真。"
+      "explanation": "省略條件視為真。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-175",
@@ -5619,7 +6253,9 @@
         "取決於 sizeof(i)"
       ],
       "explanation": "3 < 3 為 false。",
-      "code": "i < 3"
+      "code": "i < 3",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-176",
@@ -5637,7 +6273,9 @@
         "只離開最近迴圈",
         "自動重啟函式"
       ],
-      "explanation": "return 結束函式。"
+      "explanation": "return 結束函式。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-177",
@@ -5655,7 +6293,9 @@
         "return",
         "sizeof"
       ],
-      "explanation": "continue 跳過本次迭代。"
+      "explanation": "continue 跳過本次迭代。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-178",
@@ -5673,7 +6313,9 @@
         "++i",
         "sizeof"
       ],
-      "explanation": "break 提早離開搜尋迴圈。"
+      "explanation": "break 提早離開搜尋迴圈。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-179",
@@ -5691,7 +6333,9 @@
         "i 達到 4 時",
         "永遠不停"
       ],
-      "explanation": "條件 i<3 為 false。"
+      "explanation": "條件 i<3 為 false。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-3-180",
@@ -5709,7 +6353,9 @@
         "會兩次",
         "必定 UB"
       ],
-      "explanation": "初始條件為 false。"
+      "explanation": "初始條件為 false。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-3-181",
@@ -5727,7 +6373,9 @@
         "兩次",
         "無限次"
       ],
-      "explanation": "先執行再檢查。"
+      "explanation": "先執行再檢查。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-3-182",
@@ -5745,7 +6393,9 @@
         "只有 i=0 可以",
         "必定變成全域"
       ],
-      "explanation": "for 初始化宣告的變數有區塊作用域。"
+      "explanation": "for 初始化宣告的變數有區塊作用域。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-3-183",
@@ -5763,7 +6413,9 @@
         "後者包含 N",
         "前者少一次迭代"
       ],
-      "explanation": "比較運算子的邊界不同。"
+      "explanation": "比較運算子的邊界不同。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-3-184",
@@ -5781,7 +6433,9 @@
         "sizeof",
         "typedef"
       ],
-      "explanation": "for 將初始化、條件和更新集中。"
+      "explanation": "for 將初始化、條件和更新集中。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-185",
@@ -5799,7 +6453,9 @@
         "-1",
         "N"
       ],
-      "explanation": "陣列零起始。"
+      "explanation": "陣列零起始。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-4-186",
@@ -5817,7 +6473,9 @@
         "i > N 才停止",
         "i < 0 時停止"
       ],
-      "explanation": "i < N 為有效迴圈條件。"
+      "explanation": "i < N 為有效迴圈條件。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-4-187",
@@ -5835,7 +6493,9 @@
         "a[1]",
         "a[0]"
       ],
-      "explanation": "索引 0、1、2。"
+      "explanation": "索引 0、1、2。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-4-188",
@@ -5853,7 +6513,9 @@
         "所有元素",
         "陣列長度"
       ],
-      "explanation": "索引 0 未被處理。"
+      "explanation": "索引 0 未被處理。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-189",
@@ -5871,7 +6533,9 @@
         "必定跳過最後元素",
         "自動停止在 N-1"
       ],
-      "explanation": "i=N 時越界。"
+      "explanation": "i=N 時越界。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-4-190",
@@ -5889,7 +6553,9 @@
         "0 會避免所有溢位",
         "0 是陣列長度"
       ],
-      "explanation": "不引入額外偏移。"
+      "explanation": "不引入額外偏移。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-4-191",
@@ -5907,7 +6573,9 @@
         "-1",
         "N"
       ],
-      "explanation": "尚未處理任何元素。"
+      "explanation": "尚未處理任何元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-4-192",
@@ -5925,7 +6593,9 @@
         "固定 1",
         "陣列長度"
       ],
-      "explanation": "0 可能大於所有負元素。"
+      "explanation": "0 可能大於所有負元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-193",
@@ -5943,7 +6613,9 @@
         "固定 -1",
         "元素數"
       ],
-      "explanation": "使用實際資料作基準。"
+      "explanation": "使用實際資料作基準。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 15
     },
     {
       "id": "cpp-recall-2-4-194",
@@ -5961,7 +6633,9 @@
         "長度為偶數",
         "陣列已排序"
       ],
-      "explanation": "空序列無第一元素。"
+      "explanation": "空序列無第一元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-195",
@@ -5979,7 +6653,9 @@
         "sizeof",
         "++N"
       ],
-      "explanation": "提早停止搜尋。"
+      "explanation": "提早停止搜尋。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-196",
@@ -5997,7 +6673,9 @@
         "立即 return",
         "將 count 歸零"
       ],
-      "explanation": "需完整掃描。"
+      "explanation": "需完整掃描。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-4-197",
@@ -6015,7 +6693,9 @@
         "負數時 return 結束函式",
         "負數時將 N 歸零"
       ],
-      "explanation": "跳過目前元素即可。"
+      "explanation": "跳過目前元素即可。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-4-198",
@@ -6033,7 +6713,9 @@
         "0、1",
         "無"
       ],
-      "explanation": "只有一個合法元素。"
+      "explanation": "只有一個合法元素。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-199",
@@ -6051,7 +6733,9 @@
         "只有讀取需要",
         "只有指標需要"
       ],
-      "explanation": "越界讀寫皆不合法。"
+      "explanation": "越界讀寫皆不合法。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-200",
@@ -6061,7 +6745,7 @@
       "topic": "走訪",
       "type": "single_choice",
       "stage": "preview",
-      "question": "從後向前走訪非空陣列，signed int i 的起點？",
+      "question": "非空陣列長度 N 可由 signed int 表示，反向走訪時 signed int i 的起點？",
       "answer": "N-1",
       "options": [
         "N-1",
@@ -6069,7 +6753,9 @@
         "0",
         "-1"
       ],
-      "explanation": "最後合法索引為 N-1。"
+      "explanation": "最後一個元素索引為 N−1。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-4-201",
@@ -6087,7 +6773,9 @@
         "i=0",
         "i+=2"
       ],
-      "explanation": "索引逐步減一。"
+      "explanation": "索引逐步減一。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-202",
@@ -6105,7 +6793,9 @@
         "只有 i=0 時為 false",
         "必定編譯錯誤"
       ],
-      "explanation": "無號值不小於零。"
+      "explanation": "無號值不小於零。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     },
     {
       "id": "cpp-recall-2-4-203",
@@ -6123,7 +6813,9 @@
         "O(N²)",
         "O(log N)"
       ],
-      "explanation": "處理次數與 N 成正比。"
+      "explanation": "處理次數與 N 成正比。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-204",
@@ -6141,7 +6833,9 @@
         "只有負值才安全",
         "只有陣列長度偶數才安全"
       ],
-      "explanation": "還須檢查累加型別範圍。"
+      "explanation": "還須檢查累加型別範圍。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-4-205",
@@ -6160,7 +6854,9 @@
         "3"
       ],
       "explanation": "i 為 0、1。",
-      "code": "for (int i=0; i<2; ++i) {\n  std::cout << i;\n}"
+      "code": "for (int i=0; i<2; ++i) {\n  std::cout << i;\n}",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-4-206",
@@ -6178,7 +6874,9 @@
         "應存取 a[-1]",
         "應存取 a[N]"
       ],
-      "explanation": "空序列不進入迴圈。"
+      "explanation": "空序列不進入迴圈。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 25
     },
     {
       "id": "cpp-recall-2-4-207",
@@ -6196,7 +6894,9 @@
         "只有正整數",
         "只有排序資料"
       ],
-      "explanation": "不同長度能測出 off-by-one。"
+      "explanation": "不同長度能測出 off-by-one。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 20
     },
     {
       "id": "cpp-recall-2-4-208",
@@ -6214,7 +6914,89 @@
         "每輪 return sum",
         "使用未初始化 sum"
       ],
-      "explanation": "累加器需跨迭代保留。"
+      "explanation": "累加器需跨迭代保留。",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
+    },
+    {
+      "id": "cpp-mobile-v060-1",
+      "lesson_id": "W01D01P1",
+      "section": "1.1",
+      "unit_id": "1-1",
+      "topic": "工程情境",
+      "type": "single_choice",
+      "question": "感測器奈秒時間戳相差很小，直接將兩個大型整數轉成 float 再相減，主要風險？",
+      "options": [
+        "有效位數不足，時間差可能消失",
+        "float 不能表示負數",
+        "一定發生整數溢位",
+        "必定拋例外"
+      ],
+      "answer": "有效位數不足，時間差可能消失",
+      "explanation": "先用足夠範圍的整數相減，再轉換時間差，避免大型數值的精度損失。",
+      "stage": "review",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
+    },
+    {
+      "id": "cpp-mobile-v060-2",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-2",
+      "topic": "工程情境",
+      "type": "single_choice",
+      "question": "影像 buffer 有 N 個元素，程式讀取 buffer[N] 卻沒有當機。能否認定程式安全？",
+      "options": [
+        "不能，越界是未定義行為",
+        "可以，未當機表示合法",
+        "可以，C++ 自動擴充陣列",
+        "一定會回傳零"
+      ],
+      "answer": "不能，越界是未定義行為",
+      "explanation": "有效索引為 0 至 N−1；沒有當機不代表合法。",
+      "stage": "preview",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
+    },
+    {
+      "id": "cpp-mobile-v060-3",
+      "lesson_id": "W01D02P1",
+      "section": "2.1",
+      "unit_id": "2-4",
+      "topic": "工程情境",
+      "type": "single_choice",
+      "question": "反向走訪 N 筆資料，索引為 std::size_t。哪種寫法可安全支援 N=0 且不回繞？",
+      "options": [
+        "從 i=N 開始，i>0 時存取 i−1，再 --i",
+        "從 i=N−1 開始，i>=0 時 --i",
+        "從 i=N 開始直接存取 i",
+        "從 i=0 開始執行 --i"
+      ],
+      "answer": "從 i=N 開始，i>0 時存取 i−1，再 --i",
+      "explanation": "先檢查 i>0，再存取 i−1，空資料不進入迴圈。",
+      "stage": "preview",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
+    },
+    {
+      "id": "cpp-mobile-v060-4",
+      "lesson_id": "W01D01P1",
+      "section": "1.7",
+      "unit_id": "1-7",
+      "topic": "工程情境",
+      "type": "single_choice",
+      "question": "8-bit 影像亮度調整，先轉回 uint8_t 才做上下限檢查，可能發生什麼？",
+      "options": [
+        "中間結果回繞，失去原本超界資訊",
+        "自動飽和成 255",
+        "一定造成 UB",
+        "一定提高精度"
+      ],
+      "answer": "中間結果回繞，失去原本超界資訊",
+      "explanation": "整數轉 uint8_t 是模 256 轉換；先限制範圍再轉型。",
+      "stage": "preview",
+      "practice_mode": "mobile",
+      "estimated_seconds": 30
     }
   ]
 }
